@@ -52,6 +52,8 @@ section h2{font-size:21px;margin:0 0 4px;display:flex;justify-content:space-betw
 .cut::before{content:"✂ ";}
 .say p.figdesc{border-left:3px solid var(--accent);padding-left:12px}
 .say p.figdesc::before{content:"그림 읽기  ";font-weight:700;color:var(--accent);font-size:14px}
+.say p.defn{border-left:3px solid var(--term);padding-left:12px}
+.say p.defn::before{content:"정의·이유  ";font-weight:700;color:var(--term);font-size:14px}
 .term{background:var(--term-soft);border-radius:10px;padding:10px 14px;margin:10px 0 14px;font-size:15.5px}
 .term b{color:var(--term)}
 .warn{background:var(--warn-soft);border-radius:10px;padding:10px 14px;margin:10px 0 14px;font-size:15.5px}
@@ -77,7 +79,7 @@ ul.check input{transform:scale(1.2);margin-right:8px}
   <h1>1차 발표 대본 · 나의 결론과 얻은 것</h1>
   <p>목표 시간 <b>5분</b> · 발표 화면은 <b>q1_q4_slides.html</b> (← → 키로 넘기기, F 전체 화면)</p>
   <p class="legend">
-    회색 <span class="cut">문장</span>은 시간이 모자라면 빼는 문장입니다. 파란 줄이 그어진 <b>그림 읽기</b> 문장은 화면의 그림·표를 가리키며 말하는 부분입니다. Q1~Q4 슬라이드 왼쪽의 <b>정의 상자</b>(정의 / 계산 방법 / 왜 이렇게?)는 듣는 사람이 읽도록 띄워 두는 것이라 소리 내어 읽지 않아도 됩니다. 정의에 대한 질문이 나오면 이 상자를 가리키며 답하세요. 초록 상자는 듣는 사람이 모를 수 있는 말을 풀어 쓴 부분으로, 그대로 읽으면 됩니다.
+    회색 <span class="cut">문장</span>은 시간이 모자라면 빼는 문장입니다. 파란 줄이 그어진 <b>그림 읽기</b> 문장은 화면의 그림·표를 가리키며 말하는 부분입니다. 초록 줄이 그어진 <b>정의·이유</b> 문장은 슬라이드 왼쪽 정의 상자를 가리키며 짧게 말하는 부분입니다. 상자의 나머지 내용은 듣는 사람이 읽도록 띄워 두고, 질문이 나오면 상자를 가리키며 답하세요. 초록 상자는 듣는 사람이 모를 수 있는 말을 풀어 쓴 부분으로, 그대로 읽으면 됩니다.
   </p>
 </header>
 
@@ -103,75 +105,80 @@ ul.check input{transform:scale(1.2);margin-right:8px}
 </section>
 
 <!-- 1 -->
-<section id="s1" data-end="35">
-  <h2>1. 자료 <span class="time">0:12 – 0:35</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 2 (자료) · 오른쪽 그래프</div>
+<section id="s1" data-end="30">
+  <h2>1. 자료 <span class="time">0:12 – 0:30</span></h2>
+  <div class="screen"><b>[화면]</b> 슬라이드 2 (자료)</div>
   <div class="say">
     <p>자료는 네이버 증권 종목 페이지를 <strong>591일 동안 매일 저장한 약 240만 개 파일</strong>이고, 일반 회사 주식만 골라 분석했습니다.</p>
-    <p class="figdesc">오른쪽 그래프는 날짜별로 저장된 파일 수입니다. 하루 약 4,000개로 꾸준하고, 아래로 꺾인 빨간 점은 파일이 크게 빠진 날입니다.</p>
+    <p class="cut">오른쪽 그래프는 날짜별 파일 수로, 하루 약 4,000개로 꾸준하고 빨간 점은 파일이 크게 빠진 날입니다.</p>
   </div>
 </section>
 
 <!-- 2 -->
 <section id="s2" data-end="75">
-  <h2>2. Q1의 결론: 시장의 주인공이 바뀌었다 <span class="time">0:35 – 1:15</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 3 (Q1) · 오른쪽 위 파랑·주황 막대 → 아래 업종 막대</div>
+  <h2>2. Q1의 결론: 시장의 주인공이 바뀌었다 <span class="time">0:30 – 1:15</span></h2>
+  <div class="screen"><b>[화면]</b> 슬라이드 3 (Q1) · 왼쪽 정의 상자 → 오른쪽 위 파랑·주황 막대</div>
   <div class="say">
     <p>첫째, 회사의 몸값인 <strong>시가총액 상위 30개 회사</strong>는 얼마나 바뀌었을까요?</p>
-    <p class="figdesc">위쪽 막대에서 파란 부분이 2년 반 뒤에도 30위 안에 남은 <strong>19개</strong>, 주황 부분이 새로 들어온 <strong>11개</strong>입니다. 아래 막대는 업종별로 회사 순위가 평균 몇 계단 움직였는지로, 길수록 순위가 많이 흔들린 업종입니다.</p>
-    <p>새로 들어온 회사는 방산·원전·조선·전력기기 회사들입니다. 제 결론은 <strong>"시장의 주인공이 바뀌었다"</strong>입니다.</p>
+    <p class="defn">저는 <strong>시작일과 마지막 날</strong>의 시가총액 순위를 비교했습니다. 상위 30개는 시장을 대표하는 회사들이고, 같은 두 날짜를 비교해야 <strong>바뀐 수를 정확히 셀 수</strong> 있기 때문입니다.</p>
+    <p class="figdesc">위쪽 막대에서 파란 부분이 그대로 남은 <strong>19개</strong>, 주황 부분이 새로 들어온 <strong>11개</strong>입니다. 새로 들어온 회사는 방산·원전·조선·전력기기 회사들입니다.</p>
+    <p class="cut">아래 막대는 업종별로 회사 순위가 평균 몇 계단 움직였는지로, 길수록 많이 흔들린 업종입니다.</p>
+    <p>제 결론은 <strong>"시장의 주인공이 바뀌었다"</strong>입니다.</p>
   </div>
 </section>
 
 <!-- 3 -->
-<section id="s3" data-end="120">
-  <h2>3. Q2의 결론: 업종 간 격차가 크게 벌어졌다 <span class="time">1:15 – 2:00</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 4 (Q2) · 그림 왼쪽 막대 → 그림 오른쪽 선 → 아래 숫자 세 칸</div>
+<section id="s3" data-end="125">
+  <h2>3. Q2의 결론: 업종 간 격차가 크게 벌어졌다 <span class="time">1:15 – 2:05</span></h2>
+  <div class="screen"><b>[화면]</b> 슬라이드 4 (Q2) · 왼쪽 정의 상자 → 그림 왼쪽 막대 → 오른쪽 선</div>
   <div class="say">
     <p>둘째, 업종 사이의 성적 차이는 벌어졌을까요?</p>
-    <p class="figdesc">그림 왼쪽은 가장 많이 오른 5개 업종(파랑)과 가장 부진한 5개 업종(빨강)의 누적 수익률입니다. 100만 원을 넣었다면 1등 업종은 <strong>약 430만 원</strong>, 꼴찌 업종은 <strong>약 60만 원</strong>이 됐습니다. 오른쪽 선은 날마다 업종들의 성적이 얼마나 흩어져 있었는지인데, <strong>1.4에서 79.5까지</strong> 계속 올라갑니다.</p>
+    <p class="defn">업종 수익률은 <strong>회사 크기만큼 비중을 줘서</strong> 평균했습니다. 실제로 돈이 많이 걸린 회사를 크게 반영하는 방식이라 업종 지수와 같고, 이것을 <strong>복리로 쌓아</strong> 실제 투자 결과와 맞췄습니다.</p>
+    <p class="figdesc">그림 왼쪽은 상위·하위 5개 업종입니다. 100만 원이 1등 업종에선 <strong>약 430만 원</strong>, 꼴찌 업종에선 <strong>약 60만 원</strong>이 됐습니다. 오른쪽 선은 업종 성적이 흩어진 정도로, <strong>1.4에서 79.5까지</strong> 올라갑니다.</p>
     <p>제 결론은 <strong>"업종 간 격차가 크게 벌어졌다"</strong>입니다.</p>
-    <p class="cut">점선처럼 큰 회사와 작은 회사를 똑같이 치면 절반 이하라서, 격차를 만든 건 대형 회사들입니다.</p>
+    <p class="cut">점선처럼 회사를 똑같은 비중으로 치면 절반 이하라서, 격차를 만든 건 대형 회사들입니다.</p>
   </div>
 </section>
 
 <!-- 4 -->
-<section id="s4" data-end="165">
-  <h2>4. Q3의 결론: 평소엔 따로, 위기엔 같이 <span class="time">2:00 – 2:45</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 5 (Q3) · 그림 왼쪽 선 → 그림 오른쪽 막대 → 아래 숫자 두 칸</div>
+<section id="s4" data-end="175">
+  <h2>4. Q3의 결론: 평소엔 따로, 위기엔 같이 <span class="time">2:05 – 2:55</span></h2>
+  <div class="screen"><b>[화면]</b> 슬라이드 5 (Q3) · 왼쪽 정의 상자 → 그림 왼쪽 선 → 오른쪽 막대</div>
   <div class="say">
     <p>셋째, 업종들은 같이 움직일까요? 상관계수는 <strong>1이면 똑같이, 0이면 따로</strong> 움직인다는 뜻입니다.</p>
-    <p class="figdesc">그림 왼쪽 선은 60거래일씩 끊어 본 업종 간 상관인데, 0.4에서 0.8 사이를 크게 오르내립니다. 평균은 0.649지만 날마다 달랐다는 뜻입니다. 그래서 날을 나눈 것이 오른쪽 막대입니다. 보통 날은 <strong>0.396</strong>, 시장이 크게 흔들린 날은 <strong>0.874</strong>입니다.</p>
+    <p class="defn">여기서는 반대로 업종 안 회사들을 <strong>똑같은 비중</strong>으로 평균했습니다. 대형주 한두 개에 업종 전체가 끌려가지 않게 하려는 것이고, 흔들린 날은 시장이 크게 오르거나 떨어진 <strong>상위 10%의 날</strong>로 잡았습니다.</p>
+    <p class="figdesc">왼쪽 선은 60일씩 끊어 본 상관으로, 0.4에서 0.8 사이를 크게 오르내립니다. 그래서 날을 나눈 게 오른쪽 막대입니다. 보통 날은 <strong>0.396</strong>, 흔들린 날은 <strong>0.874</strong>입니다.</p>
     <p>제 결론은 <strong>"평소엔 따로, 위기엔 같이"</strong>입니다. 업종을 나눠 투자하는 효과가 <strong>가장 필요할 때 약해집니다.</strong></p>
   </div>
 </section>
 
 <!-- 5 -->
-<section id="s5" data-end="220">
-  <h2>5. Q4의 결론: 거래량은 주가를 뒤따른다 <span class="time">2:45 – 3:40</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 6 (Q4) · 그림의 0 왼쪽 오르막 → 그림 아래 세 칸(① 전날 기준 → ② 당일 기준 → 이유)</div>
+<section id="s5" data-end="230">
+  <h2>5. Q4의 결론: 거래량은 주가를 뒤따른다 <span class="time">2:55 – 3:50</span></h2>
+  <div class="screen"><b>[화면]</b> 슬라이드 6 (Q4) · 왼쪽 정의 상자 → 그림의 0 왼쪽 오르막 → 그림 아래 세 칸</div>
   <div class="say">
-    <p>넷째, "거래량이 주가에 앞선다"는 말은 맞을까요? 거래량이 평소의 5배 넘게 터진 날 약 1만 6천 번을 봤습니다.</p>
-    <p class="figdesc">그림의 가로축 0이 거래량이 터진 날이고, 세로축은 그 전날 주가를 0으로 맞춘 수익률입니다. 선이 0이 되기 전부터 이미 아래에서 가파르게 올라옵니다. 터지기 전 나흘 동안 <strong>이미 약 11% 오른</strong> 겁니다.</p>
-    <p>전날을 기준으로 보면 20일 뒤 <strong>7.5% 올라</strong> 있지만, 기준을 하루 옮겨 급증 당일부터 보면 오히려 <strong>2.7% 떨어졌습니다.</strong> 제 결론은 <strong>"거래량은 주가를 앞서지 않고 뒤따른다"</strong>입니다.</p>
+    <p>넷째, "거래량이 주가에 앞선다"는 말은 맞을까요?</p>
+    <p class="defn">거래량 급증은 <strong>평소 한 달, 즉 20일 평균보다 5배 넘게</strong> 거래된 날로 정했습니다. 평소와 확실히 다른 날만 고르려는 것이고, 거래대금 100억 원 미만인 작은 회사는 착시를 막으려고 뺐습니다.</p>
+    <p class="figdesc">가로축 0이 거래량이 터진 날, 세로축은 그 전날 주가를 0으로 맞춘 수익률입니다. 선이 0 전부터 가파르게 올라옵니다. 터지기 전 나흘 동안 <strong>이미 약 11% 오른</strong> 겁니다.</p>
+    <p>전날 기준으로는 20일 뒤 <strong>7.5% 올라</strong> 있지만, 기준을 하루 옮겨 당일부터 보면 오히려 <strong>2.7% 떨어졌습니다.</strong> 제 결론은 <strong>"거래량은 주가를 앞서지 않고 뒤따른다"</strong>입니다.</p>
   </div>
 </section>
 
 <!-- 6 -->
-<section id="s6" data-end="280">
-  <h2>6. 이 분석으로 얻은 것 <span class="time">3:40 – 4:40</span></h2>
+<section id="s6" data-end="285">
+  <h2>6. 이 분석으로 얻은 것 <span class="time">3:50 – 4:45</span></h2>
   <div class="screen"><b>[화면]</b> 슬라이드 7 (나의 결론)은 넘기며 한 문장 → 슬라이드 8 (얻은 것)</div>
   <div class="say">
     <p>네 가지 결론을 정리하면 이 표와 같습니다. 이 분석으로 제가 얻은 것은 <strong>숫자를 볼 때 생긴 세 가지 습관</strong>입니다.</p>
     <p>첫째, <strong>평균을 나눠 봅니다.</strong> 0.649라는 평균 안에 0.396과 0.874라는 두 모습이 숨어 있었습니다.</p>
     <p>둘째, <strong>기준을 묻습니다.</strong> 기준점 하루 차이로 +7.5%가 −2.7%가 됐습니다.</p>
-    <p>셋째, <strong>자료를 의심합니다.</strong> 한 달이 통째로 비거나, 액면분할로 주가가 반토막 난 것처럼 보이는 날들이 있었습니다. <strong>분석의 절반은 이런 자료를 정리하는 일</strong>이었습니다.</p>
+    <p>셋째, <strong>자료를 의심합니다.</strong> 한 달이 통째로 비거나 반토막 난 듯 보이는 날들이 있었고, <strong>분석의 절반은 이런 자료를 정리하는 일</strong>이었습니다.</p>
   </div>
 </section>
 
 <!-- 7 -->
 <section id="s7" data-end="300">
-  <h2>7. 마무리 <span class="time">4:40 – 5:00</span></h2>
+  <h2>7. 마무리 <span class="time">4:45 – 5:00</span></h2>
   <div class="screen"><b>[화면]</b> 슬라이드 9 (감사합니다). 질문이 나오면 슬라이드 10·11 (부록)</div>
   <div class="say">
     <p>같은 자료라도 <strong>나눠 보고, 기준을 묻고, 의심해야</strong> 진짜 결론이 보인다는 것을 배웠습니다. 감사합니다.</p>
