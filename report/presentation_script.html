@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1차 발표 대본</title>
+<style>
+:root{
+  --bg:#f7f7f5; --card:#ffffff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e3e3e0;
+  --accent:#1f4e78; --accent-soft:#e8eef5; --warn:#a33a00; --warn-soft:#fff1e8;
+  --term:#2f6b3a; --term-soft:#eaf4ec; --cut:#8a8a8f;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141416; --card:#1d1d20; --ink:#ececef; --muted:#a0a0a8; --line:#33333a;
+    --accent:#8fb6e0; --accent-soft:#1f2a36; --warn:#ffb38a; --warn-soft:#3a2418;
+    --term:#9fd3a8; --term-soft:#1c2c20; --cut:#7a7a82;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141416; --card:#1d1d20; --ink:#ececef; --muted:#a0a0a8; --line:#33333a;
+  --accent:#8fb6e0; --accent-soft:#1f2a36; --warn:#ffb38a; --warn-soft:#3a2418;
+  --term:#9fd3a8; --term-soft:#1c2c20; --cut:#7a7a82;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.75;font-size:18px}
+.wrap{max-width:820px;margin:0 auto;padding:24px 16px 80px}
+header h1{font-size:28px;margin:8px 0 4px}
+header p{margin:0;color:var(--muted);font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  padding:10px 0;margin:16px 0 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar button{font:inherit;font-size:15px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);cursor:pointer}
+.bar button.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+#clock{font-variant-numeric:tabular-nums;font-size:22px;font-weight:700;min-width:84px}
+#clock.over{color:var(--warn)}
+#hint{color:var(--muted);font-size:14px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 20px}
+.toc a{font-size:14px;color:var(--accent);text-decoration:none;background:var(--accent-soft);
+  padding:3px 10px;border-radius:999px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+section h2{font-size:21px;margin:0 0 4px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.time{font-size:14px;font-weight:600;color:var(--accent);background:var(--accent-soft);
+  padding:2px 10px;border-radius:999px;white-space:nowrap;align-self:center}
+.screen{font-size:14px;color:var(--muted);margin:6px 0 10px;padding-left:10px;border-left:3px solid var(--line)}
+.screen b{color:var(--ink)}
+.say p{margin:0 0 12px}
+.say strong{background:linear-gradient(transparent 60%, var(--accent-soft) 60%)}
+.cut{color:var(--cut)}
+.cut::before{content:"✂ ";}
+.term{background:var(--term-soft);border-radius:10px;padding:10px 14px;margin:10px 0 14px;font-size:15.5px}
+.term b{color:var(--term)}
+.warn{background:var(--warn-soft);border-radius:10px;padding:10px 14px;margin:10px 0 14px;font-size:15.5px}
+.warn b{color:var(--warn)}
+.conclusion{border-top:1px dashed var(--line);margin-top:8px;padding-top:10px;font-weight:700}
+.conclusion span{font-weight:400;color:var(--muted);font-size:14px;display:block}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;margin:16px 0}
+summary{font-weight:700;font-size:19px;cursor:pointer}
+.qa dt{font-weight:700;margin-top:14px}
+.qa dd{margin:4px 0 0 0;color:var(--ink)}
+ul.check{list-style:none;padding:0;margin:8px 0 0}
+ul.check li{margin:6px 0}
+ul.check input{transform:scale(1.2);margin-right:8px}
+.legend{font-size:14px;color:var(--muted);margin:6px 0 0}
+@media (max-width:600px){body{font-size:17px} section,details{padding:14px}}
+@media print{.bar,.toc{display:none} section,details{break-inside:avoid} details{display:block} body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>1차 발표 대본 · 공통 질문 Q1~Q4</h1>
+  <p>목표 시간 <b>7분</b> · 발표 화면은 GitHub 저장소 README(위에서부터 스크롤)</p>
+  <p class="legend">
+    회색 <span class="cut">문장</span>은 시간이 모자라면 빼는 문장입니다. 초록 상자는 듣는 사람이 모를 수 있는 말을 풀어 쓴 부분으로, 그대로 읽으면 됩니다.
+  </p>
+</header>
+
+<div class="bar">
+  <button class="primary" id="startBtn" type="button">시작</button>
+  <button id="resetBtn" type="button">초기화</button>
+  <span id="clock">0:00</span>
+  <span id="hint">연습할 때 시작을 누르면 지금 어느 구간에 있어야 하는지 알려 줍니다</span>
+</div>
+
+<nav class="toc">
+  <a href="#s0">시작</a><a href="#s1">자료</a><a href="#s2">Q1</a><a href="#s3">Q2</a>
+  <a href="#s4">Q3</a><a href="#s5">Q4</a><a href="#s6">마무리</a><a href="#qa">예상 질문</a><a href="#check">체크리스트</a>
+</nav>
+
+<!-- 0 -->
+<section id="s0" data-end="20">
+  <h2>0. 시작 <span class="time">0:00 – 0:20</span></h2>
+  <div class="screen"><b>[화면]</b> README 맨 위 제목</div>
+  <div class="say">
+    <p>안녕하세요, [이름]입니다.</p>
+    <p>저는 네이버 증권의 종목 페이지를 <strong>2년 반 동안 매일 저장해 둔 자료</strong>를 전부 읽어서, 우리 주식시장이 그동안 어떻게 바뀌었는지 네 가지 질문으로 살펴봤습니다.</p>
+  </div>
+</section>
+
+<!-- 1 -->
+<section id="s1" data-end="80">
+  <h2>1. 어떤 자료를, 어떻게 정리했나 <span class="time">0:20 – 1:20</span></h2>
+  <div class="screen"><b>[화면]</b> §1 표 → 커버리지 그림 → §2 결함 표</div>
+  <div class="say">
+    <p>자료는 하루에 약 4,000개 종목 페이지씩, <strong>591일 동안 약 240만 개의 파일</strong>입니다.</p>
+    <p>이 자료를 그대로 쓰기 전에 몇 가지를 정리했습니다.</p>
+    <p>첫째, 처음 며칠은 일부 종목만 저장되어 있어서, 모든 종목이 저장되기 시작한 <strong>2024년 4월 15일부터 2026년 9월 2일까지</strong>를 분석했습니다.</p>
+    <p>둘째, ETF처럼 여러 주식을 묶은 상품이나 우선주는 빼고, <strong>일반 회사 주식만</strong> 남겼습니다.</p>
+    <p>셋째, 주식을 쪼개는 액면분할 같은 일이 있으면, 회사 가치는 그대로인데 주가가 하루에 반토막 난 것처럼 보입니다. 그래서 하루 가격 제한폭인 <strong>30%를 넘게 움직인 날은 계산에서 뺐습니다.</strong></p>
+    <p class="cut">그리고 2025년 7월 한 달은 자료가 통째로 비어 있어서, 그 앞뒤 날짜를 이어서 계산했습니다.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="s2" data-end="150">
+  <h2>2. Q1. 시가총액 순위는 얼마나 바뀌었나 <span class="time">1:20 – 2:30</span></h2>
+  <div class="screen"><b>[화면]</b> Q1 결과 표 → Q1 그림</div>
+  <div class="say">
+    <div class="term"><b>시가총액</b>은 회사 주식을 전부 사려면 드는 돈, 쉽게 말해 <b>시장이 매긴 회사의 몸값</b>입니다. 시가총액 순위는 몸값 순위라고 생각하시면 됩니다.</div>
+    <p>첫 번째 질문은 <strong>"2년 반 전 몸값 상위 30개 회사가 지금도 상위 30위 안에 있는가"</strong>입니다.</p>
+    <p>결과는 <strong>30개 중 19개만 남았고, 11개가 새로 들어왔습니다.</strong> 3분의 1 넘게 바뀐 셈입니다.</p>
+    <p>새로 들어온 회사들은 한화에어로스페이스 같은 <strong>방산</strong>, 두산에너빌리티 같은 <strong>원전</strong>, HD현대중공업 같은 <strong>조선</strong>, 그리고 HD현대일렉트릭 같은 <strong>전력기기</strong> 회사들입니다.</p>
+    <div class="warn"><b>그림 설명 전에 먼저 말하기:</b> "그림 제목에 21과 9라고 적혀 있는데, 이전 버전 라벨이 남은 것이고 실제 값은 막대에 적힌 19와 11입니다."</div>
+    <p class="cut">오른쪽 그림은 업종별로 회사들의 순위가 평균 몇 계단 움직였는지인데, 가장 크게 움직인 업종은 생명과학 관련 업종으로 평균 550계단이었습니다.</p>
+  </div>
+  <p class="conclusion">한 문장 결론: 2년 반 동안 상위 30위의 3분의 1 이상이 바뀌었고, 그 자리는 방산·원전·조선·전력기기 회사들이 채웠습니다.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3" data-end="225">
+  <h2>3. Q2. 업종 사이의 수익률 차이는 벌어졌나 <span class="time">2:30 – 3:45</span></h2>
+  <div class="screen"><b>[화면]</b> Q2 그림 (왼쪽 막대 → 오른쪽 선)</div>
+  <div class="say">
+    <div class="term"><b>업종</b>은 반도체, 조선, 은행처럼 비슷한 일을 하는 회사들의 묶음입니다. <b>누적 수익률</b>은 처음에 100만 원을 넣었다면 지금 얼마가 됐는지를 비율로 나타낸 것입니다.</div>
+    <p>두 번째 질문은 <strong>"잘 나가는 업종과 안 되는 업종의 차이가 커졌는가"</strong>입니다.</p>
+    <p>왼쪽 그림을 보면, 가장 많이 오른 업종은 100만 원이 <strong>약 430만 원</strong>이 됐고, 가장 부진한 업종은 <strong>약 60만 원</strong>으로 줄었습니다.</p>
+    <div class="term"><b>표준편차</b>는 여러 값이 <b>평균에서 얼마나 흩어져 있는지</b>를 나타내는 숫자입니다. 업종들의 성적이 비슷하면 작고, 들쭉날쭉하면 커집니다.</div>
+    <p>오른쪽 그림은 날마다 업종들의 성적이 얼마나 흩어져 있었는지를 그린 것입니다. 처음에는 <strong>1.4</strong>였는데 마지막에는 <strong>79.5</strong>로 커졌습니다. 차이가 아주 크게 벌어졌다는 뜻입니다.</p>
+    <p class="cut">점선은 큰 회사와 작은 회사를 똑같이 취급했을 때인데, 이때는 34.6으로 절반 이하입니다. 즉 차이를 벌린 건 업종 안의 대형 회사들입니다.</p>
+  </div>
+  <p class="conclusion">한 문장 결론: 업종 간 수익률 차이는 2년 반 동안 크게 벌어졌고, 그 차이는 업종 안의 대형 회사들이 만들었습니다.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4" data-end="300">
+  <h2>4. Q3. 업종들은 같이 움직이나, 따로 움직이나 <span class="time">3:45 – 5:00</span></h2>
+  <div class="screen"><b>[화면]</b> Q3 결과 표 → 첫 번째 Q3 그림 (오른쪽 막대 강조)</div>
+  <div class="say">
+    <div class="term"><b>상관계수</b>는 두 대상이 얼마나 같이 움직이는지를 −1에서 1 사이 숫자로 나타냅니다. <b>1에 가까우면 거의 똑같이 오르내리고, 0에 가까우면 서로 상관없이</b> 움직입니다.</div>
+    <p>세 번째 질문은 <strong>"업종들이 함께 오르고 함께 떨어지는가"</strong>입니다.</p>
+    <p>전체 기간 평균은 <strong>0.649</strong>로, 어느 정도 같이 움직이는 편입니다.</p>
+    <p>그런데 날을 둘로 나눠 보면 이야기가 달라집니다. 오른쪽 그림입니다. 시장이 조용한 <strong>보통 날에는 0.396</strong>으로 업종마다 꽤 따로 움직였지만, 시장이 크게 출렁인 <strong>상위 10% 날에는 0.874</strong>로 거의 모든 업종이 한꺼번에 움직였습니다.</p>
+    <p class="cut">평소에는 업종을 나눠 투자하면 위험이 분산되지만, 정작 시장이 크게 흔들릴 때는 그 효과가 줄어든다는 뜻입니다.</p>
+  </div>
+  <p class="conclusion">한 문장 결론: 업종들은 평소에는 따로 움직이지만, 시장이 크게 흔들리는 날에는 다 같이 움직입니다.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5" data-end="375">
+  <h2>5. Q4. 거래량이 먼저 늘고 주가가 따라오나 <span class="time">5:00 – 6:15</span></h2>
+  <div class="screen"><b>[화면]</b> Q4 그림 (진한 파란 선 → 빨간 점선)</div>
+  <div class="say">
+    <div class="term"><b>거래량</b>은 그날 사고팔린 주식의 수입니다. 여기서는 거래량이 <b>평소(최근 20일 평균)의 5배 넘게 터진 날</b>을 "거래량 급증"으로 봤고, 이런 날이 약 1만 6천 번 있었습니다.</div>
+    <p>네 번째 질문은 <strong>"거래량이 갑자기 늘면 그 뒤에 주가가 오르는가"</strong>입니다. 흔히 "거래량은 주가에 앞선다"는 말이 있어서 확인해 봤습니다.</p>
+    <p>그림은 급증 전날 주가를 0으로 맞추고 앞뒤를 평균 낸 것입니다. 급증 당일 평균 <strong>10% 넘게</strong> 올랐습니다.</p>
+    <p>그런데 왼쪽을 보면, 거래량이 터지기 <strong>전 나흘 동안 이미 약 11% 올라 있었습니다.</strong> 그리고 급증 뒤에는 선이 조금씩 내려와서, 20일 뒤에는 급증 날보다 <strong>약 3% 낮았습니다.</strong></p>
+    <p class="cut">빨간 점선처럼 주가가 떨어지면서 거래량이 터진 경우에는, 그 뒤로도 회복 없이 더 떨어졌습니다.</p>
+  </div>
+  <p class="conclusion">한 문장 결론: 거래량 급증은 주가 상승을 미리 알려 주기보다 이미 오른 뒤에 나타나고, 그 뒤에는 오히려 조금 되돌아갑니다.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6" data-end="420">
+  <h2>6. 마무리 <span class="time">6:15 – 7:00</span></h2>
+  <div class="screen"><b>[화면]</b> §5 표(정의를 바꾸면 결론이 바뀌는 경우)를 띄워 두고 말하기</div>
+  <div class="say">
+    <p>정리하겠습니다.</p>
+    <p>지난 2년 반 동안 <strong>몸값 상위권은 방산·원전·조선·전력기기 회사로 크게 바뀌었고</strong>, <strong>업종 간 성적 차이는 크게 벌어졌습니다.</strong> 업종들은 <strong>평소엔 따로, 위기엔 같이</strong> 움직였고, <strong>거래량 급증은 주가를 앞서기보다 뒤따랐습니다.</strong></p>
+    <p class="cut">이 표에 정리했듯이, 같은 질문이라도 계산 방법을 바꾸면 결론의 크기나 방향이 달라지는 경우가 있어서 함께 확인했습니다.</p>
+    <p>들어 주셔서 감사합니다.</p>
+  </div>
+</section>
+
+<details id="qa">
+  <summary>예상 질문과 답변</summary>
+  <dl class="qa">
+    <dt>Q1 그림 제목은 21/9인데 표는 19/11이에요.</dt>
+    <dd>제목은 이전 버전 코드에 직접 적어 둔 라벨이 남은 것이고, 막대에 적힌 19와 11이 실제 계산값입니다. 라벨을 계산값으로 바꾸는 수정 코드는 준비해 두었습니다.</dd>
+    <dt>그림에 업종 이름이 없고 번호만 있어요.</dt>
+    <dd>분석 서버에 한글 글꼴이 없어서 번호로 표시했습니다. 1위 업종은 생명과학도구및서비스이고, 나머지 이름은 수정 코드가 따로 정리하도록 해 두었습니다.</dd>
+    <dt>30% 넘게 움직인 날을 빼면 진짜 급등락도 빠지지 않나요?</dt>
+    <dd>맞습니다. 우리 시장의 하루 가격 제한폭이 30%라서, 이를 넘는 변동은 대부분 액면분할 같은 비정상 변화로 보고 뺐습니다. 다만 상장 첫날처럼 제한폭이 다른 경우도 함께 빠질 수 있다는 한계가 있습니다.</dd>
+    <dt>"상관 0.874"가 얼마나 큰 건가요?</dt>
+    <dd>1이 완전히 똑같이 움직이는 것이니, 0.874는 거의 모든 업종이 같은 방향으로 움직였다는 뜻입니다. 보통 날(0.396)의 두 배가 넘습니다.</dd>
+    <dt>거래량이 "앞서지 않는다"는 건 어떻게 판단했나요?</dt>
+    <dd>거래량이 터지기 전 나흘 동안 이미 약 11% 올랐고, 터진 뒤에는 오히려 조금 내려왔습니다. 그래서 거래량이 상승을 미리 알려 준다기보다 상승과 함께 또는 그 뒤에 나타난다고 판단했습니다.</dd>
+    <dt>배당은 계산에 넣었나요?</dt>
+    <dd>아니요. 자료에 주가만 있어서 주가 변화만으로 계산했습니다. 그래서 배당을 많이 주는 은행·통신 같은 업종은 실제보다 성적이 낮게 잡혔을 수 있습니다.</dd>
+    <dt>2년 반이라고 했는데 기간이 짧지 않나요?</dt>
+    <dd>처음 며칠은 일부 종목만 저장되어 있어서, 모든 종목이 저장된 날부터 썼습니다. 그래서 실제 분석 기간은 약 2년 5개월입니다.</dd>
+    <dt>재무제표 질문(Q5~Q9)은요?</dt>
+    <dd>질문별 정의와 분석 코드까지 준비해 두었고, 이번 발표 범위는 공통 질문 Q1~Q4입니다.</dd>
+  </dl>
+</details>
+
+<details id="check" open>
+  <summary>발표 전 체크리스트</summary>
+  <ul class="check">
+    <li><label><input type="checkbox"> GitHub README에서 그림이 모두 뜨는지 확인 (브라우저 확대 125~150%)</label></li>
+    <li><label><input type="checkbox"> Q5~Q9 부분(§4)은 발표 범위가 아니니 스크롤할 때 건너뛰기</label></li>
+    <li><label><input type="checkbox"> Q1 그림 제목(21/9) 설명 문장 외워 두기</label></li>
+    <li><label><input type="checkbox"> 스톱워치를 켜고 소리 내어 한 번 연습하기 (7분이 넘으면 회색 문장부터 빼기)</label></li>
+    <li><label><input type="checkbox"> [이름] 칸 채우기</label></li>
+  </ul>
+</details>
+
+</div>
+<script>
+(function(){
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section[data-end]'));
+  var clock = document.getElementById('clock'), hint = document.getElementById('hint');
+  var startBtn = document.getElementById('startBtn'), resetBtn = document.getElementById('resetBtn');
+  var LIMIT = 420, t0 = null, acc = 0, timer = null;
+  function fmt(s){ s = Math.floor(s); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+  function now(){ return acc + (t0 ? (Date.now() - t0)/1000 : 0); }
+  function tick(){
+    var s = now();
+    clock.textContent = fmt(s);
+    clock.classList.toggle('over', s > LIMIT);
+    var cur = sections.find(function(el){ return s < Number(el.dataset.end); });
+    if (s > LIMIT) hint.textContent = '7분을 넘었습니다. 회색 문장을 빼 보세요.';
+    else if (cur) hint.textContent = '지금은 "' + cur.querySelector('h2').firstChild.textContent.trim() + '" 구간이어야 합니다';
+  }
+  startBtn.addEventListener('click', function(){
+    if (t0){ acc = now(); t0 = null; clearInterval(timer); startBtn.textContent = '계속'; }
+    else { t0 = Date.now(); timer = setInterval(tick, 250); startBtn.textContent = '일시정지'; }
+    tick();
+  });
+  resetBtn.addEventListener('click', function(){
+    clearInterval(timer); t0 = null; acc = 0; startBtn.textContent = '시작';
+    clock.textContent = '0:00'; clock.classList.remove('over');
+    hint.textContent = '연습할 때 시작을 누르면 지금 어느 구간에 있어야 하는지 알려 줍니다';
+  });
+})();
+</script>
+</body>
+</html>
