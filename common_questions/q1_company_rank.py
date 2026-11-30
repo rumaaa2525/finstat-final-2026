@@ -12,8 +12,11 @@ JupyterLab 노트북 셀에 이 파일 내용을 통째로 붙여넣고 실행�
   - figures/common/q1_company_rank.png     시작 순위 → 종료 순위 연결 그림 (슬로프 차트)
   - 화면에 표 전체를 출력 (복사해서 전달하기 쉽도록)
 
-정의 (run_q12.py 의 Q1 과 동일)
-  - 유니버스: 업종명이 있는 보통주 (스팩·우선주·ETF 제외)
+정의
+  - 유니버스: 업종명이 있는 보통주 (스팩·우선주·ETF 제외, run_q12.py 와 동일)
+  - 시가총액: 종가 × 상장주식수 (억원). 네이버 시가총액 문자열을 읽은 market_cap 열은
+    1조 원 이상 회사의 '억' 단위가 잘리는 파싱 버그가 있어(02c_fix_tab1.py), 이를 대신한다.
+    종가나 주식수가 없는 행만 market_cap 을 쓴다.
   - 순위: 각 날짜의 전체 유니버스 시가총액 순위 (1위 = 가장 큼)
   - 시작일 = clean_q.pkl 의 첫 날(2024-04-15), 종료일 = 마지막 날(2026-09-02)
   - 상태: 유지(두 날 모두 30위 안) / 신규 진입(종료일에만) / 이탈(시작일에만)
@@ -63,6 +66,20 @@ df = pd.read_pickle(pkl)
 df['date'] = pd.to_datetime(df['date'])
 d0, d1 = df['date'].min(), df['date'].max()
 
+# 시가총액 = 종가 × 상장주식수 (억원)
+df['market_cap_raw'] = df['market_cap']
+if {'close', 'shares'} <= set(df.columns):
+    calc = df['close'] * df['shares'] / 1e8
+    df['market_cap'] = calc.where(calc > 0).fillna(df['market_cap_raw'])
+    big = df[(df['date'] == d0)].nlargest(60, 'market_cap')
+    n_raw = big['market_cap_raw'].round(0).nunique()
+    diff = ((big['market_cap'] - big['market_cap_raw']).abs() / big['market_cap']).median() * 100
+    print(f'[점검] 시작일 상위 60개: 서로 다른 시가총액 값 {n_raw}개(네이버 문자열 기준) → 동점 {60 - n_raw}건')
+    print(f'[점검] 종가×주식수 와 네이버 문자열 값의 차이 중앙값 {diff:.2f}%  (조 단위로 잘린 만큼)')
+    print(f'[점검] 종가×주식수로 계산된 비율: {calc.notna().mean() * 100:.1f}%')
+else:
+    print('주의: close·shares 열이 없어 네이버 문자열 시가총액(market_cap)을 그대로 씁니다.')
+
 def ranks(d):
     x = df[df['date'] == d][['code', 'name', 'sec', 'market_cap']].dropna(subset=['market_cap']).copy()
     x['rank'] = x['market_cap'].rank(ascending=False, method='first').astype(int)
@@ -78,8 +95,8 @@ t['name'] = names.reindex(t.index)
 t['sector'] = secs.reindex(t.index)
 t['rank_start'] = s['rank'].reindex(t.index)
 t['rank_end'] = e['rank'].reindex(t.index)
-t['mcap_start_jo'] = (s['market_cap'].reindex(t.index) / 10000).round(1)   # 억원 → 조원
-t['mcap_end_jo'] = (e['market_cap'].reindex(t.index) / 10000).round(1)
+t['mcap_start_jo'] = (s['market_cap'].reindex(t.index) / 10000).round(2)   # 억원 → 조원
+t['mcap_end_jo'] = (e['market_cap'].reindex(t.index) / 10000).round(2)
 t['rank_change'] = t['rank_start'] - t['rank_end']                          # +면 순위 상승
 in_s, in_e = t['rank_start'] <= TOP, t['rank_end'] <= TOP
 t['status'] = ['유지' if a and b else ('신규 진입' if b else '이탈') for a, b in zip(in_s, in_e)]
