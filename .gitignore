@@ -9,3 +9,6 @@ __pycache__/
 
 *.csv
 *.log
+
+# 분석 결과 표는 저장소에 올린다
+!outputs/q5_*.csv
