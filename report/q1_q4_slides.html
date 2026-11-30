@@ -81,6 +81,14 @@ h2{font-size:34px;line-height:1.3;font-weight:800;letter-spacing:-.01em;margin-b
 .sum div{border-radius:14px;padding:20px 22px;background:var(--navy-soft);display:flex;flex-direction:column;justify-content:center}
 .sum .q{font-size:16px;font-weight:700;color:var(--orange);margin-bottom:6px}
 .sum .a{font-size:23px;font-weight:800;line-height:1.4}
+.sum .d{font-size:16px;color:var(--muted);margin-top:8px;line-height:1.45}
+.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:1}
+.lessons>div{border-radius:14px;padding:22px 22px;background:var(--navy-soft);display:flex;flex-direction:column}
+.lessons .num{width:40px;height:40px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.lessons h3{font-size:30px;color:var(--navy);margin-bottom:12px}
+.lessons .ex{font-size:22px;line-height:1.6;flex:1}
+.lessons .ex b{color:var(--orange)}
+.lessons .from{font-size:14px;color:var(--muted);margin-top:10px}
 table{border-collapse:collapse;width:100%;font-size:17px}
 th,td{border-bottom:1px solid var(--line);padding:12px 12px;text-align:left;vertical-align:top;line-height:1.5}
 th{white-space:nowrap;font-size:15px;color:var(--muted);font-weight:700}
@@ -111,7 +119,7 @@ td:first-child{font-weight:800;color:var(--navy);white-space:nowrap}
 <section class="slide title">
   <div class="kicker">금융통계 기말 프로젝트 · 1차 발표</div>
   <h1>2년 반 동안 우리 주식시장은<br>어떻게 바뀌었나</h1>
-  <p class="lead">네이버 증권 종목 페이지를 매일 저장한 자료로 본 네 가지 질문</p>
+  <p class="lead">네 가지 질문에 대한 나의 결론과, 이 분석으로 얻은 것</p>
   <div class="qlist">
     <div><b>Q1</b>몸값 상위 30개 회사는 얼마나 바뀌었나</div>
     <div><b>Q2</b>업종 사이의 성적 차이는 벌어졌나</div>
@@ -138,19 +146,6 @@ td:first-child{font-weight:800;color:var(--navy);white-space:nowrap}
       <p class="note">날짜별로 저장된 파일 수. 처음 며칠은 947개 종목만 저장(왼쪽 주황 구간), 빨간 점은 파일이 크게 줄어든 날입니다. 그래프는 저장된 날만 이어 그려서 보이지 않지만, 2025년 7월은 한 달 가까이 통째로 비어 있습니다.</p>
     </div>
   </div>
-</section>
-
-<!-- 3 cleaning -->
-<section class="slide">
-  <div class="kicker">자료 정리</div>
-  <h2>그대로 쓰기 전에 네 가지를 정리했습니다</h2>
-  <div class="cards">
-    <div class="card"><h3>① 분석 기간</h3><p><b>2024-04-15 ~ 2026-09-02 (582거래일)</b></p><p class="why">처음 며칠은 947개 종목만 저장되어 있어서, 모든 종목이 저장되기 시작한 날부터 썼습니다.</p></div>
-    <div class="card"><h3>② 일반 회사 주식만</h3><p>ETF·ETN 1,923개, 스팩 149개, 우선주 232개 제외</p><p class="why">여러 주식을 묶은 상품이나 특수한 주식은 회사의 몸값과 성격이 다릅니다.</p></div>
-    <div class="card"><h3>③ 하루 30% 넘는 변동 제외 (914건)</h3><p>액면분할·감자로 가격이 끊긴 날</p><p class="why">주식을 쪼개면 회사 가치는 그대로인데 주가가 반토막 난 것처럼 보이기 때문입니다.</p></div>
-    <div class="card"><h3>④ 업종은 마지막 날 기준</h3><p>중간에 업종이 바뀐 220개 종목</p><p class="why">날마다 다른 업종에 넣으면 업종 성적이 종목 출입 때문에 튑니다.</p></div>
-  </div>
-  <p class="note" style="margin-top:16px">남는 한계: 배당이 빠진 주가 변화만으로 계산 · 분석 기간이 약 2년 5개월로 "2년 반"보다 조금 짧음</p>
 </section>
 
 <!-- 4 Q1 -->
@@ -258,20 +253,50 @@ td:first-child{font-weight:800;color:var(--navy);white-space:nowrap}
 
 <!-- 8 summary -->
 <section class="slide">
-  <div class="kicker">정리</div>
-  <h2>2년 반 동안의 우리 주식시장</h2>
+  <div class="kicker">나의 결론</div>
+  <h2>2년 반 동안 우리 주식시장에서 일어난 일</h2>
   <div class="sum">
-    <div><div class="q">Q1 몸값 순위</div><div class="a">상위권이 방산·원전·조선·전력기기 중심으로 크게 바뀌었다</div></div>
-    <div><div class="q">Q2 업종 간 차이</div><div class="a">성적 차이가 1.4 → 79.5로 크게 벌어졌다</div></div>
-    <div><div class="q">Q3 같이 움직이나</div><div class="a">평소엔 따로(0.40), 흔들릴 땐 같이(0.87) → 위기에 분산 효과가 사라짐</div></div>
-    <div><div class="q">Q4 거래량과 주가</div><div class="a">기준점을 옮기자 "거래량이 앞선다"가 뒤집혔다</div></div>
+    <div><div class="q">Q1 몸값 순위</div><div class="a">시장의 주인공이 바뀌었다</div><div class="d">상위 30개 중 11개 교체 · 방산·원전·조선·전력기기</div></div>
+    <div><div class="q">Q2 업종 간 차이</div><div class="a">업종 간 격차가 크게 벌어졌다</div><div class="d">흩어짐 1.4 → 79.5 · 대형 회사가 주도</div></div>
+    <div><div class="q">Q3 같이 움직이나</div><div class="a">평소엔 따로, 위기엔 같이 움직인다</div><div class="d">상관 0.40 → 0.87 · 분산 효과가 위기에 약해짐</div></div>
+    <div><div class="q">Q4 거래량과 주가</div><div class="a">거래량은 주가를 앞서지 않고 뒤따랐다</div><div class="d">급증 전 4일 이미 +11% · 당일 기준 20일 뒤 −2.7%</div></div>
   </div>
-  <div class="answer" style="margin-top:16px"><span>같은 자료, 다른 결론</span>평균을 나눠 보고(Q3), 기준점을 옮겨 보니(Q4) 같은 자료에서 전혀 다른 결론이 보였습니다.</div>
+</section>
+
+<!-- lessons -->
+<section class="slide">
+  <div class="kicker">이 분석으로 얻은 것</div>
+  <h2>숫자를 볼 때 생긴 세 가지 습관</h2>
+  <div class="lessons">
+    <div><div class="num">1</div><h3>평균을 나눠 본다</h3><p class="ex">평균 0.649 안에 <b>0.396</b>(보통 날)과 <b>0.874</b>(흔들린 날)라는 전혀 다른 두 모습이 있었다</p><p class="from">Q3 · Q2</p></div>
+    <div><div class="num">2</div><h3>기준을 묻는다</h3><p class="ex">기준점을 하루 옮기자 20일 뒤 수익률이 <b>+7.5% → −2.7%</b>로 뒤집혔다</p><p class="from">Q4 · Q1</p></div>
+    <div><div class="num">3</div><h3>자료를 의심한다</h3><p class="ex">한 달 통째로 빈 2025년 7월, 액면분할로 반토막 난 듯 보이는 <b>914건</b>. 분석의 절반은 정리였다</p><p class="from">자료 정리</p></div>
+  </div>
+  <div class="answer" style="margin-top:18px"><span>한 문장으로</span>같은 자료라도 나눠 보고, 기준을 묻고, 의심해야 진짜 결론이 보인다는 것을 배웠습니다.</div>
+</section>
+
+<!-- 10 end -->
+<section class="slide end">
+  <h1>감사합니다</h1>
+  <p class="lead" style="margin-top:14px">질문 받겠습니다</p>
+</section>
+
+<!-- 3 cleaning -->
+<section class="slide">
+  <div class="kicker">부록 · 자료 정리</div>
+  <h2>그대로 쓰기 전에 네 가지를 정리했습니다</h2>
+  <div class="cards">
+    <div class="card"><h3>① 분석 기간</h3><p><b>2024-04-15 ~ 2026-09-02 (582거래일)</b></p><p class="why">처음 며칠은 947개 종목만 저장되어 있어서, 모든 종목이 저장되기 시작한 날부터 썼습니다.</p></div>
+    <div class="card"><h3>② 일반 회사 주식만</h3><p>ETF·ETN 1,923개, 스팩 149개, 우선주 232개 제외</p><p class="why">여러 주식을 묶은 상품이나 특수한 주식은 회사의 몸값과 성격이 다릅니다.</p></div>
+    <div class="card"><h3>③ 하루 30% 넘는 변동 제외 (914건)</h3><p>액면분할·감자로 가격이 끊긴 날</p><p class="why">주식을 쪼개면 회사 가치는 그대로인데 주가가 반토막 난 것처럼 보이기 때문입니다.</p></div>
+    <div class="card"><h3>④ 업종은 마지막 날 기준</h3><p>중간에 업종이 바뀐 220개 종목</p><p class="why">날마다 다른 업종에 넣으면 업종 성적이 종목 출입 때문에 튑니다.</p></div>
+  </div>
+  <p class="note" style="margin-top:16px">남는 한계: 배당이 빠진 주가 변화만으로 계산 · 분석 기간이 약 2년 5개월로 "2년 반"보다 조금 짧음</p>
 </section>
 
 <!-- 9 definitions -->
 <section class="slide">
-  <div class="kicker">확인</div>
+  <div class="kicker">부록 · 확인</div>
   <h2>계산 방법을 바꾸면 결론이 달라지는가</h2>
   <table>
     <thead><tr><th>질문</th><th>바꾼 방법</th><th>결과</th></tr></thead>
@@ -283,12 +308,6 @@ td:first-child{font-weight:800;color:var(--navy);white-space:nowrap}
       <tr><td>Q4</td><td>주가가 떨어지면서 거래량이 터진 경우만</td><td>오른 경우는 조금 되돌아가지만, <b>떨어진 경우는 되돌림 없이 더 하락</b></td></tr>
     </tbody>
   </table>
-</section>
-
-<!-- 10 end -->
-<section class="slide end">
-  <h1>감사합니다</h1>
-  <p class="lead" style="margin-top:14px">질문 받겠습니다</p>
 </section>
 
 </div></div>
