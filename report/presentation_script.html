@@ -129,20 +129,21 @@ ul.check input{transform:scale(1.2);margin-right:8px}
 <!-- 3 -->
 <section id="s3" data-end="175">
   <h2>3. Q1 시가총액 순위 <span class="time">1:45 – 2:55</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 5 (Q1) · 왼쪽 계산식 → 위 19·11 막대 → 아래 신규 진입·이탈 목록</div>
+  <div class="screen"><b>[화면]</b> 슬라이드 5 (Q1) · 왼쪽 계산식 → 위 19·11 막대 → 아래 신규 진입·이탈 목록 → 슬라이드 6 (Q1 업종 단위)</div>
   <div class="say">
     <p>첫 번째 질문은 시가총액 순위의 변화입니다.</p>
     <p class="defn">시작일 <strong>2024년 4월 15일</strong>과 종료일 <strong>2026년 9월 2일</strong>에 보통주 전체의 시가총액 순위를 매기고, 두 시점 <strong>상위 30개의 교집합 크기</strong>로 유지 종목 수를 셉니다. 시가총액은 <strong>종가 × 상장주식수</strong>로 계산했습니다. 네이버 시가총액 문자열은 파싱 과정에서 억 단위가 절단되어 동점이 생겼기 때문입니다.</p>
     <p class="figdesc">결과는 <strong>30개 중 19개 유지, 11개 교체</strong>입니다. 효성중공업이 112위에서 26위, LS ELECTRIC이 83위에서 23위로 올라왔고, SK스퀘어와 삼성전기는 30위 밖에서 <strong>3위, 4위</strong>가 됐습니다. 반대로 에코프로비엠은 15위에서 66위, 카카오는 17위에서 51위로 밀려났습니다.</p>
     <p class="cut">삼성전자와 SK하이닉스는 1·2위를 유지했고 시가총액은 각각 약 3배, 8.6배가 됐습니다.</p>
     <p>즉 교체는 개별 종목의 등락이 아니라, <strong>2차전지·인터넷에서 방산·원전·조선·전력기기·반도체로의 산업 테마 전환</strong>을 반영합니다.</p>
+    <p class="defn"><b>[다음 슬라이드 6]</b> 업종 단위로 보면, 평균 절대 순위 이동 기준으로는 <strong>생명과학도구및서비스가 550위</strong>로 가장 크지만, 시작 순위 대비 변화율로 재면 <strong>양방향미디어와서비스(69.8%)</strong>가 1위로 바뀝니다. 절대 기준은 하위 순위 종목이 많은 업종을 과대평가하기 때문에, 주 결과는 회사 단위로 제시했습니다.</p>
   </div>
 </section>
 
 <!-- 4 -->
 <section id="s4" data-end="230">
   <h2>4. Q2 업종 간 수익률 격차 <span class="time">2:55 – 3:50</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 6 (Q2) · 왼쪽 계산식 → 그림 왼쪽 막대 → 그림 오른쪽 선 → 아래 숫자</div>
+  <div class="screen"><b>[화면]</b> 슬라이드 7 (Q2) · 왼쪽 계산식 → 그림 왼쪽 막대 → 그림 오른쪽 선 → 아래 숫자</div>
   <div class="say">
     <p>두 번째 질문은 업종 간 수익률 격차입니다.</p>
     <p class="defn">업종 일별 수익률은 <strong>전일 시가총액 가중 평균</strong>으로 정의하고, 이를 복리 누적한 업종 누적 수익률의 <strong>횡단면 표준편차</strong>를 격차 지표로 썼습니다. 시가총액 가중은 업종지수와 같은 투자 가능한 포트폴리오를 반영하기 위한 것이고, 동일가중은 강건성 비교용입니다.</p>
@@ -154,19 +155,20 @@ ul.check input{transform:scale(1.2);margin-right:8px}
 <!-- 5 -->
 <section id="s5" data-end="290">
   <h2>5. Q3 업종 간 동조화 <span class="time">3:50 – 4:50</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 7 (Q3) · 왼쪽 계산식 → 그림 왼쪽 이동 상관 → 오른쪽 막대</div>
+  <div class="screen"><b>[화면]</b> 슬라이드 8 (Q3) · 왼쪽 계산식 → 그림 왼쪽 이동 상관 → 오른쪽 막대</div>
   <div class="say">
     <p>세 번째 질문은 업종 간 동조화입니다.</p>
     <p class="defn">여기서는 업종 수익률을 <strong>동일가중</strong>으로 정의해 대형주 한두 종목이 업종을 지배하지 않게 했고, <strong>모든 업종 쌍의 피어슨 상관을 평균</strong>했습니다. 시장 충격일은 업종 평균 수익률의 <strong>절댓값이 상위 10%인 날</strong>, 약 58일입니다.</p>
     <p class="figdesc">무조건부 평균 상관은 <strong>0.649</strong>지만, 60일 이동 상관은 0.4에서 0.8 사이를 크게 오갑니다. 충격일과 평상시로 나누면 <strong>평상시 0.396, 충격일 0.874</strong>로 2.2배 차이가 납니다. 시가총액 가중으로도 0.290과 0.708로 방향이 같습니다.</p>
-    <p>따라서 <strong>업종 분산의 위험 감소 효과는 하락 국면에서 약화</strong>됩니다. 다만 고변동 구간의 조건부 상관은 상향 편의를 가질 수 있어, 차이의 일부는 그 효과일 수 있습니다.</p>
+    <p>따라서 <strong>업종 분산의 위험 감소 효과는 하락 국면에서 약화</strong>됩니다.</p>
+    <p class="cut">다만 고변동 구간의 조건부 상관은 상향 편의를 가질 수 있어, 차이의 일부는 그 효과일 수 있습니다.</p>
   </div>
 </section>
 
 <!-- 6 -->
 <section id="s6" data-end="355">
   <h2>6. Q4 거래량과 가격의 선후관계 <span class="time">4:50 – 5:55</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 8 (Q4) · 왼쪽 계산식 → 그림 아래 범례로 네 선 → 아래 세 칸</div>
+  <div class="screen"><b>[화면]</b> 슬라이드 9 (Q4) · 왼쪽 계산식 → 그림 아래 범례로 네 선 → 아래 세 칸</div>
   <div class="say">
     <p>네 번째 질문은 거래량과 가격의 선후관계입니다.</p>
     <p class="defn">거래량 급증은 <strong>거래대금 100억 원 이상이면서 거래량이 직전 20일 평균의 5배 이상</strong>인 날로 정의했고, 15,861건입니다. 사건 전 5일부터 후 20일까지 <strong>사건 평균 일별 수익률을 복리 누적</strong>했습니다.</p>
@@ -178,7 +180,7 @@ ul.check input{transform:scale(1.2);margin-right:8px}
 <!-- 7 -->
 <section id="s7" data-end="395">
   <h2>7. 결론과 방법론적 교훈 <span class="time">5:55 – 6:35</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 9 (나의 결론)은 한 문장 → 슬라이드 10 (방법론적 교훈)</div>
+  <div class="screen"><b>[화면]</b> 슬라이드 10 (나의 결론)은 한 문장 → 슬라이드 11 (방법론적 교훈)</div>
   <div class="say">
     <p>네 가지 결론은 이 표와 같습니다. 분석에서 얻은 <strong>방법론적 교훈</strong>은 세 가지입니다.</p>
     <p>첫째, <strong>평균을 분해</strong>해야 합니다. 0.649라는 무조건부 평균은 두 국면의 혼합이었습니다.</p>
@@ -190,7 +192,7 @@ ul.check input{transform:scale(1.2);margin-right:8px}
 <!-- 8 -->
 <section id="s8" data-end="420">
   <h2>8. 마무리 <span class="time">6:35 – 7:00</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 11 (감사합니다, 저장소 주소). 질문이 나오면 슬라이드 12 (부록)</div>
+  <div class="screen"><b>[화면]</b> 슬라이드 12 (감사합니다, 저장소 주소). 질문이 나오면 슬라이드 13 (부록)</div>
   <div class="say">
     <p>결론은 정의와 자료 검증에 따라 달라질 수 있어, <strong>정의를 명시하고 대안 정의로 강건성을 확인</strong>하는 방식으로 분석했습니다. 코드와 결과는 저장소에서 모두 확인하실 수 있습니다. 감사합니다.</p>
   </div>
