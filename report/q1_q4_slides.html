@@ -116,6 +116,16 @@ h2{font-size:34px;line-height:1.3;font-weight:800;letter-spacing:-.01em;margin-b
 .legend4 span{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .legend4 i{display:inline-block;width:30px;height:0}
 .legend4 b{color:var(--navy)}
+.inout{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0}
+.inout .hd{font-size:15px;font-weight:800;margin-bottom:4px}
+.inout .hd.in{color:var(--orange)} .inout .hd.out{color:#7a7a7a}
+.inout ul{list-style:none;margin:0;padding:0}
+.inout li{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:baseline;font-size:14px;line-height:1.3;padding:2.5px 6px;border-bottom:1px solid var(--line)}
+.inout .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inout .sc{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.inout .rk{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.inout li.in .rk b{color:var(--orange)} .inout li.out .rk b{color:#7a7a7a}
+.inout li.in:nth-child(-n+2){background:var(--orange-soft)}
 table{border-collapse:collapse;width:100%;font-size:17px}
 th,td{border-bottom:1px solid var(--line);padding:12px 12px;text-align:left;vertical-align:top;line-height:1.5}
 th{white-space:nowrap;font-size:15px;color:var(--muted);font-weight:700}
@@ -206,7 +216,7 @@ td:first-child{font-weight:800;color:var(--navy);white-space:nowrap}
     <div class="card"><h3>③ 하루 30% 넘는 변동 제외 (914건)</h3><p>액면분할·감자로 가격이 끊긴 날</p><p class="why">주식을 쪼개면 회사 가치는 그대로인데 주가가 반토막 난 것처럼 보이기 때문입니다.</p></div>
     <div class="card"><h3>④ 업종은 마지막 날 기준</h3><p>중간에 업종이 바뀐 220개 종목</p><p class="why">날마다 다른 업종에 넣으면 업종 성적이 종목 출입 때문에 튑니다.</p></div>
   </div>
-  <p class="note" style="margin-top:16px">남는 한계: 배당이 빠진 주가 변화만으로 계산 · 분석 기간이 약 2년 5개월로 "2년 반"보다 조금 짧음</p>
+  <p class="note" style="margin-top:16px"><b style="color:var(--orange)">추가로 찾은 결함:</b> 시가총액 문자열을 읽는 코드가 1조 원 이상 회사의 억 단위를 잘라냄(상위 60개 중 동점 35건) → 종가 × 상장주식수로 다시 계산<br>남는 한계: 배당이 빠진 주가 변화만으로 계산 · 분석 기간이 약 2년 5개월로 "2년 반"보다 조금 짧음</p>
 </section>
 
 <!-- 4 Q1 -->
@@ -215,28 +225,22 @@ td:first-child{font-weight:800;color:var(--navy);white-space:nowrap}
   <h2>2년 반 전 몸값 상위 30개 회사 중 11개가 바뀌었습니다</h2>
   <div class="row">
     <aside class="defbox">
-      <div><span class="h">정의</span><p><b>시가총액</b>(시장이 매긴 회사의 몸값) 순위를 <b>2024년 4월 15일</b>(시작일)과 <b>2026년 9월 2일</b>(종료일) 두 시점에서 비교</p></div>
-      <div><span class="h">계산 방법</span><p class="f">남은 회사 = 시작일 상위 30 ∩ 종료일 상위 30</p><p class="f">업종별 이동 = 업종 안 회사들의 |시작 순위 − 종료 순위| 평균</p></div>
-      <div><span class="h">왜 이렇게?</span><ul><li>상위 30개는 시장을 대표하는 대형 회사들</li><li>같은 두 날짜를 비교해야 "바뀐 수"를 직접 셀 수 있음</li><li>"몇 계단"은 가장 직관적인 이동 크기 (비율 기준은 부록)</li></ul></div>
+      <div><span class="h">정의</span><p><b>시가총액</b>(회사의 몸값) 순위를 <b>2024년 4월 15일</b>과 <b>2026년 9월 2일</b> 두 날에 비교</p></div>
+      <div><span class="h">계산 방법</span><p class="f">시가총액 = 종가 × 상장주식수</p><p class="f">남은 회사 = 시작일 상위 30 ∩ 종료일 상위 30</p></div>
+      <div><span class="h">왜 이렇게?</span><ul><li>상위 30개는 시장을 대표하는 대형 회사들</li><li>같은 두 날짜라야 바뀐 수를 셀 수 있음</li><li>네이버 표기 값은 억 단위가 잘려 <b>동점 35건</b> → 종가 × 주식수로 다시 계산</li></ul></div>
     </aside>
-    <div class="col" style="flex:1">
+    <div class="col" style="flex:1;gap:10px">
       <div class="split">
         <div style="flex:19;background:var(--navy)">2026-09-02에도 남은 회사 19</div>
         <div style="flex:11;background:var(--orange)">새로 들어온 11</div>
       </div>
-      <div class="chips sm">
-        <span class="chip"><b>방산</b> 한화에어로스페이스</span>
-        <span class="chip"><b>원전</b> 두산에너빌리티</span>
-        <span class="chip"><b>조선</b> HD현대중공업 · 한화오션</span>
-        <span class="chip"><b>전력기기</b> LS ELECTRIC · HD현대일렉트릭 · 효성중공업</span>
-        <span class="chip"><b>비철금속</b> 고려아연</span>
-        <span class="chip"><b>은행</b> 우리금융지주</span>
+      <div class="inout">
+        <div><p class="hd in">새로 들어온 11개</p><ul><li class="in"><span class="nm">SK스퀘어</span><span class="sc">반도체</span><span class="rk">35위 → <b>3위</b></span></li><li class="in"><span class="nm">삼성전기</span><span class="sc">전자장비</span><span class="rk">34위 → <b>4위</b></span></li><li class="in"><span class="nm">한화에어로스페이스</span><span class="sc">방산</span><span class="rk">38위 → <b>11위</b></span></li><li class="in"><span class="nm">두산에너빌리티</span><span class="sc">원전·기계</span><span class="rk">44위 → <b>13위</b></span></li><li class="in"><span class="nm">HD현대중공업</span><span class="sc">조선</span><span class="rk">39위 → <b>15위</b></span></li><li class="in"><span class="nm">LS ELECTRIC</span><span class="sc">전력기기</span><span class="rk">83위 → <b>23위</b></span></li><li class="in"><span class="nm">효성중공업</span><span class="sc">전력기기</span><span class="rk">112위 → <b>26위</b></span></li><li class="in"><span class="nm">HD현대일렉트릭</span><span class="sc">전력기기</span><span class="rk">50위 → <b>27위</b></span></li><li class="in"><span class="nm">우리금융지주</span><span class="sc">은행</span><span class="rk">43위 → <b>28위</b></span></li><li class="in"><span class="nm">고려아연</span><span class="sc">비철금속</span><span class="rk">41위 → <b>29위</b></span></li><li class="in"><span class="nm">한화오션</span><span class="sc">조선</span><span class="rk">45위 → <b>30위</b></span></li></ul></div>
+        <div><p class="hd out">빠진 11개</p><ul><li class="out"><span class="nm">LG화학</span><span class="sc">2차전지</span><span class="rk">10위 → <b>39위</b></span></li><li class="out"><span class="nm">에코프로비엠</span><span class="sc">2차전지</span><span class="rk">15위 → <b>66위</b></span></li><li class="out"><span class="nm">카카오</span><span class="sc">인터넷</span><span class="rk">17위 → <b>51위</b></span></li><li class="out"><span class="nm">포스코퓨처엠</span><span class="sc">2차전지</span><span class="rk">18위 → <b>50위</b></span></li><li class="out"><span class="nm">메리츠금융지주</span><span class="sc">증권</span><span class="rk">22위 → <b>33위</b></span></li><li class="out"><span class="nm">한미반도체</span><span class="sc">반도체장비</span><span class="rk">23위 → <b>35위</b></span></li><li class="out"><span class="nm">에코프로</span><span class="sc">2차전지</span><span class="rk">24위 → <b>62위</b></span></li><li class="out"><span class="nm">한국전력</span><span class="sc">전기</span><span class="rk">26위 → <b>36위</b></span></li><li class="out"><span class="nm">HLB</span><span class="sc">바이오</span><span class="rk">27위 → <b>116위</b></span></li><li class="out"><span class="nm">LG</span><span class="sc">지주</span><span class="rk">28위 → <b>44위</b></span></li><li class="out"><span class="nm">크래프톤</span><span class="sc">게임</span><span class="rk">30위 → <b>69위</b></span></li></ul></div>
       </div>
-      <p style="font-size:16px;font-weight:700;margin-top:2px">업종별 평균 순위 이동 (상위 8개 업종)</p>
-      <div class="bars sm" id="q1bars"></div>
     </div>
   </div>
-  <div class="answer" style="margin-top:14px"><span>나의 결론</span>시장의 주인공이 바뀌었습니다. 그 자리는 방산·원전·조선·전력기기 회사들이 채웠습니다.</div>
+  <div class="answer" style="margin-top:12px"><span>나의 결론</span>시장의 주인공이 바뀌었습니다. 2차전지·인터넷이 빠진 자리를 방산·원전·조선·전력기기가 채웠습니다.</div>
 </section>
 
 <!-- 5 Q2 -->
@@ -329,7 +333,7 @@ td:first-child{font-weight:800;color:var(--navy);white-space:nowrap}
   <div class="lessons">
     <div><div class="num">1</div><h3>평균을 나눠 본다</h3><p class="ex">평균 0.649 안에 <b>0.396</b>(보통 날)과 <b>0.874</b>(흔들린 날)라는 전혀 다른 두 모습이 있었다</p><p class="from">Q3 · Q2</p></div>
     <div><div class="num">2</div><h3>기준을 묻는다</h3><p class="ex">기준점을 하루 옮기자 20일 뒤 수익률이 <b>+7.5% → −2.7%</b>로 뒤집혔다</p><p class="from">Q4 · Q1</p></div>
-    <div><div class="num">3</div><h3>자료를 의심한다</h3><p class="ex">한 달 통째로 빈 2025년 7월, 액면분할로 반토막 난 듯 보이는 <b>914건</b>. 분석의 절반은 정리였다</p><p class="from">자료 정리</p></div>
+    <div><div class="num">3</div><h3>자료를 의심한다</h3><p class="ex">시가총액에 이상한 <b>동점 35건</b> → 코드를 의심해 보니 억 단위가 잘리는 버그였다. 분석의 절반은 정리였다</p><p class="from">자료 정리</p></div>
   </div>
   <div class="answer" style="margin-top:18px"><span>한 문장으로</span>같은 자료라도 나눠 보고, 기준을 묻고, 의심해야 진짜 결론이 보인다는 것을 배웠습니다.</div>
 </section>
@@ -367,7 +371,7 @@ td:first-child{font-weight:800;color:var(--navy);white-space:nowrap}
   // Q1 bars (README 값)
   var data=[["1위 생명과학도구및서비스",550],["2위 업종",453],["3위 업종",449],["4위 업종",409],["5위 업종",383],["6위 업종",363],["7위 업종",362],["8위 업종",358]];
   var host=document.getElementById('q1bars');
-  data.forEach(function(d,i){
+  if(host) data.forEach(function(d,i){
     var r=document.createElement('div'); r.className='bar';
     r.innerHTML='<div class="lab">'+d[0]+'</div><div><div class="t" style="width:'+(d[1]/550*100)+'%;'+(i?'opacity:.55':'')+'"></div></div><div class="v">'+d[1]+'계단</div>';
     host.appendChild(r);
