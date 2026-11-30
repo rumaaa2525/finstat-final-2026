@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 plt.rcParams['axes.unicode_minus'] = False
-os.makedirs("outputs", exist_ok=True)
+os.makedirs("figures/common", exist_ok=True); os.makedirs("tables/common", exist_ok=True)
 df = pd.read_pickle("data_processed/clean_q.pkl").sort_values(['code', 'date'])
 dates = sorted(df['date'].unique())
 
@@ -28,8 +28,8 @@ top8 = sq_abs.head(8).iloc[::-1]
 ax2.barh(range(len(top8)), top8.values, color='#2e75b6', height=0.6)
 ax2.set_yticks(range(len(top8))); ax2.set_yticklabels([f"Rank-{8-i} Sector" for i in range(len(top8))])
 ax2.set_xlabel("Mean Absolute Rank Change"); ax2.set_title("Q1-B. Top 8 Sectors by Rank Shift", fontweight='bold'); ax2.grid(axis='x', alpha=0.3)
-plt.tight_layout(); plt.savefig("outputs/q1_def.png"); plt.close()
+plt.tight_layout(); plt.savefig("figures/common/q1_def.png"); plt.close()
 
 meta = {"q1_ret": int(ret_c), "q1_new": int(30-ret_c), "q1_top_abs": sq_abs.index[0], "q1_top_abs_v": round(float(sq_abs.iloc[0]), 1), "q1_top_pct": sq_pct.index[0], "q1_top_pct_v": round(float(sq_pct.iloc[0])*100, 1)}
-json.dump(meta, open("outputs/meta.json", "w", encoding="utf-8"), ensure_ascii=False)
+json.dump(meta, open("tables/meta.json", "w", encoding="utf-8"), ensure_ascii=False)
 print("1/5 완료: Q1 차트 생성 성공")

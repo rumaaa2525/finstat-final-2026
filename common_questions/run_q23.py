@@ -24,7 +24,7 @@ ax1.set_title("Q2-A. Cumulative Return Spread (%p)", fontweight='bold'); ax1.leg
 ax2.plot(cm.index, cm.std(axis=1)*100, '-o', ms=3.5, color='#ed7d31', label='(a) Cap-Weighted Monthly')
 ax2.plot(em.index, em.std(axis=1)*100, '--s', ms=3, color='#5b9bd5', label='(b) Equal-Weighted Monthly')
 ax2.set_title("Q2-B. Monthly Dispersion (%p)", fontweight='bold'); ax2.legend(); ax2.grid(alpha=0.3)
-plt.tight_layout(); plt.savefig("outputs/q2_sector_divergence.png"); plt.close()
+plt.tight_layout(); plt.savefig("figures/common/q2_sector_divergence.png"); plt.close()
 
 rc = [cap_d.iloc[i-60:i].corr().values[np.triu_indices(cap_d.shape[1], 1)].mean() for i in range(60, len(cap_d))]
 rd = pd.to_datetime(cap_d.index[60:])
@@ -39,5 +39,5 @@ ax1.set_title("Q3-A. 60-Day Rolling Pairwise Correlation", fontweight='bold'); a
 b = ax2.bar(['Normal (90%)', 'Shock (10%)'], [m_nm, m_sh], color=['#5b9bd5','#c00000'], width=0.45)
 for x in b: ax2.text(x.get_x()+x.get_width()/2, x.get_height()+0.015, f"{x.get_height():.3f}", ha='center', fontweight='bold')
 ax2.set_ylim(0, max(m_sh, m_nm)*1.25); ax2.set_title("Q3-B. Co-movement by Regime", fontweight='bold')
-plt.tight_layout(); plt.savefig("outputs/q3_sector_correlation.png"); plt.close()
+plt.tight_layout(); plt.savefig("figures/common/q3_sector_correlation.png"); plt.close()
 print("Q2, Q3 저장 완료")

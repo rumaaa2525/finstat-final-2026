@@ -36,8 +36,8 @@ for entry in sorted(os.listdir(BASE_DIR)):
         other_dirs.append(entry)
 
 df = pd.DataFrame(records)
-os.makedirs("outputs", exist_ok=True)
-df.to_csv("outputs/archive_scan_summary.csv", index=False)
+os.makedirs("tables/data", exist_ok=True)
+df.to_csv("tables/data/archive_scan_summary.csv", index=False)
 
 print("=== 아카이브 전수 스캔 결과 ===")
 print(f"날짜 폴더 수: {len(df)}일 ({df['date'].min()} ~ {df['date'].max()})")

@@ -7,7 +7,7 @@ import matplotlib.dates as mdates
 # 영문 폰트 기본 설정 (서버 한글 폰트 깨짐 방지용 깔끔한 영문 라벨 사용)
 plt.rcParams['axes.unicode_minus'] = False
 
-df = pd.read_csv("outputs/archive_scan_summary.csv")
+df = pd.read_csv("tables/data/archive_scan_summary.csv")
 df['dt'] = pd.to_datetime(df['date'])
 df = df.sort_values('dt').reset_index(drop=True)
 
@@ -51,5 +51,5 @@ plt.xticks(rotation=30)
 ax.legend(loc='lower right', frameon=True, fontsize=9.5)
 
 plt.tight_layout()
-plt.savefig("outputs/week1_archive_coverage.png")
-print("\n시각화 저장 완료: outputs/week1_archive_coverage.png")
+plt.savefig("figures/data/week1_archive_coverage.png")
+print("\n시각화 저장 완료: figures/data/week1_archive_coverage.png")

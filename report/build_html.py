@@ -1,6 +1,6 @@
 import json, base64, re
 
-m = json.load(open("outputs/meta.json", encoding="utf-8"))
+m = json.load(open("tables/meta.json", encoding="utf-8"))
 def embed(path, alt):
     b64 = base64.b64encode(open(path, "rb").read()).decode("utf-8")
     return f'<div class="imgbox"><img src="data:image/png;base64,{b64}" alt="{alt}" style="max-width:100%; height:auto; border:1px solid #ddd; border-radius:6px;"></div>'
@@ -17,7 +17,7 @@ sec = f"""<h2>2. [2주차] 공통 질문 1~4번 정의 메모 및 시각화</h2>
 <tr><td>15위 / 26위</td><td>HD현대중공업 / 한화오션</td><td>조선</td><td>조선 슈퍼사이클</td></tr>
 <tr><td>23위 / 26위</td><td>LS ELECTRIC / HD현대일렉트릭 / 효성중공업</td><td>전기장비</td><td>전력기기 3사 동반 진입</td></tr>
 <tr><td>26위</td><td>고려아연 / 우리금융지주</td><td>비철금속 / 은행</td><td>밸류업·경영권 이슈</td></tr></table>
-{embed("outputs/q1_def.png", "Q1")}
+{embed("figures/common/q1_def.png", "Q1")}
 
 <div class="memo"><b>[Q2. 업종 간 수익률의 차이는 2년 반 동안 벌어졌는가, 좁혀졌는가]</b><br>
 • <b>핵심 양:</b> (1) 업종별 일별·누적 수익률, (2) 시점별 업종 간 누적 수익률의 횡단면 표준편차(퍼짐).<br>
@@ -28,7 +28,7 @@ sec = f"""<h2>2. [2주차] 공통 질문 1~4번 정의 메모 및 시각화</h2>
 <table><tr><th>구분</th><th>업종명 및 2년 반 누적 수익률 (시총가중 기준)</th></tr>
 <tr><td><b>격차 견인 상위 5개</b></td><td>반도체와반도체장비(+301.7%), 전기장비(+264.9%), 우주항공과국방(+253.5%), 전자장비와기기(+244.4%), 조선(+140.0%)</td></tr>
 <tr><td><b>부진 하위 5개</b></td><td>건강관리장비(-36.1%), 핸드셋(-35.4%), 방송과엔터(-35.1%), 디스플레이장비(-34.4%), 소프트웨어(-32.4%)</td></tr></table>
-{embed("outputs/q2_def.png", "Q2")}
+{embed("figures/common/q2_def.png", "Q2")}
 
 <div class="memo"><b>[Q3. 업종들은 같이 움직이는가, 따로 움직이는가]</b><br>
 • <b>핵심 양:</b> 10종목 이상 업종 간 일별 수익률의 쌍별(Pairwise) 평균 상관계수 및 60거래일 이동 평균 상관계수.<br>
@@ -36,7 +36,7 @@ sec = f"""<h2>2. [2주차] 공통 질문 1~4번 정의 메모 및 시각화</h2>
 • <b>제외 종목·날짜:</b> 초기 9거래일, 비보통주, 10종목 미만 업종, ±30.5% 초과 불연속일. (이유: 극단치로 인한 허위 상관 방지)<br>
 • <b>정의를 (b)로 바꾸면 결론이 바뀌는가:</b> <b>정반대로 바뀐다.</b> (a) 전체 평균({m['c_all']})만 보면 중간 동조화로 보이나, (b)로 나누면 <b>보통 날({m['c_norm']})엔 따로 움직이다가 급변동일({m['c_high']})에만 강하게 동조화</b>된다.<br>
 • <b>▶ 한 문장 결론:</b> 업종들은 평소에는 <b>서로 따로 움직이지만(상관계수 {m['c_norm']}), 시장 급변동일에는 일제히 같이 움직이는(상관계수 {m['c_high']}) 비대칭 동조화</b>를 보인다.</div>
-{embed("outputs/q3_def.png", "Q3")}
+{embed("figures/common/q3_def.png", "Q3")}
 
 <div class="memo"><b>[Q4. 거래량은 가격을 앞서는가, 뒤따르는가]</b><br>
 • <b>핵심 양:</b> 거래량 급증일(t=0) 전후(t-5 ~ t+20)의 평균 누적 수익률 궤적.<br>
@@ -44,14 +44,14 @@ sec = f"""<h2>2. [2주차] 공통 질문 1~4번 정의 메모 및 시각화</h2>
 • <b>제외 종목·날짜:</b> 초기 9일, 상장 15일 미만, 거래대금 100억 원 미만 소형주, ±30.5% 초과일. (이유: 저유동성 호가 공백 착시 방지)<br>
 • <b>정의를 (b)로 바꾸면 결론이 바뀌는가:</b> <b>바뀌지 않는다.</b> 10배 기준(n={m['n10']:,})이나 상승/하락 급증으로 나누어도, 거래량 급증은 가격을 선행하지 않고 <b>당일 급등({m['pb0']:+.2f}%)과 동행한 뒤 t+5({m['pb5']:.2f}%), t+10({m['pb10']:.2f}%), t+20({m['pb20']:.2f}%) 모두 단기 차익실현(음의 반전)</b>이 나타난다.<br>
 • <b>▶ 한 문장 결론:</b> 거래량 급증은 미래 주가 상승을 선행하기보다 <b>당일 가격 급등과 동행한 뒤 이후 5·10·20거래일 동안 단기 평균 회귀가 뒤따르는 패턴</b>을 보인다.</div>
-{embed("outputs/q4_def.png", "Q4")}"""
+{embed("figures/common/q4_def.png", "Q4")}"""
 
-html = open("week2_submission.html", encoding="utf-8").read()
+html = open("report/week2_submission.html", encoding="utf-8").read()
 pattern = r'<h2>2\. \[2주차\].*?(?=<div class="card"><h2>3\. \[2주차\]|<h2>3\. \[2주차\])'
 if re.search(pattern, html, flags=re.S):
     html = re.sub(pattern, sec + '</div><div class="card">', html, count=1, flags=re.S)
 else:
     html = html.replace('</body>', '<div class="card">' + sec + '</div></body>', 1)
 
-open("week2_submission.html", "w", encoding="utf-8").write(html)
+open("report/week2_submission.html", "w", encoding="utf-8").write(html)
 print("5/5 완료! 최종 반영 차트:", re.findall(r'alt="(Q[1-4])"', html))

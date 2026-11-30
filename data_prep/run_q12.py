@@ -31,5 +31,5 @@ ax1.set_ylim(0, 35); ax1.set_title("Q1-A. Top 30 Market Cap Turnover", fontweigh
 ax2.barh(range(len(sq)), sq.values, color='#2e75b6')
 ax2.set_yticks(range(len(sq))); ax2.set_yticklabels([f"Sector #{10-i}" for i in range(len(sq))])
 ax2.set_title("Q1-B. Mean |Rank_start - Rank_end|", fontweight='bold')
-plt.tight_layout(); plt.savefig("outputs/q1_mcap_rank_shift.png"); plt.close()
+plt.tight_layout(); plt.savefig("figures/common/q1_mcap_rank_shift.png"); plt.close()
 print("Q1 저장 완료")

@@ -34,9 +34,9 @@ ax2.plot(pd.to_datetime(disp_cap.index), disp_cap.values, color='#1f4e78', lw=2,
 ax2.plot(pd.to_datetime(disp_eq.index), disp_eq.values, color='#ed7d31', lw=1.8, ls='--', label='(b) Equal-Weighted Std Dev (%p)')
 ax2.set_ylabel("Cross-Sector Cumulative Return Std Dev (%p)")
 ax2.set_title("Q2-B. Sector Return Dispersion Over Time", fontweight='bold'); ax2.legend(); ax2.grid(alpha=0.3)
-plt.tight_layout(); plt.savefig("outputs/q2_def.png"); plt.close()
+plt.tight_layout(); plt.savefig("figures/common/q2_def.png"); plt.close()
 
-meta = json.load(open("outputs/meta.json", encoding="utf-8"))
+meta = json.load(open("tables/meta.json", encoding="utf-8"))
 meta.update({"q2_cap_s": round(float(disp_cap.iloc[0]), 1), "q2_cap_e": round(float(disp_cap.iloc[-1]), 1), "q2_eq_e": round(float(disp_eq.iloc[-1]), 1)})
-json.dump(meta, open("outputs/meta.json", "w", encoding="utf-8"), ensure_ascii=False)
+json.dump(meta, open("tables/meta.json", "w", encoding="utf-8"), ensure_ascii=False)
 print("2/5 완료: Q2 차트 생성 성공")

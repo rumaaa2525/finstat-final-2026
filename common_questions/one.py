@@ -4,14 +4,14 @@
   1. Q1 제목·막대 라벨의 '21 / 9' 하드코딩 제거 -> 계산값(잔류 수, 신규 수)으로 표시
   2. Q2 범례의 '4.1%p -> 90.5%p' 하드코딩 제거 -> 계산값(첫 날 -> 마지막 날)으로 표시
   3. 한글 폰트가 있으면 업종명을 그림에 표시 (없으면 번호 라벨 + 콘솔 출력)
-  4. 신규 진입 종목·업종별 순위 이동·상·하위 업종을 outputs/q1_q2_summary.txt 로 저장
+  4. 신규 진입 종목·업종별 순위 이동·상·하위 업종을 tables/common/q1_q2_summary.txt 로 저장
      (README 표를 채울 때 그대로 복사)
   5. 업종 수익률 계산을 벡터화 (결과는 동일, pandas 버전 의존 제거)
 계산 로직(필터, 가중, 누적)은 원본과 같다.
 
-실행: 저장소 루트에서  python src/fix_q12_full.py
-입력: data_processed/clean_q.pkl  (src/run_q12.py 가 생성)
-출력: outputs/q1_mcap_rank_shift.png, outputs/q2_sector_divergence.png, outputs/q1_q2_summary.txt
+실행: 저장소 루트에서  python common_questions/one.py
+입력: data_processed/clean_q.pkl  (data_prep/run_q12.py 가 생성)
+출력: figures/common/q1_mcap_rank_shift.png, figures/common/q2_sector_divergence.png, tables/common/q1_q2_summary.txt
 """
 import os
 import matplotlib
@@ -22,7 +22,7 @@ import pandas as pd
 import numpy as np
 
 plt.rcParams['axes.unicode_minus'] = False
-os.makedirs("outputs", exist_ok=True)
+os.makedirs("figures/common", exist_ok=True); os.makedirs("tables/common", exist_ok=True)
 
 
 def setup_korean_font():
@@ -84,7 +84,7 @@ ax2.set_xlim(0, sq.max() * 1.2)
 ax2.set_title("Q1-B. Mean |Rank_start - Rank_end| by Sector (>=15 stocks)", fontweight='bold')
 ax2.grid(axis='x', alpha=0.3)
 plt.tight_layout()
-plt.savefig("outputs/q1_mcap_rank_shift.png")
+plt.savefig("figures/common/q1_mcap_rank_shift.png")
 plt.close()
 
 new_df = de[de['code'].isin(top30_e - top30_s)].merge(ds[['code', 'rs']], on='code', how='left')
@@ -137,7 +137,7 @@ ax2.set_ylabel("Cross-Sector Std Dev (%p)")
 ax2.legend(loc='upper left', fontsize=9)
 ax2.grid(alpha=0.3)
 plt.tight_layout()
-plt.savefig("outputs/q2_sector_divergence.png")
+plt.savefig("figures/common/q2_sector_divergence.png")
 plt.close()
 
 summary.append("\n[Q2] 업종 간 누적 수익률 표준편차 (%p)")
@@ -151,7 +151,7 @@ for name, v in fin_c.tail(5).iloc[::-1].items():
     summary.append(f"  {name}: {v * 100:+.1f}%")
 
 text = "\n".join(summary)
-with open("outputs/q1_q2_summary.txt", "w", encoding="utf-8") as f:
+with open("tables/common/q1_q2_summary.txt", "w", encoding="utf-8") as f:
     f.write(text + "\n")
 print(text)
-print("\nQ1, Q2 그림 및 outputs/q1_q2_summary.txt 저장 완료")
+print("\nQ1, Q2 그림 및 tables/common/q1_q2_summary.txt 저장 완료")
