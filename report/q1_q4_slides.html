@@ -104,6 +104,14 @@ h2{font-size:34px;line-height:1.3;font-weight:800;letter-spacing:-.01em;margin-b
 .bars.sm .bar{font-size:14px}
 .bars.sm .bar .t{height:16px}
 .tl .step .what{font-size:21px}
+.pipe{display:flex;align-items:stretch;gap:10px}
+.pipe>div:not(.arrow){flex:1;border:2px solid var(--navy);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column}
+.pipe .arrow{display:flex;align-items:center;font-size:30px;color:var(--orange);font-weight:800}
+.pipe .tag{font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:6px;padding:2px 8px;align-self:flex-start;margin-bottom:8px}
+.pipe h3{font-size:21px;color:var(--navy);margin-bottom:6px}
+.pipe p{font-size:16px;line-height:1.5;flex:1}
+.pipe .cnt{flex:none;font-size:14px;color:var(--orange);font-weight:700;margin-top:8px}
+.repo{font-family:ui-monospace,Consolas,monospace;font-size:20px;color:var(--navy);font-weight:700}
 table{border-collapse:collapse;width:100%;font-size:17px}
 th,td{border-bottom:1px solid var(--line);padding:12px 12px;text-align:left;vertical-align:top;line-height:1.5}
 th{white-space:nowrap;font-size:15px;color:var(--muted);font-weight:700}
@@ -134,7 +142,7 @@ td:first-child{font-weight:800;color:var(--navy);white-space:nowrap}
 <section class="slide title">
   <div class="kicker">금융통계 기말 프로젝트 · 1차 발표</div>
   <h1>2년 반 동안 우리 주식시장은<br>어떻게 바뀌었나</h1>
-  <p class="lead">네 가지 질문에 대한 나의 결론과, 이 분석으로 얻은 것</p>
+  <p class="lead">직접 만든 분석 저장소로 찾은 네 가지 결론과, 이 분석으로 얻은 것</p>
   <div class="qlist">
     <div><b>Q1</b>몸값 상위 30개 회사는 얼마나 바뀌었나</div>
     <div><b>Q2</b>업종 사이의 성적 차이는 벌어졌나</div>
@@ -142,6 +150,27 @@ td:first-child{font-weight:800;color:var(--navy);white-space:nowrap}
     <div><b>Q4</b>거래량이 먼저 늘고 주가가 따라오나</div>
   </div>
   <div class="meta">유아름</div>
+</section>
+
+<!-- github -->
+<section class="slide">
+  <div class="kicker">내가 만든 것</div>
+  <h2>240만 개 파일을 결론까지 잇는 GitHub 저장소</h2>
+  <div class="pipe">
+    <div><div class="tag">data_prep/</div><h3>자료 점검·파싱·정제</h3><p>HTML 240만 개를 읽어 표로 바꾸고, 결함을 찾아 정리</p><p class="cnt">스크립트 8개</p></div>
+    <div class="arrow">→</div>
+    <div><div class="tag">common_questions/</div><h3>Q1~Q4 분석</h3><p>질문마다 기본 정의와 비교용 정의를 함께 계산</p><p class="cnt">스크립트 7개</p></div>
+    <div class="arrow">→</div>
+    <div><div class="tag">figures/ · tables/</div><h3>그림과 표</h3><p>모든 그림과 핵심 수치를 자동으로 저장</p><p class="cnt">그림 16개 · 수치 파일</p></div>
+    <div class="arrow">→</div>
+    <div><div class="tag">README.md</div><h3>한 페이지 보고서</h3><p>정의·결과·그림·한계·재현 방법을 한 곳에</p><p class="cnt">약 550줄</p></div>
+  </div>
+  <div class="big" style="margin-top:20px">
+    <div class="stat"><div class="n">64개</div><div class="l">프로세스로 나눠 240만 개 파일을 동시에 읽기 (병렬 처리)</div></div>
+    <div class="stat o"><div class="n">순서대로 실행</div><div class="l">README의 명령을 차례로 실행하면 누구나 같은 결과를 다시 만들 수 있음</div></div>
+    <div class="stat"><div class="n">Q5~Q9</div><div class="l">재무제표 질문 5개도 정의와 분석 코드까지 준비</div></div>
+  </div>
+  <p class="repo" style="margin-top:18px">github.com/rumaaa2525/finstat-final-2026</p>
 </section>
 
 <!-- 2 data -->
@@ -163,20 +192,33 @@ td:first-child{font-weight:800;color:var(--navy);white-space:nowrap}
   </div>
 </section>
 
+<!-- 3 cleaning -->
+<section class="slide">
+  <div class="kicker">자료 정리</div>
+  <h2>그대로 쓰기 전에 네 가지를 정리했습니다</h2>
+  <div class="cards">
+    <div class="card"><h3>① 분석 기간</h3><p><b>2024-04-15 ~ 2026-09-02 (582거래일)</b></p><p class="why">처음 며칠은 947개 종목만 저장되어 있어서, 모든 종목이 저장되기 시작한 날부터 썼습니다.</p></div>
+    <div class="card"><h3>② 일반 회사 주식만</h3><p>ETF·ETN 1,923개, 스팩 149개, 우선주 232개 제외</p><p class="why">여러 주식을 묶은 상품이나 특수한 주식은 회사의 몸값과 성격이 다릅니다.</p></div>
+    <div class="card"><h3>③ 하루 30% 넘는 변동 제외 (914건)</h3><p>액면분할·감자로 가격이 끊긴 날</p><p class="why">주식을 쪼개면 회사 가치는 그대로인데 주가가 반토막 난 것처럼 보이기 때문입니다.</p></div>
+    <div class="card"><h3>④ 업종은 마지막 날 기준</h3><p>중간에 업종이 바뀐 220개 종목</p><p class="why">날마다 다른 업종에 넣으면 업종 성적이 종목 출입 때문에 튑니다.</p></div>
+  </div>
+  <p class="note" style="margin-top:16px">남는 한계: 배당이 빠진 주가 변화만으로 계산 · 분석 기간이 약 2년 5개월로 "2년 반"보다 조금 짧음</p>
+</section>
+
 <!-- 4 Q1 -->
 <section class="slide">
   <div class="kicker">Q1 · 시가총액 순위</div>
   <h2>2년 반 전 몸값 상위 30개 회사 중 11개가 바뀌었습니다</h2>
   <div class="row">
     <aside class="defbox">
-      <div><span class="h">정의</span><p><b>시가총액</b>(시장이 매긴 회사의 몸값) 순위를 <b>시작일과 종료일</b> 두 시점에서 비교</p></div>
+      <div><span class="h">정의</span><p><b>시가총액</b>(시장이 매긴 회사의 몸값) 순위를 <b>2024년 4월 15일</b>(시작일)과 <b>2026년 9월 2일</b>(종료일) 두 시점에서 비교</p></div>
       <div><span class="h">계산 방법</span><p class="f">남은 회사 = 시작일 상위 30 ∩ 종료일 상위 30</p><p class="f">업종별 이동 = 업종 안 회사들의 |시작 순위 − 종료 순위| 평균</p></div>
       <div><span class="h">왜 이렇게?</span><ul><li>상위 30개는 시장을 대표하는 대형 회사들</li><li>같은 두 날짜를 비교해야 "바뀐 수"를 직접 셀 수 있음</li><li>"몇 계단"은 가장 직관적인 이동 크기 (비율 기준은 부록)</li></ul></div>
     </aside>
     <div class="col" style="flex:1">
       <div class="split">
-        <div style="flex:19;background:var(--navy)">남은 회사 19</div>
-        <div style="flex:11;background:var(--orange)">새로 들어온 회사 11</div>
+        <div style="flex:19;background:var(--navy)">2026-09-02에도 남은 회사 19</div>
+        <div style="flex:11;background:var(--orange)">새로 들어온 11</div>
       </div>
       <div class="chips sm">
         <span class="chip"><b>방산</b> 한화에어로스페이스</span>
@@ -286,19 +328,7 @@ td:first-child{font-weight:800;color:var(--navy);white-space:nowrap}
 <section class="slide end">
   <h1>감사합니다</h1>
   <p class="lead" style="margin-top:14px">질문 받겠습니다</p>
-</section>
-
-<!-- 3 cleaning -->
-<section class="slide">
-  <div class="kicker">부록 · 자료 정리</div>
-  <h2>그대로 쓰기 전에 네 가지를 정리했습니다</h2>
-  <div class="cards">
-    <div class="card"><h3>① 분석 기간</h3><p><b>2024-04-15 ~ 2026-09-02 (582거래일)</b></p><p class="why">처음 며칠은 947개 종목만 저장되어 있어서, 모든 종목이 저장되기 시작한 날부터 썼습니다.</p></div>
-    <div class="card"><h3>② 일반 회사 주식만</h3><p>ETF·ETN 1,923개, 스팩 149개, 우선주 232개 제외</p><p class="why">여러 주식을 묶은 상품이나 특수한 주식은 회사의 몸값과 성격이 다릅니다.</p></div>
-    <div class="card"><h3>③ 하루 30% 넘는 변동 제외 (914건)</h3><p>액면분할·감자로 가격이 끊긴 날</p><p class="why">주식을 쪼개면 회사 가치는 그대로인데 주가가 반토막 난 것처럼 보이기 때문입니다.</p></div>
-    <div class="card"><h3>④ 업종은 마지막 날 기준</h3><p>중간에 업종이 바뀐 220개 종목</p><p class="why">날마다 다른 업종에 넣으면 업종 성적이 종목 출입 때문에 튑니다.</p></div>
-  </div>
-  <p class="note" style="margin-top:16px">남는 한계: 배당이 빠진 주가 변화만으로 계산 · 분석 기간이 약 2년 5개월로 "2년 반"보다 조금 짧음</p>
+  <p class="repo">github.com/rumaaa2525/finstat-final-2026</p>
 </section>
 
 <!-- 9 definitions -->
