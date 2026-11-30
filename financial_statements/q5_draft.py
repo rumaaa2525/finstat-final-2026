@@ -55,5 +55,5 @@ ax2.legend(fontsize=9.5)
 
 plt.suptitle('Q5. 영업이익률 수준 및 개선 여부가 주가 수익률에 미친 영향', fontsize=14, y=1.02)
 plt.tight_layout()
-plt.savefig('Q5_opm_vs_return.png', dpi=300, bbox_inches='tight')
+plt.savefig('figures/financial/q5_draft_example.png', dpi=300, bbox_inches='tight')
 print("적용된 폰트:", plt.rcParams['font.sans-serif'][0])

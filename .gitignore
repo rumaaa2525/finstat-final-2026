@@ -11,8 +11,4 @@ __pycache__/
 *.log
 
 # 분석 결과 표는 저장소에 올린다
-!outputs/q5_*.csv
-!outputs/q6_*.csv
-!outputs/q7_*.csv
-!outputs/q8_*.csv
-!outputs/q9_*.csv
+!tables/**/*.csv

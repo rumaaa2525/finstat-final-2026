@@ -1,13 +1,13 @@
 """Q8. 부채비율이 높은 업종이 더 크게 흔들렸는가
 
 저장소 루트에서 실행:
-    python src/run_q8.py [fundamentals_events.csv 경로]
+    python financial_statements/run_q8.py [fundamentals_events.csv 경로]
 
 입력
-  - data_processed/clean_q.pkl        (src/run_q12.py 결과)
+  - data_processed/clean_q.pkl        (data_prep/run_q12.py 결과)
   - ~/fundamentals_events.csv          (extract_fundamentals.py 결과, 인자로 경로 변경 가능)
 
-출력 (outputs/)
+출력 (표: tables/financial/, 그림: figures/financial/)
   - q8_sector_table.csv   업종별 부채비율(중앙값·시총가중)과 변동성·베타·급락일 수익률
   - q8_stock_table.csv    종목별 부채비율, 변동성, 급락일·보통날 평균 수익률
   - q8_debt_groups.csv    부채비율 3분위(업종)·5분위(종목) 그룹별 평균 흔들림
@@ -42,7 +42,9 @@ MIN_STOCKS = 10
 CRASH_Q, CRASH_Q_ALT = 0.10, 0.05
 ANN = np.sqrt(252)
 FIN_KEYS = ['은행', '증권', '보험', '금융', '창업투자']
-OUT = 'outputs'
+OUT = 'tables/financial'      # 표(csv·txt)
+FIG = 'figures/financial'     # 그림
+os.makedirs(OUT, exist_ok=True); os.makedirs(FIG, exist_ok=True)
 FUND_CSV = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/fundamentals_events.csv')
 
 for fp in ['NanumGothic.ttf',
@@ -175,7 +177,7 @@ res = {
 with open(f'{OUT}/q8_summary.txt', 'w', encoding='utf-8') as f:
     for k, v in res.items():
         f.write(f'{k}: {v}\n')
-meta_path = f'{OUT}/meta.json'
+meta_path = 'tables/meta.json'
 meta = json.load(open(meta_path, encoding='utf-8')) if os.path.exists(meta_path) else {}
 meta.update({f'q8_{k}': v for k, v in res.items()})
 json.dump(meta, open(meta_path, 'w', encoding='utf-8'), ensure_ascii=False)
@@ -219,9 +221,9 @@ ax.legend(h1 + h2, l1 + l2, fontsize=8, loc='lower left')
 ax.set_title('Q8-C. 종목 단위: 부채비율 5분위별 흔들림', fontweight='bold')
 
 plt.tight_layout()
-plt.savefig(f'{OUT}/q8_debt_vs_vol.png', bbox_inches='tight')
+plt.savefig(f'{FIG}/q8_debt_vs_vol.png', bbox_inches='tight')
 plt.close()
 
 for k, v in res.items():
     print(f'{k}: {v}')
-print('Q8 완료: outputs/q8_*.csv, q8_summary.txt, q8_debt_vs_vol.png')
+print('Q8 완료: tables/financial/q8_*.csv, q8_summary.txt, figures/financial/q8_debt_vs_vol.png')

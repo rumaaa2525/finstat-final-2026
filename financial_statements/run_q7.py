@@ -1,13 +1,13 @@
 """Q7. 추정치는 어느 업종에서 가장 많이 빗나갔는가
 
 저장소 루트에서 실행:
-    python src/run_q7.py [fundamentals_events.csv 경로]
+    python financial_statements/run_q7.py [fundamentals_events.csv 경로]
 
 입력
-  - data_processed/clean_q.pkl        (src/run_q12.py 결과: 보통주와 종료일 기준 업종)
+  - data_processed/clean_q.pkl        (data_prep/run_q12.py 결과: 보통주와 종료일 기준 업종)
   - ~/fundamentals_events.csv          (extract_fundamentals.py 결과, 인자로 경로 변경 가능)
 
-출력 (outputs/)
+출력 (표: tables/financial/, 그림: figures/financial/)
   - q7_events.csv          이벤트(종목×분기)별 확정치, 직전 추정치, 추정 오차, 발표 0~6개월 전 추정치
   - q7_sector_error.csv    업종별 오차 크기·분포·방향(쏠림) 통계
   - q7_revision_path.csv   발표 h개월 전 추정치의 오차 경로 (전체·업종별)
@@ -39,7 +39,9 @@ import pandas as pd
 H_MAX = 6
 MIN_EVENTS = 30
 CLIP = 100
-OUT = 'outputs'
+OUT = 'tables/financial'      # 표(csv·txt)
+FIG = 'figures/financial'     # 그림
+os.makedirs(OUT, exist_ok=True); os.makedirs(FIG, exist_ok=True)
 FUND_CSV = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/fundamentals_events.csv')
 
 for fp in ['NanumGothic.ttf',
@@ -168,7 +170,7 @@ res = {
 with open(f'{OUT}/q7_summary.txt', 'w', encoding='utf-8') as f:
     for k, v in res.items():
         f.write(f'{k}: {v}\n')
-meta_path = f'{OUT}/meta.json'
+meta_path = 'tables/meta.json'
 meta = json.load(open(meta_path, encoding='utf-8')) if os.path.exists(meta_path) else {}
 meta.update({f'q7_{k}': v for k, v in res.items()})
 json.dump(meta, open(meta_path, 'w', encoding='utf-8'), ensure_ascii=False)
@@ -211,9 +213,9 @@ ax.set_title('Q7-C. 빗나간 방향 (빨강: 낙관 쏠림, 파랑: 보수 쏠�
 ax.grid(axis='x', alpha=0.3)
 
 plt.tight_layout()
-plt.savefig(f'{OUT}/q7_estimate_error.png', bbox_inches='tight')
+plt.savefig(f'{FIG}/q7_estimate_error.png', bbox_inches='tight')
 plt.close()
 
 for k, v in res.items():
     print(f'{k}: {v}')
-print('Q7 완료: outputs/q7_*.csv, q7_summary.txt, q7_estimate_error.png')
+print('Q7 완료: tables/financial/q7_*.csv, q7_summary.txt, figures/financial/q7_estimate_error.png')

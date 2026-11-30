@@ -26,7 +26,7 @@ if len(monthly_counts) > 20:
             label.set_visible(False)
 plt.legend(title='EventFlag')
 plt.tight_layout()
-plt.savefig('events_timeline.png', dpi=300)
+plt.savefig('figures/financial/events_timeline.png', dpi=300)
 plt.close()
 
 # --- 차트 2: Actual vs Estimate ROE & PBR 분포 비교 (이상치 제거) ---
@@ -51,7 +51,7 @@ axes[1].set_xlabel('PBR (x)')
 axes[1].legend()
 
 plt.tight_layout()
-plt.savefig('fundamentals_summary.png', dpi=300)
+plt.savefig('figures/financial/fundamentals_summary.png', dpi=300)
 plt.close()
 
 print("저장 완료: events_timeline.png, fundamentals_summary.png")

@@ -28,9 +28,9 @@ ax1.set_ylabel("60-Day Rolling Correlation"); ax1.set_title("Q3-A. Rolling Cross
 bars = ax2.bar(['Normal Days (90%)', 'Market Shock (Top 10%)'], [c_norm, c_high], color=['#5b9bd5', '#c00000'], width=0.45)
 for b in bars: ax2.text(b.get_x()+b.get_width()/2, b.get_height()+0.015, f"{b.get_height():.3f}", ha='center', fontweight='bold')
 ax2.set_ylim(0, 0.9); ax2.set_ylabel("Conditional Correlation"); ax2.set_title("Q3-B. Normal vs Market Shock Correlation", fontweight='bold'); ax2.grid(axis='y', alpha=0.3)
-plt.tight_layout(); plt.savefig("outputs/q3_def.png"); plt.close()
+plt.tight_layout(); plt.savefig("figures/common/q3_def.png"); plt.close()
 
-meta = json.load(open("outputs/meta.json", encoding="utf-8"))
+meta = json.load(open("tables/meta.json", encoding="utf-8"))
 meta.update({"c_all": round(c_all, 3), "c_norm": round(c_norm, 3), "c_high": round(c_high, 3)})
-json.dump(meta, open("outputs/meta.json", "w", encoding="utf-8"), ensure_ascii=False)
+json.dump(meta, open("tables/meta.json", "w", encoding="utf-8"), ensure_ascii=False)
 print("3/5 완료: Q3 차트 생성 성공")

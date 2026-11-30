@@ -24,16 +24,16 @@
 | 항목 | 값 | 출처 |
 |---|---|---|
 | 원자료 | `<날짜>/<종목코드>.html` (네이버 증권 종목 페이지) | 교수님 제공 아카이브 (저장소에는 없음) |
-| 기간 | **2024-03-27 ~ 2026-09-02** | `01_scan_archive.py` |
+| 기간 | **2024-03-27 ~ 2026-09-02** | `data_prep/01_scan_archive.py` |
 | 날짜 폴더 수 | **591일** | 〃 |
 | HTML 파일 수 | **2,403,074개** | 〃 |
-| 고유 종목코드 | **5,760개** (ETF/ETN 1,923 · 스팩 149 · 우선주 232 포함) | `02_parse_all.py` |
-| 하루 유효 파일 수 | 약 3,900 → 4,300개로 완만히 증가 (아래 그림) | `01_plot_coverage.py` |
-| 파싱 후 시세 행 수 · 분석 대상 종목 수 | ⬜ `02_parse_all.py` / `04_common_questions.py` 실행 로그 값 기입 | |
-| 재무 표(기업실적분석) | 보유 종목 **3,837개**, 변경 스냅샷 **363,336건** | `02b_parse_financials.py` |
-| 재무 표 변경 이벤트 추출 (신규) | `fundamentals_events.csv` (건수 ⬜) | `extract_fundamentals.py` |
+| 고유 종목코드 | **5,760개** (ETF/ETN 1,923 · 스팩 149 · 우선주 232 포함) | `data_prep/02_parse_all.py` |
+| 하루 유효 파일 수 | 약 3,900 → 4,300개로 완만히 증가 (아래 그림) | `data_prep/01_plot_coverage.py` |
+| 파싱 후 시세 행 수 · 분석 대상 종목 수 | ⬜ `data_prep/02_parse_all.py` / `archive/04_common_questions.py` 실행 로그 값 기입 | |
+| 재무 표(기업실적분석) | 보유 종목 **3,837개**, 변경 스냅샷 **363,336건** | `data_prep/02b_parse_financials.py` |
+| 재무 표 변경 이벤트 추출 (신규) | `fundamentals_events.csv` (건수 ⬜) | `financial_statements/extract_fundamentals.py` |
 
-![coverage](outputs/week1_archive_coverage.png)
+![coverage](figures/data/week1_archive_coverage.png)
 
 ### 읽지 못한 부분
 
@@ -89,7 +89,7 @@
 | 새로 들어온 종목과 그 업종 | **11개** 신규 진입. 확인된 종목: 한화에어로스페이스(우주항공과국방), 두산에너빌리티(기계), HD현대중공업·한화오션(조선), LS ELECTRIC·HD현대일렉트릭·효성중공업(전기장비), 고려아연(비철금속), 우리금융지주(은행). 나머지 2개 ⬜ |
 | 업종별 순위 이동의 크기 | (a) 기준 1위 **생명과학도구및서비스 평균 550위 이동**, 이어서 약 453·449·409·383위 (업종명 ⬜) |
 
-![Q1](outputs/q1_mcap_rank_shift.png)
+![Q1](figures/common/q1_mcap_rank_shift.png)
 
 > 그림 왼쪽 제목의 "21 / 9"는 이전 버전에서 하드코딩된 라벨이고, 막대의 값 19 / 11이 계산값이다.
 
@@ -109,7 +109,7 @@
 | 업종 간 분산의 시간 변화 | 시총가중 **1.4%p → 79.5%p** (2026년 5월경 약 120%p 정점 후 하락). 동일가중은 종료 시점 **34.6%p** |
 | 차이를 만든 상위 업종 | 반도체와반도체장비 · 전기장비 · 우주항공과국방 · 전자장비와기기 · 조선 (수치 ⬜ 재실행 후 확정) |
 
-![Q2](outputs/q2_def.png)
+![Q2](figures/common/q2_def.png)
 
 **한 문장 결론:** 업종 간 수익률 격차는 2년 반 동안 크게 벌어졌고(표준편차 1.4%p → 79.5%p), 시총가중이 동일가중(34.6%p)보다 두 배 이상 커서 대형 주도주가 확대를 이끌었다.
 
@@ -129,9 +129,9 @@
 | 보통 날 | **0.396** | 0.290 |
 | 시장이 크게 흔들린 날 | **0.874** (보통 날의 2.2배) | 0.708 (2.4배) |
 
-![Q3 EW](outputs/q3_def.png)
+![Q3 EW](figures/common/q3_def.png)
 
-![Q3 VW](outputs/q3_sector_correlation.png)
+![Q3 VW](figures/common/q3_sector_correlation.png)
 
 > 60일 이동 상관이 하루 사이 0.2~0.3씩 꺾이는 구간(2024-08, 2024-11, 2026-03 부근)이 있다. 극단 수익률 하루가 창에 들어오고 나갈 때 생기는 모양으로 보이며, 원인은 ⬜ 확인 필요.
 
@@ -153,7 +153,7 @@
 | 급증 직전 | 그림에서 t−5가 약 −11%이므로, 직전 4거래일에 이미 약 +11% 올라 있었다 |
 | 정의를 바꾸면 | 10배(8,683건)·상승 급증(12,922건)도 같은 모양. 하락 급증(1,975건)은 당일 약 −10% 이후에도 계속 약 3%p 더 하락 |
 
-![Q4](outputs/q4_def.png)
+![Q4](figures/common/q4_def.png)
 
 **한 문장 결론:** 거래량 급증은 가격 상승을 앞서기보다 이미 오른 가격과 함께 나타나고, 이후 5·10·20일 동안 소폭 되돌림이 뒤따른다.
 
@@ -168,7 +168,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 스크립트 | `extract_fundamentals.py` (저장소 루트) |
+| 스크립트 | `financial_statements/extract_fundamentals.py` |
 | 입력 | `/mnt/data/stock/<날짜>/<종목코드>.html` 전체 (표 클래스 `tb_type1_ifrs`) |
 | 추출 지표 | 매출액, 영업이익, 당기순이익, 영업이익률, 순이익률, ROE(지배주주), 부채비율, EPS, PER, BPS, PBR, 주당배당금, 시가배당률, 배당성향 (14개) |
 | 기간 구분 | `PeriodType` = Y(연간) / Q(분기), `FiscalPeriod` = 결산 기준월, `IsEstimate` = 1이면 추정치(E) |
@@ -177,17 +177,17 @@
 
 | 그림 | 만드는 스크립트 | 내용 |
 |---|---|---|
-| `events_timeline.png` | `plot_fundamentals.py` | 월별 저장 행 수를 EventFlag별로 쌓은 막대 |
-| `fundamentals_summary.png` | `plot_fundamentals.py` | 실적치(Actual) vs 추정치(Estimate)의 ROE·PBR 분포 |
+| `figures/financial/events_timeline.png` | `financial_statements/plot_fundamentals.py` | 월별 저장 행 수를 EventFlag별로 쌓은 막대 |
+| `figures/financial/fundamentals_summary.png` | `financial_statements/plot_fundamentals.py` | 실적치(Actual) vs 추정치(Estimate)의 ROE·PBR 분포 |
 
-![events_timeline](events_timeline.png)
+![events_timeline](figures/financial/events_timeline.png)
 
 그림에서 읽은 것:
 - 2024-03~04의 `first_obs`는 수집 초기(947종목) 구간에서 처음 관측된 종목이고, 2026-09의 `last_obs`는 마지막 날 기준 최종 표다. 그 외 달은 거의 전부 `changed`다.
 - 월별 행 수는 대체로 10만~17만 행인데 **2025-07만 약 7천 행**으로 급감한다. 2025-07-02~07-31 폴더 누락(§1)과 일치하므로 수집 누락의 영향으로 보인다.
 - 2025-03, 2025-04, 2026-02~03도 상대적으로 낮다. 원인은 ⬜ 확인 필요.
 
-![fundamentals_summary](fundamentals_summary.png)
+![fundamentals_summary](figures/financial/fundamentals_summary.png)
 
 그림에서 읽은 것 (분포 모양을 눈으로 읽은 값, 계산값은 아님):
 - ROE: 실적치는 음수 쪽 꼬리가 두껍고(−50% 이하로 잘린 막대 포함), 추정치는 0~20% 구간에 몰려 있다. 추정치에는 큰 적자 예상이 거의 없다.
@@ -203,11 +203,11 @@
 
 | 질문 | 확인할 항목 | 정의 | 그림 | 한 문장 결론 |
 |---|---|---|---|---|
-| **Q5** 영업이익률이 높은 업종이 주가 수익률도 높았는가 | 업종별 영업이익률과 누적 수익률의 관계 / 업종 안에서도 같은 방향인가 / 이익률이 *올라간* 업종과 *원래 높았던* 업종 중 어느 쪽이 올랐는가 | [§4-3](#4-3-q5-영업이익률과-누적-수익률) | `outputs/q5_opm_vs_return.png` (실행 후) | ⬜ |
-| **Q6** 실적 발표 뒤 주가는 며칠 만에 반응을 끝내는가 | 실적 표가 바뀐 날 찾기 / 발표 전후 10일 누적 수익률 / 영업이익이 추정치를 넘긴 경우와 못 미친 경우의 차이 | [§4-4](#4-4-q6-실적-발표-후-주가-반응) | `outputs/q6_event_car.png` (실행 후) | ⬜ |
-| **Q7** 추정치는 어느 업종에서 가장 많이 빗나갔는가 | 업종별 추정 오차 분포 / 같은 분기 추정치가 발표 전 몇 달 동안 어떻게 수정됐는가 / 빗나간 방향이 한쪽으로 쏠리는가 | [§4-5](#4-5-q7-추정치-오차) | `outputs/q7_estimate_error.png` (실행 후) | ⬜ |
-| **Q8** 부채비율이 높은 업종이 더 크게 흔들렸는가 | 부채비율과 수익률 변동성의 관계 / 시장이 급락한 구간과 보통 구간의 비교 | [§4-6](#4-6-q8-부채비율과-흔들림) | `outputs/q8_debt_vs_vol.png` (실행 후) | ⬜ |
-| **Q9** PBR이 1 아래인 종목은 2년 반 뒤 어떻게 됐는가 | 저PBR 종목이 몰린 업종 / ROE가 양수인 종목과 음수인 종목의 이후 수익률 차이 / 저PBR이 해소된 종목과 그대로인 종목 | [§4-7](#4-7-q9-저pbr-종목의-이후) | `outputs/q9_lowpbr.png` (실행 후) | ⬜ |
+| **Q5** 영업이익률이 높은 업종이 주가 수익률도 높았는가 | 업종별 영업이익률과 누적 수익률의 관계 / 업종 안에서도 같은 방향인가 / 이익률이 *올라간* 업종과 *원래 높았던* 업종 중 어느 쪽이 올랐는가 | [§4-3](#4-3-q5-영업이익률과-누적-수익률) | `figures/financial/q5_opm_vs_return.png` (실행 후) | ⬜ |
+| **Q6** 실적 발표 뒤 주가는 며칠 만에 반응을 끝내는가 | 실적 표가 바뀐 날 찾기 / 발표 전후 10일 누적 수익률 / 영업이익이 추정치를 넘긴 경우와 못 미친 경우의 차이 | [§4-4](#4-4-q6-실적-발표-후-주가-반응) | `figures/financial/q6_event_car.png` (실행 후) | ⬜ |
+| **Q7** 추정치는 어느 업종에서 가장 많이 빗나갔는가 | 업종별 추정 오차 분포 / 같은 분기 추정치가 발표 전 몇 달 동안 어떻게 수정됐는가 / 빗나간 방향이 한쪽으로 쏠리는가 | [§4-5](#4-5-q7-추정치-오차) | `figures/financial/q7_estimate_error.png` (실행 후) | ⬜ |
+| **Q8** 부채비율이 높은 업종이 더 크게 흔들렸는가 | 부채비율과 수익률 변동성의 관계 / 시장이 급락한 구간과 보통 구간의 비교 | [§4-6](#4-6-q8-부채비율과-흔들림) | `figures/financial/q8_debt_vs_vol.png` (실행 후) | ⬜ |
+| **Q9** PBR이 1 아래인 종목은 2년 반 뒤 어떻게 됐는가 | 저PBR 종목이 몰린 업종 / ROE가 양수인 종목과 음수인 종목의 이후 수익률 차이 / 저PBR이 해소된 종목과 그대로인 종목 | [§4-7](#4-7-q9-저pbr-종목의-이후) | `figures/financial/q9_lowpbr.png` (실행 후) | ⬜ |
 
 > Q9의 "2년 반"은 분석 기간(2024-04-15 ~ 2026-09-02, 약 2.4년)과 맞춘 것이다. Q6·Q7은 먼저 "표가 바뀐 날(실적 발표일)" 목록이 있어야 한다.
 
@@ -235,16 +235,16 @@
 
 > 은행·보험 등 금융업은 매출액 개념이 일반 기업과 달라 영업이익률을 그대로 비교하기 어렵다. 결과 해석 시 따로 표시한다.
 
-**실행과 산출물** (`python src/run_q5.py [fundamentals_events.csv 경로]`, 경로를 생략하면 `~/fundamentals_events.csv`)
+**실행과 산출물** (`python financial_statements/run_q5.py [fundamentals_events.csv 경로]`, 경로를 생략하면 `~/fundamentals_events.csv`)
 
 | 파일 | 내용 | 표·그림 용도 |
 |---|---|---|
-| `outputs/q5_sector_table.csv` | 업종별 종목 수, 영업이익률(기초·기말·개선폭, VW/EW/중앙값), 누적 수익률(VW/EW) | 업종 간 관계 표·산점도 |
-| `outputs/q5_stock_table.csv` | 종목별 업종, 영업이익률(기초·기말·개선폭), 누적 수익률 | 종목 단위 추가 분석 |
-| `outputs/q5_within_sector.csv` | 업종별 고마진·저마진 종목 평균 누적 수익률과 차이 | 업종 안 비교 막대 |
-| `outputs/q5_group_2x2.csv` | "원래 높았던" vs "올라간" 2×2 그룹별 평균·중앙값 수익률 | 2×2 표 |
-| `outputs/q5_summary.txt` | 상관계수(Pearson, Spearman), 고마진이 더 오른 업종 수 | 본문 수치 |
-| `outputs/q5_opm_vs_return.png` | A: 기초 이익률 vs 누적 수익률, B: 개선폭 vs 누적 수익률, C: 업종 안 고마진−저마진 | 발표 그림 |
+| `tables/financial/q5_sector_table.csv` | 업종별 종목 수, 영업이익률(기초·기말·개선폭, VW/EW/중앙값), 누적 수익률(VW/EW) | 업종 간 관계 표·산점도 |
+| `tables/financial/q5_stock_table.csv` | 종목별 업종, 영업이익률(기초·기말·개선폭), 누적 수익률 | 종목 단위 추가 분석 |
+| `tables/financial/q5_within_sector.csv` | 업종별 고마진·저마진 종목 평균 누적 수익률과 차이 | 업종 안 비교 막대 |
+| `tables/financial/q5_group_2x2.csv` | "원래 높았던" vs "올라간" 2×2 그룹별 평균·중앙값 수익률 | 2×2 표 |
+| `tables/financial/q5_summary.txt` | 상관계수(Pearson, Spearman), 고마진이 더 오른 업종 수 | 본문 수치 |
+| `figures/financial/q5_opm_vs_return.png` | A: 기초 이익률 vs 누적 수익률, B: 개선폭 vs 누적 수익률, C: 업종 안 고마진−저마진 | 발표 그림 |
 
 **결과** ⬜ 서버에서 `run_q5.py` 실행 후 `q5_summary.txt` 값으로 기입
 
@@ -254,7 +254,7 @@
 | 업종 안에서도 같은 방향인가 | ⬜ (`within_sector_high_beats_low`) |
 | 이익률이 올라간 업종 vs 원래 높았던 업종 | ⬜ (`corr_change_vw`, `q5_group_2x2.csv`) |
 
-> 루트의 `q5.py`와 `Q5_opm_vs_return.png`는 **코드에 직접 적어 넣은 예시 숫자**로 그린 초안이다. 실제 결과는 `src/run_q5.py` 산출물을 쓴다.
+> `financial_statements/q5_draft.py`와 `figures/financial/q5_draft_example.png`는 **코드에 직접 적어 넣은 예시 숫자**로 그린 초안이다. 실제 결과는 `financial_statements/run_q5.py` 산출물을 쓴다.
 
 ### 4-4. Q6 실적 발표 후 주가 반응
 
@@ -287,14 +287,14 @@
 
 > **한계:** 네이버 표가 실제 공시(DART)보다 하루 이상 늦게 갱신되거나, 장 마감 후 공시가 다음 날 반영될 수 있다. 그래서 t=0이 실제 발표일과 어긋날 수 있고, 발표 직전(t=−1, −2) 움직임 일부는 이 시차 때문일 수 있다. 2025-07 수집 누락 구간에 걸친 이벤트는 누락 다음 날 여러 날치 변동이 합쳐진다.
 
-**실행과 산출물** (`python src/run_q6.py [fundamentals_events.csv 경로]`)
+**실행과 산출물** (`python financial_statements/run_q6.py [fundamentals_events.csv 경로]`)
 
 | 파일 | 내용 | 표·그림 용도 |
 |---|---|---|
-| `outputs/q6_events.csv` | 이벤트(종목×분기)별 발표일, 추정·확정 영업이익, 서프라이즈(%), 그룹, 발표 전 CAR, 당일 AR, 발표 후 CAR, 원수익률 | 이벤트 목록·업종별 집계 |
-| `outputs/q6_car_by_day.csv` | 수익률 종류 × 그룹 × 상대 거래일별 이벤트 수, 평균 수익률, t값, CAR(t=−10부터 / t=0부터) | CAR 곡선·일별 AR 표 |
-| `outputs/q6_summary.txt` | 그룹별 이벤트 수, 반응 종료일, 당일 AR, 발표 후 10일 CAR | 본문 수치 |
-| `outputs/q6_event_car.png` | A: 그룹별 CAR 곡선, B: beat/miss 일별 평균 AR(유의한 날 색 표시) | 발표 그림 |
+| `tables/financial/q6_events.csv` | 이벤트(종목×분기)별 발표일, 추정·확정 영업이익, 서프라이즈(%), 그룹, 발표 전 CAR, 당일 AR, 발표 후 CAR, 원수익률 | 이벤트 목록·업종별 집계 |
+| `tables/financial/q6_car_by_day.csv` | 수익률 종류 × 그룹 × 상대 거래일별 이벤트 수, 평균 수익률, t값, CAR(t=−10부터 / t=0부터) | CAR 곡선·일별 AR 표 |
+| `tables/financial/q6_summary.txt` | 그룹별 이벤트 수, 반응 종료일, 당일 AR, 발표 후 10일 CAR | 본문 수치 |
+| `figures/financial/q6_event_car.png` | A: 그룹별 CAR 곡선, B: beat/miss 일별 평균 AR(유의한 날 색 표시) | 발표 그림 |
 
 **결과** ⬜ 서버에서 `run_q6.py` 실행 후 `q6_summary.txt` 값으로 기입
 
@@ -336,15 +336,15 @@
 
 > **한계:** 네이버 표의 추정치는 증권사 컨센서스이므로 애널리스트가 다루지 않는 소형주는 추정치가 없어 빠진다. 따라서 결과는 "추정치가 있는 종목" 기준이다. 업종마다 z 검정을 여러 번 하므로 업종 수가 많으면 우연히 유의하게 나오는 업종이 몇 개 섞일 수 있다(5% 수준이면 20개 중 1개꼴).
 
-**실행과 산출물** (`python src/run_q7.py [fundamentals_events.csv 경로]`)
+**실행과 산출물** (`python financial_statements/run_q7.py [fundamentals_events.csv 경로]`)
 
 | 파일 | 내용 | 표·그림 용도 |
 |---|---|---|
-| `outputs/q7_events.csv` | 이벤트별 발표일, 직전 추정치, 확정치, 확정 매출액, 오차(%·%p), 발표 0~6개월 전 추정치 | 이벤트 목록·추가 분석 |
-| `outputs/q7_sector_error.csv` | 업종별 이벤트·종목 수, \|오차\| 중앙값, 매출액 기준 \|오차\| 평균, 오차 중앙값·25%·75% 분위, 낙관 비율, z, 쏠림 판정 | 업종 순위 표 |
-| `outputs/q7_revision_path.csv` | 전체·업종별, 발표 h개월 전 추정치의 오차 중앙값, \|오차\| 중앙값, 낙관 비율 | 수정 경로 그림 |
-| `outputs/q7_summary.txt` | 가장 많이 빗나간 업종 5개, 쏠림 업종 수, 수정 경로, 하향 수정 비율 | 본문 수치 |
-| `outputs/q7_estimate_error.png` | A: 상위 15개 업종 오차 상자그림, B: 발표 h개월 전 \|오차\| 경로, C: 업종별 낙관 비율 | 발표 그림 |
+| `tables/financial/q7_events.csv` | 이벤트별 발표일, 직전 추정치, 확정치, 확정 매출액, 오차(%·%p), 발표 0~6개월 전 추정치 | 이벤트 목록·추가 분석 |
+| `tables/financial/q7_sector_error.csv` | 업종별 이벤트·종목 수, \|오차\| 중앙값, 매출액 기준 \|오차\| 평균, 오차 중앙값·25%·75% 분위, 낙관 비율, z, 쏠림 판정 | 업종 순위 표 |
+| `tables/financial/q7_revision_path.csv` | 전체·업종별, 발표 h개월 전 추정치의 오차 중앙값, \|오차\| 중앙값, 낙관 비율 | 수정 경로 그림 |
+| `tables/financial/q7_summary.txt` | 가장 많이 빗나간 업종 5개, 쏠림 업종 수, 수정 경로, 하향 수정 비율 | 본문 수치 |
+| `figures/financial/q7_estimate_error.png` | A: 상위 15개 업종 오차 상자그림, B: 발표 h개월 전 \|오차\| 경로, C: 업종별 낙관 비율 | 발표 그림 |
 
 **결과** ⬜ 서버에서 `run_q7.py` 실행 후 `q7_summary.txt` 값으로 기입
 
@@ -382,15 +382,15 @@
 
 > **한계:** 은행·보험은 예금·보험부채가 영업 자산이라 부채비율이 수백~수천 %로 나와 일반 기업과 비교할 수 없어 기본에서 뺐다. FY2023 한 시점의 부채비율로 2년 반 동안의 흔들림을 설명하므로, 기간 중 부채비율이 크게 바뀐 종목은 어긋날 수 있다. 수집 누락일이 있어 √252 연율화는 근사값이다.
 
-**실행과 산출물** (`python src/run_q8.py [fundamentals_events.csv 경로]`)
+**실행과 산출물** (`python financial_statements/run_q8.py [fundamentals_events.csv 경로]`)
 
 | 파일 | 내용 | 표·그림 용도 |
 |---|---|---|
-| `outputs/q8_sector_table.csv` | 업종별 부채비율(중앙값·시총가중), 금융 여부, 변동성(전체·보통날·급락일), 급락일·보통날 평균 수익률, 베타 (VW·EW) | 업종 표·산점도 |
-| `outputs/q8_stock_table.csv` | 종목별 부채비율, 변동성, 급락일·보통날 평균 수익률 | 종목 단위 분석 |
-| `outputs/q8_debt_groups.csv` | 업종 부채비율 3분위, 종목 부채비율 5분위별 평균 흔들림 | 그룹 비교 표 |
-| `outputs/q8_summary.txt` | 급락일 수와 기준, 각종 상관계수, 3분위별 변동성·급락일 수익률 | 본문 수치 |
-| `outputs/q8_debt_vs_vol.png` | A: 부채비율 vs 변동성, B: 부채비율 vs 급락일 수익률, C: 종목 5분위별 변동성·급락일 수익률 | 발표 그림 |
+| `tables/financial/q8_sector_table.csv` | 업종별 부채비율(중앙값·시총가중), 금융 여부, 변동성(전체·보통날·급락일), 급락일·보통날 평균 수익률, 베타 (VW·EW) | 업종 표·산점도 |
+| `tables/financial/q8_stock_table.csv` | 종목별 부채비율, 변동성, 급락일·보통날 평균 수익률 | 종목 단위 분석 |
+| `tables/financial/q8_debt_groups.csv` | 업종 부채비율 3분위, 종목 부채비율 5분위별 평균 흔들림 | 그룹 비교 표 |
+| `tables/financial/q8_summary.txt` | 급락일 수와 기준, 각종 상관계수, 3분위별 변동성·급락일 수익률 | 본문 수치 |
+| `figures/financial/q8_debt_vs_vol.png` | A: 부채비율 vs 변동성, B: 부채비율 vs 급락일 수익률, C: 종목 5분위별 변동성·급락일 수익률 | 발표 그림 |
 
 **결과** ⬜ 서버에서 `run_q8.py` 실행 후 `q8_summary.txt` 값으로 기입
 
@@ -430,15 +430,15 @@
 
 > **한계:** 해소 여부는 종료 시점 PBR로 판정하므로 주가가 오르면 자연히 해소된다. 따라서 "해소 종목의 수익률이 높다"는 결과는 당연한 면이 있다. 해소 그룹 안에서 ROE 양수 비율이 더 높은지처럼, **시작 시점에 알 수 있던 특성**과 함께 해석한다. 상장폐지 종목은 마지막 관측일까지만 수익률이 잡혀 손실이 덜 반영될 수 있다(`share_dropout` 참고). 배당이 빠진 가격수익률이라 고배당이 많은 저PBR 종목의 성과는 과소평가된다.
 
-**실행과 산출물** (`python src/run_q9.py [fundamentals_events.csv 경로]`)
+**실행과 산출물** (`python financial_statements/run_q9.py [fundamentals_events.csv 경로]`)
 
 | 파일 | 내용 | 표·그림 용도 |
 |---|---|---|
-| `outputs/q9_stock_table.csv` | 종목별 시작·종료 PBR, ROE, ROE 그룹, 저PBR 여부, 해소 여부, 생존/중도 이탈, 누적 수익률 | 종목 목록·추가 분석 |
-| `outputs/q9_sector_lowpbr.csv` | 업종별 종목 수, 저PBR 수·비율, 전체 저PBR 중 비중, PBR 중앙값, 저PBR 평균 수익률·해소 비율 | 업종 표 |
-| `outputs/q9_group_returns.csv` | 저PBR×ROE, PBR≥1×ROE, 해소×ROE 그룹별 종목 수, 평균·중앙값 수익률, 상승 비율, 중도 이탈 비율, 해소 비율 | 그룹 비교 표 |
-| `outputs/q9_summary.txt` | 저PBR 수·비율, 저PBR 상위 업종, ROE별 수익률, 해소 비율과 수익률 | 본문 수치 |
-| `outputs/q9_lowpbr.png` | A: 저PBR 비율 상위 15개 업종, B: ROE 부호별 누적 수익률(저PBR vs 비교군), C: 해소/유지 × ROE 수익률 | 발표 그림 |
+| `tables/financial/q9_stock_table.csv` | 종목별 시작·종료 PBR, ROE, ROE 그룹, 저PBR 여부, 해소 여부, 생존/중도 이탈, 누적 수익률 | 종목 목록·추가 분석 |
+| `tables/financial/q9_sector_lowpbr.csv` | 업종별 종목 수, 저PBR 수·비율, 전체 저PBR 중 비중, PBR 중앙값, 저PBR 평균 수익률·해소 비율 | 업종 표 |
+| `tables/financial/q9_group_returns.csv` | 저PBR×ROE, PBR≥1×ROE, 해소×ROE 그룹별 종목 수, 평균·중앙값 수익률, 상승 비율, 중도 이탈 비율, 해소 비율 | 그룹 비교 표 |
+| `tables/financial/q9_summary.txt` | 저PBR 수·비율, 저PBR 상위 업종, ROE별 수익률, 해소 비율과 수익률 | 본문 수치 |
+| `figures/financial/q9_lowpbr.png` | A: 저PBR 비율 상위 15개 업종, B: ROE 부호별 누적 수익률(저PBR vs 비교군), C: 해소/유지 × ROE 수익률 | 발표 그림 |
 
 **결과** ⬜ 서버에서 `run_q9.py` 실행 후 `q9_summary.txt` 값으로 기입
 
@@ -467,50 +467,47 @@
 ### 환경
 ```bash
 python -m venv venv && source venv/bin/activate     # Windows: venv\Scripts\activate
-pip install -r requirements.txt
+pip install pandas numpy matplotlib
 ```
-- 모든 스크립트는 **저장소 루트에서** `python src/<파일>.py` 로 실행한다 (`outputs/`, `data_processed/`, `logs/` 상대경로 사용).
+- 모든 스크립트는 **저장소 루트에서** `python <폴더>/<파일>.py` 로 실행한다. 입력은 `data_processed/`, `logs/`(서버에만 있음), 출력은 `figures/`, `tables/` 상대경로를 쓴다.
 - 원자료 경로가 `/mnt/data/stock`(`BASE_DIR`)으로 고정되어 있다. 자료를 다른 곳에 두었다면 심볼릭 링크를 만들거나 `BASE_DIR`을 고친다.
 - 파싱 스크립트는 `ProcessPoolExecutor(max_workers=64)`를 쓴다. 코어가 적으면 `max_workers`를 줄인다.
-- 원자료와 중간 산출물(`*.pkl`, `*.csv`)은 `.gitignore`로 제외되어 저장소에 없다.
+- 원자료와 중간 산출물(`*.pkl`, `fundamentals_events.csv`)은 `.gitignore`로 제외되어 저장소에 없다. `tables/` 아래 결과 표(csv)만 저장소에 올린다.
 
 ### 실행 순서
 ```bash
 # 0. 자료 점검
-python src/01_scan_archive.py       # → outputs/archive_scan_summary.csv
-python src/01_plot_coverage.py      # → outputs/week1_archive_coverage.png
+python data_prep/01_scan_archive.py       # → tables/data/archive_scan_summary.csv
+python data_prep/01_plot_coverage.py      # → figures/data/week1_archive_coverage.png
 
 # 1. 파싱
-python src/02_parse_all.py          # → data_processed/daily_market.pkl, financial_snapshots.pkl
-python src/02c_fix_tab1.py          # 시가총액·주식수·PER·PBR 재파싱 (pkl 갱신)
-python src/02d_fix_sector.py        # 업종명 재추출 (pkl 갱신)
-python src/02b_parse_financials.py  # 기업실적분석 표 스냅샷
-python src/03_diagnose_defects.py   # 결함 진단 (콘솔 출력)
+python data_prep/02_parse_all.py          # → data_processed/daily_market.pkl, financial_snapshots.pkl
+python data_prep/02c_fix_tab1.py          # 시가총액·주식수·PER·PBR 재파싱 (pkl 갱신)
+python data_prep/02d_fix_sector.py        # 업종명 재추출 (pkl 갱신)
+python data_prep/02b_parse_financials.py  # 기업실적분석 표 스냅샷
+python data_prep/03_diagnose_defects.py   # 결함 진단 (콘솔 출력)
+python data_prep/run_q12.py               # → data_processed/clean_q.pkl (정제 데이터, 모든 질문의 입력)
 
-# 2. 정제 + 공통 질문
-python src/run_q12.py               # → data_processed/clean_q.pkl (정제 데이터)
-python src/run_q1.py                # → outputs/q1_def.png, meta.json (가장 먼저)
-python src/run_q2.py                # → outputs/q2_def.png
-python src/run_q3.py                # → outputs/q3_def.png
-python src/run_q4.py                # → outputs/q4_def.png
-python src/run_q23.py               # → outputs/q3_sector_correlation.png (VW)
-python src/fix_q12_full.py          # → outputs/q1_mcap_rank_shift.png (맨 마지막)
+# 2. 공통 질문 Q1~Q4
+python common_questions/run_q1.py         # → figures/common/q1_def.png, tables/meta.json (가장 먼저)
+python common_questions/run_q2.py         # → figures/common/q2_def.png
+python common_questions/run_q3.py         # → figures/common/q3_def.png
+python common_questions/run_q4.py         # → figures/common/q4_def.png
+python common_questions/run_q23.py        # → figures/common/q3_sector_correlation.png (VW)
+python common_questions/fix_q12_full.py   # → figures/common/q1_mcap_rank_shift.png (맨 마지막)
 
-# 3. 재무제표 (루트에서 실행)
-python extract_fundamentals.py      # → ~/fundamentals_events.csv (실적 표가 바뀐 날만 저장)
-python plot_fundamentals.py         # → events_timeline.png, fundamentals_summary.png
-python src/run_q5.py                # → outputs/q5_*.csv, q5_summary.txt, q5_opm_vs_return.png (clean_q.pkl + CSV 필요)
-python src/run_q6.py                # → outputs/q6_*.csv, q6_summary.txt, q6_event_car.png (clean_q.pkl + CSV 필요)
-python src/run_q7.py                # → outputs/q7_*.csv, q7_summary.txt, q7_estimate_error.png (clean_q.pkl + CSV 필요)
-python src/run_q8.py                # → outputs/q8_*.csv, q8_summary.txt, q8_debt_vs_vol.png (clean_q.pkl + CSV 필요)
-python src/run_q9.py                # → outputs/q9_*.csv, q9_summary.txt, q9_lowpbr.png (clean_q.pkl + CSV 필요)
+# 3. 재무제표 질문 Q5~Q9
+python financial_statements/extract_fundamentals.py   # → ~/fundamentals_events.csv (실적 표가 바뀐 날만 저장)
+python financial_statements/plot_fundamentals.py      # → figures/financial/events_timeline.png, fundamentals_summary.png
+for q in 5 6 7 8 9; do python financial_statements/run_q$q.py ~/fundamentals_events.csv; done
+#   → tables/financial/q5_*.csv ~ q9_*.csv, q*_summary.txt / figures/financial/q5~q9 그림
 
 # 4. 보고서 HTML
-python src/build_html.py            # → week2_submission.html
+python report/build_html.py               # → report/week2_submission.html
 ```
-> `plot_fundamentals.py`는 CSV를 `/home/s202325492/fundamentals_events.csv` 로 **고정 경로**에서 읽고, 그림은 현재 폴더에 저장한다. 다른 환경에서는 경로를 고쳐야 하고, `extract_fundamentals.py`는 `max_workers=8`이다.
+> `plot_fundamentals.py`는 CSV를 `/home/s202325492/fundamentals_events.csv` **고정 경로**에서 읽는다. 다른 환경에서는 경로를 고쳐야 한다. `extract_fundamentals.py`는 `max_workers=8`이다.
 >
-> `run_q1.py`가 `outputs/meta.json`을 새로 만들고 이후 스크립트가 값을 덧붙이므로 순서를 지켜야 한다.
+> `run_q1.py`가 `tables/meta.json`을 새로 만들고 이후 스크립트(Q2~Q9)가 값을 덧붙이므로 순서를 지켜야 한다.
 
 ---
 
@@ -519,32 +516,41 @@ python src/build_html.py            # → week2_submission.html
 ```
 .
 ├── README.md
-├── requirements.txt
-├── week1_submission.md          # 1주차 제출: 아카이브 범위·결함 스캔
-├── week2_common_questions.md    # 2주차 초기 메모 (수치는 아래 HTML이 최신)
-├── week2_submission.html        # 2주차 면담 보고서
-├── extract_fundamentals.py      # 실적 표 변경 이벤트 추출 (재무제표 질문용)
-├── plot_fundamentals.py         # 위 결과 요약 그림 2장
-├── events_timeline.png
-├── fundamentals_summary.png
-├── outputs/                     # 그림(png)과 meta.json
-└── src/
+├── data_prep/               # 자료 점검·파싱·정제
+├── common_questions/        # 공통 질문 Q1~Q4 스크립트
+├── financial_statements/    # 재무제표 질문 Q5~Q9 스크립트 (실적 표 추출 포함)
+├── figures/                 # 그래프
+│   ├── data/                #   자료 점검 (커버리지)
+│   ├── common/              #   Q1~Q4
+│   └── financial/           #   실적 표 요약, Q5~Q9
+├── tables/                  # 표(csv·txt)
+│   ├── meta.json            #   모든 질문의 핵심 수치 (스크립트가 갱신)
+│   ├── data/                #   자료 점검 요약
+│   ├── common/              #   Q1~Q4 요약
+│   └── financial/           #   Q5~Q9 결과 표·요약
+├── report/                  # 제출물과 HTML 생성 스크립트
+└── archive/                 # 이전 시도·중복 스크립트 (유지보수 안 함)
 ```
 
-| 구분 | 파일 | 역할 |
+| 폴더 | 파일 | 역할 |
 |---|---|---|
-| 점검 | `01_scan_archive.py`, `01_plot_coverage.py` | 날짜별 파일 수·결함 스캔, 커버리지 그림 |
-| 파싱 | `02_parse_all.py`, `02c_fix_tab1.py`, `02d_fix_sector.py`, `02b_parse_financials.py` | HTML → 시세·시가총액·업종·재무 표 |
-| 진단 | `03_diagnose_defects.py` | 업종 결측, 특수 종목, 재분류, 가격 불연속 |
-| 정제 | `run_q12.py` | 보통주 필터, 수익률 계산 → `clean_q.pkl` |
-| 재무 | `extract_fundamentals.py`, `plot_fundamentals.py` | 기업실적분석 표 변경 이벤트 추출, 월별 분포·실적/추정 분포 그림 |
-| Q5 | `src/run_q5.py` | 업종별 영업이익률 vs 누적 수익률 → `outputs/q5_*.csv`, 그림 (`q5.py`는 예시 숫자 초안) |
-| Q6 | `src/run_q6.py` | 실적 발표일(추정→확정) 기준 전후 10일 CAR, 반응 종료일, beat/miss 비교 → `outputs/q6_*.csv`, 그림 |
-| Q7 | `src/run_q7.py` | 업종별 추정 오차 크기·방향 쏠림, 발표 전 추정치 수정 경로 → `outputs/q7_*.csv`, 그림 |
-| Q8 | `src/run_q8.py` | 업종 부채비율 vs 변동성·급락일 수익률·베타, 부채비율 분위 비교 → `outputs/q8_*.csv`, 그림 |
-| Q9 | `src/run_q9.py` | 저PBR 종목의 업종 분포, ROE 부호별·해소 여부별 이후 수익률 → `outputs/q9_*.csv`, 그림 |
-| Q1~Q4 | `run_q1.py` ~ `run_q4.py`, `run_q23.py`, `fix_q12_full.py` | 질문별 분석·그림 |
-| 보고서 | `build_html.py` | `week2_submission.html` 생성 |
-| Q1·Q2 그림 수정본 | `one.py` | `fix_q12_full.py`의 수정본 (하드코딩 라벨 제거, 요약 txt 생성). `src/`로 옮겨 쓰는 용도 |
-| 독립 실행판 | `04_common_questions.py` | 파싱 결과에서 Q1~Q4를 한 번에 계산 (업종 15종목 이상, 필터가 달라 수치가 최종과 다름) |
-| 구버전·중복 | `generate_all_charts.py`, `step1_q12.py`, `step2_q34_html.py`, `build_clean.py`, `build_clean_html.py`, `build_full_html.py`, `build_week2_html.py`, `make_html.py`, `patch_html_details.py` | 이전 시도 |
+| `data_prep/` | `01_scan_archive.py`, `01_plot_coverage.py` | 날짜별 파일 수·결함 스캔, 커버리지 그림 |
+| | `02_parse_all.py`, `02c_fix_tab1.py`, `02d_fix_sector.py`, `02b_parse_financials.py` | HTML → 시세·시가총액·PBR·업종·재무 표 |
+| | `03_diagnose_defects.py` | 업종 결측, 특수 종목, 재분류, 가격 불연속 진단 |
+| | `run_q12.py` | 보통주 필터, 수익률 계산 → `clean_q.pkl` (Q1~Q9 공통 입력) |
+| `common_questions/` | `run_q1.py` ~ `run_q4.py` | Q1~Q4 질문별 분석·그림 |
+| | `run_q23.py` | Q2·Q3 시총가중(VW) 그림 |
+| | `fix_q12_full.py` | Q1·Q2 최종 그림 |
+| | `one.py` | `fix_q12_full.py`의 수정본 (하드코딩 라벨 제거, `tables/common/q1_q2_summary.txt` 생성) |
+| `financial_statements/` | `extract_fundamentals.py`, `plot_fundamentals.py` | 기업실적분석 표 변경 이벤트 추출, 월별 분포·실적/추정 분포 그림 |
+| | `run_q5.py` | 업종별 영업이익률 vs 누적 수익률 |
+| | `run_q6.py` | 실적 발표일(추정→확정) 기준 전후 10일 CAR, 반응 종료일, beat/miss 비교 |
+| | `run_q7.py` | 업종별 추정 오차 크기·방향 쏠림, 발표 전 추정치 수정 경로 |
+| | `run_q8.py` | 업종 부채비율 vs 변동성·급락일 수익률·베타 |
+| | `run_q9.py` | 저PBR 종목의 업종 분포, ROE 부호별·해소 여부별 이후 수익률 |
+| | `q5_draft.py` | Q5 초안 (예시 숫자, 실제 결과 아님) |
+| `report/` | `week1_submission.md` | 1주차 제출: 아카이브 범위·결함 스캔 |
+| | `week2_common_questions.md` | 2주차 초기 메모 (수치는 HTML이 최신) |
+| | `week2_submission.html`, `build_html.py` | 2주차 면담 보고서와 생성 스크립트 |
+| `archive/` | `04_common_questions.py` | 파싱 결과에서 Q1~Q4를 한 번에 계산한 독립 실행판 (업종 15종목 이상, 필터가 달라 수치가 최종과 다름) |
+| | `generate_all_charts.py`, `step1_q12.py`, `step2_q34_html.py`, `build_clean.py`, `build_clean_html.py`, `build_full_html.py`, `build_week2_html.py`, `make_html.py`, `patch_html_details.py` | 이전 시도. 경로를 새 구조로 고치지 않았으므로 그대로는 실행되지 않는다 |

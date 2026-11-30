@@ -1,13 +1,13 @@
 """Q9. PBR이 1 아래인 종목은 2년 반 뒤 어떻게 됐는가
 
 저장소 루트에서 실행:
-    python src/run_q9.py [fundamentals_events.csv 경로]
+    python financial_statements/run_q9.py [fundamentals_events.csv 경로]
 
 입력
-  - data_processed/clean_q.pkl        (src/run_q12.py 결과, 일별 pbr 열 포함)
+  - data_processed/clean_q.pkl        (data_prep/run_q12.py 결과, 일별 pbr 열 포함)
   - ~/fundamentals_events.csv          (extract_fundamentals.py 결과, 인자로 경로 변경 가능)
 
-출력 (outputs/)
+출력 (표: tables/financial/, 그림: figures/financial/)
   - q9_stock_table.csv     종목별 시작·종료 PBR, ROE, 누적 수익률, 저PBR 여부, 해소 여부, 상태
   - q9_sector_lowpbr.csv   업종별 저PBR 종목 수·비율·저PBR 종목 평균 수익률
   - q9_group_returns.csv   그룹별(저PBR×ROE, 해소×ROE, PBR≥1 비교군) 누적 수익률 통계
@@ -37,7 +37,9 @@ BASE_FY = '2023'
 END_DATE = '2026-09-02'
 SNAP_DAYS = 5
 MIN_STOCKS = 10
-OUT = 'outputs'
+OUT = 'tables/financial'      # 표(csv·txt)
+FIG = 'figures/financial'     # 그림
+os.makedirs(OUT, exist_ok=True); os.makedirs(FIG, exist_ok=True)
 FUND_CSV = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/fundamentals_events.csv')
 
 for fp in ['NanumGothic.ttf',
@@ -154,7 +156,7 @@ res = {
 with open(f'{OUT}/q9_summary.txt', 'w', encoding='utf-8') as f:
     for k, v in res.items():
         f.write(f'{k}: {v}\n')
-meta_path = f'{OUT}/meta.json'
+meta_path = 'tables/meta.json'
 meta = json.load(open(meta_path, encoding='utf-8')) if os.path.exists(meta_path) else {}
 meta.update({f'q9_{k}': v for k, v in res.items()})
 json.dump(meta, open(meta_path, 'w', encoding='utf-8'), ensure_ascii=False)
@@ -201,9 +203,9 @@ ax.set_title(f"Q9-C. 저PBR 해소 vs 유지 (해소 비율 {rr if rr is None el
 ax.grid(axis='y', alpha=0.3)
 
 plt.tight_layout()
-plt.savefig(f'{OUT}/q9_lowpbr.png', bbox_inches='tight')
+plt.savefig(f'{FIG}/q9_lowpbr.png', bbox_inches='tight')
 plt.close()
 
 for k, v in res.items():
     print(f'{k}: {v}')
-print('Q9 완료: outputs/q9_*.csv, q9_summary.txt, q9_lowpbr.png')
+print('Q9 완료: tables/financial/q9_*.csv, q9_summary.txt, figures/financial/q9_lowpbr.png')

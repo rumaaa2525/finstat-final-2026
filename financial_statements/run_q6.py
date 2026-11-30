@@ -1,13 +1,13 @@
 """Q6. 실적 발표 뒤 주가는 며칠 만에 반응을 끝내는가
 
 저장소 루트에서 실행:
-    python src/run_q6.py [fundamentals_events.csv 경로]
+    python financial_statements/run_q6.py [fundamentals_events.csv 경로]
 
 입력
-  - data_processed/clean_q.pkl        (src/run_q12.py 결과)
+  - data_processed/clean_q.pkl        (data_prep/run_q12.py 결과)
   - ~/fundamentals_events.csv          (extract_fundamentals.py 결과, 인자로 경로 변경 가능)
 
-출력 (outputs/)
+출력 (표: tables/financial/, 그림: figures/financial/)
   - q6_events.csv        이벤트(종목×분기) 목록: 발표일, 추정·확정 영업이익, 서프라이즈, 발표 전·당일·후 수익률
   - q6_car_by_day.csv    상대 거래일(t=-10~+10)별 평균 수익률·t값·누적 수익률 (그룹 × 수익률 종류)
   - q6_summary.txt       이벤트 수, 그룹별 반응 종료일, 주요 누적 수익률
@@ -38,7 +38,9 @@ import pandas as pd
 WIN = 10
 T_CRIT = 1.96
 BIG = 0.10
-OUT = 'outputs'
+OUT = 'tables/financial'      # 표(csv·txt)
+FIG = 'figures/financial'     # 그림
+os.makedirs(OUT, exist_ok=True); os.makedirs(FIG, exist_ok=True)
 FUND_CSV = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/fundamentals_events.csv')
 
 for fp in ['NanumGothic.ttf',
@@ -172,7 +174,7 @@ for grp in ['all', 'beat', 'miss', 'big_beat', 'big_miss']:
 with open(f'{OUT}/q6_summary.txt', 'w', encoding='utf-8') as f:
     for k, v in res.items():
         f.write(f'{k}: {v}\n')
-meta_path = f'{OUT}/meta.json'
+meta_path = 'tables/meta.json'
 meta = json.load(open(meta_path, encoding='utf-8')) if os.path.exists(meta_path) else {}
 meta.update({f'q6_{k}': v for k, v in res.items()})
 json.dump(meta, open(meta_path, 'w', encoding='utf-8'), ensure_ascii=False)
@@ -210,9 +212,9 @@ ax.set_title('Q6-B. 일별 평균 AR (색: |t|≥1.96, 회색: 유의하지 않�
 ax.legend(fontsize=8); ax.grid(axis='y', alpha=0.3)
 
 plt.tight_layout()
-plt.savefig(f'{OUT}/q6_event_car.png', bbox_inches='tight')
+plt.savefig(f'{FIG}/q6_event_car.png', bbox_inches='tight')
 plt.close()
 
 for k, v in res.items():
     print(f'{k}: {v}')
-print('Q6 완료: outputs/q6_*.csv, q6_summary.txt, q6_event_car.png')
+print('Q6 완료: tables/financial/q6_*.csv, q6_summary.txt, figures/financial/q6_event_car.png')

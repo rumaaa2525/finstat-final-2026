@@ -1,13 +1,13 @@
 """Q5. 영업이익률이 높은 업종이 주가 수익률도 높았는가
 
 저장소 루트에서 실행:
-    python src/run_q5.py [fundamentals_events.csv 경로]
+    python financial_statements/run_q5.py [fundamentals_events.csv 경로]
 
 입력
-  - data_processed/clean_q.pkl        (src/run_q12.py 결과: 보통주·업종·일별 수익률)
+  - data_processed/clean_q.pkl        (data_prep/run_q12.py 결과: 보통주·업종·일별 수익률)
   - ~/fundamentals_events.csv          (extract_fundamentals.py 결과, 인자로 경로 변경 가능)
 
-출력 (outputs/)
+출력 (표: tables/financial/, 그림: figures/financial/)
   - q5_sector_table.csv   업종별 영업이익률(기초·기말·개선폭, VW/EW)과 누적 수익률(VW/EW)
   - q5_stock_table.csv    종목별 영업이익률(기초·기말·개선폭)과 누적 수익률
   - q5_within_sector.csv  업종 안에서 고마진 vs 저마진 종목의 평균 누적 수익률
@@ -38,7 +38,9 @@ import pandas as pd
 BASE_FY, END_FY = '2023', '2025'
 END_DATE = '2026-09-02'
 MIN_STOCKS = 10
-OUT = 'outputs'
+OUT = 'tables/financial'      # 표(csv·txt)
+FIG = 'figures/financial'     # 그림
+os.makedirs(OUT, exist_ok=True); os.makedirs(FIG, exist_ok=True)
 FUND_CSV = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/fundamentals_events.csv')
 
 # ---------- 한글 폰트 ----------
@@ -172,7 +174,7 @@ res = {
 with open(f'{OUT}/q5_summary.txt', 'w', encoding='utf-8') as f:
     for k, v in res.items():
         f.write(f'{k}: {v}\n')
-meta_path = f'{OUT}/meta.json'
+meta_path = 'tables/meta.json'
 meta = json.load(open(meta_path, encoding='utf-8')) if os.path.exists(meta_path) else {}
 meta.update({f'q5_{k}': v for k, v in res.items()})
 json.dump(meta, open(meta_path, 'w', encoding='utf-8'), ensure_ascii=False)
@@ -214,9 +216,9 @@ ax.set_title(f"Q5-C. 업종 안: 고마진이 더 오른 업종 {res['within_sec
 ax.grid(axis='x', alpha=0.3)
 
 plt.tight_layout()
-plt.savefig(f'{OUT}/q5_opm_vs_return.png', bbox_inches='tight')
+plt.savefig(f'{FIG}/q5_opm_vs_return.png', bbox_inches='tight')
 plt.close()
 
 for k, v in res.items():
     print(f'{k}: {v}')
-print('Q5 완료: outputs/q5_*.csv, q5_summary.txt, q5_opm_vs_return.png')
+print('Q5 완료: tables/financial/q5_*.csv, q5_summary.txt, figures/financial/q5_opm_vs_return.png')
