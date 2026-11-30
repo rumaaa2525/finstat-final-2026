@@ -53,7 +53,7 @@ section h2{font-size:21px;margin:0 0 4px;display:flex;justify-content:space-betw
 .say p.figdesc{border-left:3px solid var(--accent);padding-left:12px}
 .say p.figdesc::before{content:"그림 읽기  ";font-weight:700;color:var(--accent);font-size:14px}
 .say p.defn{border-left:3px solid var(--term);padding-left:12px}
-.say p.defn::before{content:"정의·이유  ";font-weight:700;color:var(--term);font-size:14px}
+.say p.defn::before{content:"정의·근거  ";font-weight:700;color:var(--term);font-size:14px}
 .term{background:var(--term-soft);border-radius:10px;padding:10px 14px;margin:10px 0 14px;font-size:15.5px}
 .term b{color:var(--term)}
 .warn{background:var(--warn-soft);border-radius:10px;padding:10px 14px;margin:10px 0 14px;font-size:15.5px}
@@ -76,10 +76,10 @@ ul.check input{transform:scale(1.2);margin-right:8px}
 <div class="wrap">
 
 <header>
-  <h1>1차 발표 대본 · 내가 만든 저장소와 결론</h1>
+  <h1>1차 발표 대본 · 공통 질문 Q1~Q4</h1>
   <p>목표 시간 <b>7분</b> · 발표 화면은 <b>q1_q4_slides.html</b> (← → 키로 넘기기, F 전체 화면)</p>
   <p class="legend">
-    회색 <span class="cut">문장</span>은 시간이 모자라면 빼는 문장입니다. 파란 줄이 그어진 <b>그림 읽기</b> 문장은 화면의 그림·표를 가리키며 말하는 부분입니다. 초록 줄이 그어진 <b>정의·이유</b> 문장은 슬라이드 왼쪽 정의 상자를 가리키며 짧게 말하는 부분입니다. 상자의 나머지 내용은 듣는 사람이 읽도록 띄워 두고, 질문이 나오면 상자를 가리키며 답하세요. 초록 상자는 듣는 사람이 모를 수 있는 말을 풀어 쓴 부분으로, 그대로 읽으면 됩니다.
+    회색 <span class="cut">문장</span>은 시간이 모자라면 빼는 문장입니다. 초록 줄 <b>정의·이유</b> 문장은 슬라이드 왼쪽 계산식 상자를 가리키며 말하고, 파란 줄 <b>그림 읽기</b> 문장은 오른쪽 그림·수치를 가리키며 말합니다. 계산식 자체는 소리 내어 읽지 않아도 되며, 질문이 나오면 상자의 식을 가리키며 답하세요.
   </p>
 </header>
 
@@ -91,8 +91,8 @@ ul.check input{transform:scale(1.2);margin-right:8px}
 </div>
 
 <nav class="toc">
-  <a href="#s0">시작</a><a href="#s1">GitHub</a><a href="#s2">자료</a><a href="#s3">Q1</a><a href="#s4">Q2</a>
-  <a href="#s5">Q3</a><a href="#s6">Q4</a><a href="#s7">얻은 것</a><a href="#s8">마무리</a><a href="#qa">예상 질문</a><a href="#check">체크리스트</a>
+  <a href="#s0">시작</a><a href="#s1">저장소</a><a href="#s2">자료</a><a href="#s3">Q1</a><a href="#s4">Q2</a>
+  <a href="#s5">Q3</a><a href="#s6">Q4</a><a href="#s7">교훈</a><a href="#s8">마무리</a><a href="#qa">예상 질문</a><a href="#check">체크리스트</a>
 </nav>
 
 <!-- 0 -->
@@ -100,103 +100,99 @@ ul.check input{transform:scale(1.2);margin-right:8px}
   <h2>0. 시작 <span class="time">0:00 – 0:20</span></h2>
   <div class="screen"><b>[화면]</b> 슬라이드 1 (제목)</div>
   <div class="say">
-    <p>안녕하세요, 유아름입니다. 오늘은 제가 직접 만든 <strong>GitHub 저장소</strong>를 소개하고, 그 저장소로 찾은 <strong>네 가지 결론</strong>과, 이 분석을 하며 <strong>제가 얻은 것</strong>을 말씀드리겠습니다.</p>
+    <p>안녕하세요, 유아름입니다. 네이버 증권 종목 페이지의 일별 아카이브로 <strong>공통 질문 Q1부터 Q4까지</strong> 분석한 결과를 발표하겠습니다. 저장소 구조를 먼저 말씀드리고, 질문별로 <strong>정의·계산식·결과</strong>를 설명한 뒤 방법론적 교훈으로 마무리하겠습니다.</p>
   </div>
 </section>
 
 <!-- 1 -->
-<section id="s1" data-end="75">
-  <h2>1. 내가 만든 GitHub 저장소 <span class="time">0:20 – 1:15</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 2 (GitHub 저장소) · 위 네 칸을 왼쪽부터 → 아래 세 칸</div>
+<section id="s1" data-end="68">
+  <h2>1. 분석 저장소 <span class="time">0:20 – 1:08</span></h2>
+  <div class="screen"><b>[화면]</b> 슬라이드 2 (GitHub 저장소) · 위 네 칸을 왼쪽부터</div>
   <div class="say">
-    <p>먼저 제가 만든 저장소입니다. 이 저장소 하나에 <strong>240만 개 파일을 읽는 것부터 결론까지</strong> 모든 과정이 들어 있습니다.</p>
-    <p class="figdesc">흐름은 왼쪽에서 오른쪽입니다. <strong>data_prep</strong>의 스크립트 8개가 HTML 파일을 읽어 표로 바꾸고 결함을 정리합니다. <strong>common_questions</strong>의 7개가 질문별 분석을 하고, 그림과 수치는 <strong>figures와 tables</strong>에 자동으로 저장됩니다. 마지막으로 <strong>README</strong> 한 페이지에 정의, 결과, 그림, 한계까지 정리했습니다.</p>
-    <p>파일이 너무 많아 하나씩 읽으면 오래 걸려서, <strong>64개 프로세스로 나눠 동시에 읽도록</strong> 만들었습니다. 그리고 README의 명령을 순서대로 실행하면 <strong>누구나 같은 결과를 다시 만들 수 있습니다.</strong></p>
-    <p class="cut">다음 발표에서 다룰 재무제표 질문 다섯 개도 정의와 분석 코드까지 준비해 두었습니다.</p>
+    <p>분석 전 과정은 <strong>GitHub 저장소 하나</strong>에 정리했습니다.</p>
+    <p class="figdesc"><strong>data_prep</strong>에서 HTML 240만 개를 파싱해 일별 시세·시가총액·업종 패널을 만들고 결함을 진단·정제합니다. <strong>common_questions</strong>는 질문별로 기본 정의와 대안 정의를 함께 계산하고, 그림과 수치는 <strong>figures·tables</strong>에 저장됩니다. <strong>README</strong>에는 정의, 결과, 한계, 재현 절차를 정리했습니다.</p>
+    <p>파싱은 <strong>64개 프로세스로 병렬화</strong>했고, README의 실행 순서를 따르면 <strong>동일한 결과를 재현</strong>할 수 있습니다.</p>
+    <p class="cut">재무제표 질문 Q5부터 Q9도 정의와 분석 코드까지 준비해 두었습니다.</p>
   </div>
 </section>
 
 <!-- 2 -->
-<section id="s2" data-end="115">
-  <h2>2. 자료와 정리 <span class="time">1:15 – 1:55</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 3 (자료) → "그대로 쓰지 않고"에서 슬라이드 4 (자료 정리)</div>
+<section id="s2" data-end="105">
+  <h2>2. 자료와 정제 <span class="time">1:08 – 1:45</span></h2>
+  <div class="screen"><b>[화면]</b> 슬라이드 3 (자료) → 슬라이드 4 (자료 정리)</div>
   <div class="say">
-    <p>자료는 <strong>2024년 3월 27일부터 2026년 9월 2일까지, 591일 동안</strong> 매일 저장된 종목 페이지 약 240만 개입니다.</p>
-    <p class="cut">오른쪽 그래프는 날짜별 파일 수로, 하루 약 4,000개로 꾸준하고 빨간 점은 파일이 크게 빠진 날입니다.</p>
-    <p>이 자료를 그대로 쓰지 않고 네 가지를 정리했습니다. 모든 종목이 저장되기 시작한 <strong>2024년 4월 15일부터</strong> 쓰고, ETF나 우선주는 빼고 <strong>일반 회사 주식만</strong> 남겼습니다. 액면분할처럼 하루 <strong>30% 넘게 튄 날</strong>은 가격 제한폭을 넘는 가짜 변동으로 보고 뺐고, 업종이 바뀐 회사는 <strong>마지막 날 업종으로 통일</strong>했습니다.</p>
+    <p>원자료는 <strong>2024년 3월 27일부터 2026년 9월 2일까지 591일</strong>, 약 240만 개의 HTML입니다.</p>
+    <p>정제는 네 가지입니다. 전 종목 수집이 시작된 <strong>2024년 4월 15일부터 582거래일</strong>을 분석 기간으로 하고, ETF·스팩·우선주를 제외한 <strong>보통주</strong>만 썼습니다. 일별 수익률이 <strong>가격제한폭 ±30%를 넘는 914건</strong>은 액면분할·감자로 보고 0으로 처리했고, 업종이 바뀐 220개 종목은 <strong>종료일 업종으로 통일</strong>했습니다.</p>
   </div>
 </section>
 
 <!-- 3 -->
-<section id="s3" data-end="185">
-  <h2>3. Q1의 결론: 시장의 주인공이 바뀌었다 <span class="time">1:55 – 3:05</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 5 (Q1) · 왼쪽 정의 상자 → 위쪽 19·11 막대 → 아래 "새로 들어온 11개"와 "빠진 11개" 목록</div>
+<section id="s3" data-end="175">
+  <h2>3. Q1 시가총액 순위 <span class="time">1:45 – 2:55</span></h2>
+  <div class="screen"><b>[화면]</b> 슬라이드 5 (Q1) · 왼쪽 계산식 → 위 19·11 막대 → 아래 신규 진입·이탈 목록</div>
   <div class="say">
-    <p>첫째 질문, 회사의 몸값인 <strong>시가총액 상위 30개 회사</strong>는 얼마나 바뀌었을까요?</p>
-    <p class="defn">저는 분석 시작일인 <strong>2024년 4월 15일</strong>과 마지막 날인 <strong>2026년 9월 2일</strong>, 두 날의 시가총액 순위를 비교했습니다. 시가총액은 <strong>종가에 상장주식수를 곱해</strong> 계산했고, 시장을 대표하는 상위 30개를 기준으로 삼았습니다.</p>
-    <p class="figdesc">위쪽 막대처럼 30개 중 <strong>19개만 남고 11개가 바뀌었습니다.</strong> 아래 왼쪽이 새로 들어온 회사, 오른쪽이 빠진 회사입니다. <strong>효성중공업은 112위에서 26위로</strong>, LS ELECTRIC은 83위에서 23위로 뛰어올랐고, SK스퀘어와 삼성전기는 30위 밖에서 <strong>3위와 4위</strong>가 됐습니다. 반대로 <strong>에코프로비엠은 15위에서 66위로</strong>, 카카오는 17위에서 51위로 밀려났습니다.</p>
-    <p class="cut">1·2위인 삼성전자와 SK하이닉스는 자리를 지켰고, 시가총액은 각각 약 3배, 8.6배가 됐습니다.</p>
-    <p>2차전지와 인터넷 기업이 빠진 자리를 방산·원전·조선·전력기기 기업이 채운 겁니다. 제 결론은 <strong>"시장의 주인공이 바뀌었다"</strong>입니다.</p>
+    <p>첫 번째 질문은 시가총액 순위의 변화입니다.</p>
+    <p class="defn">시작일 <strong>2024년 4월 15일</strong>과 종료일 <strong>2026년 9월 2일</strong>에 보통주 전체의 시가총액 순위를 매기고, 두 시점 <strong>상위 30개의 교집합 크기</strong>로 유지 종목 수를 셉니다. 시가총액은 <strong>종가 × 상장주식수</strong>로 계산했습니다. 네이버 시가총액 문자열은 파싱 과정에서 억 단위가 절단되어 동점이 생겼기 때문입니다.</p>
+    <p class="figdesc">결과는 <strong>30개 중 19개 유지, 11개 교체</strong>입니다. 효성중공업이 112위에서 26위, LS ELECTRIC이 83위에서 23위로 올라왔고, SK스퀘어와 삼성전기는 30위 밖에서 <strong>3위, 4위</strong>가 됐습니다. 반대로 에코프로비엠은 15위에서 66위, 카카오는 17위에서 51위로 밀려났습니다.</p>
+    <p class="cut">삼성전자와 SK하이닉스는 1·2위를 유지했고 시가총액은 각각 약 3배, 8.6배가 됐습니다.</p>
+    <p>즉 교체는 개별 종목의 등락이 아니라, <strong>2차전지·인터넷에서 방산·원전·조선·전력기기·반도체로의 산업 테마 전환</strong>을 반영합니다.</p>
   </div>
 </section>
 
 <!-- 4 -->
 <section id="s4" data-end="230">
-  <h2>4. Q2의 결론: 업종 간 격차가 크게 벌어졌다 <span class="time">3:05 – 3:50</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 6 (Q2) · 왼쪽 정의 상자 → 그림 왼쪽 막대 → 오른쪽 선</div>
+  <h2>4. Q2 업종 간 수익률 격차 <span class="time">2:55 – 3:50</span></h2>
+  <div class="screen"><b>[화면]</b> 슬라이드 6 (Q2) · 왼쪽 계산식 → 그림 왼쪽 막대 → 그림 오른쪽 선 → 아래 숫자</div>
   <div class="say">
-    <p>둘째, 업종 사이의 성적 차이는 벌어졌을까요?</p>
-    <p class="defn">업종 수익률은 <strong>회사 크기만큼 비중을 줘서</strong> 평균했습니다. 실제로 돈이 많이 걸린 회사를 크게 반영하는 방식이라 업종 지수와 같고, 이것을 <strong>복리로 쌓아</strong> 실제 투자 결과와 맞췄습니다.</p>
-    <p class="figdesc">그림 왼쪽은 상위·하위 5개 업종입니다. 100만 원이 1등 업종에선 <strong>약 430만 원</strong>, 꼴찌 업종에선 <strong>약 60만 원</strong>이 됐습니다. 오른쪽 선은 업종 성적이 흩어진 정도로, <strong>1.4에서 79.5까지</strong> 올라갑니다.</p>
-    <p>제 결론은 <strong>"업종 간 격차가 크게 벌어졌다"</strong>입니다.</p>
-    <p class="cut">점선처럼 회사를 똑같은 비중으로 치면 절반 이하라서, 격차를 만든 건 대형 회사들이었습니다.</p>
+    <p>두 번째 질문은 업종 간 수익률 격차입니다.</p>
+    <p class="defn">업종 일별 수익률은 <strong>전일 시가총액 가중 평균</strong>으로 정의하고, 이를 복리 누적한 업종 누적 수익률의 <strong>횡단면 표준편차</strong>를 격차 지표로 썼습니다. 시가총액 가중은 업종지수와 같은 투자 가능한 포트폴리오를 반영하기 위한 것이고, 동일가중은 강건성 비교용입니다.</p>
+    <p class="figdesc">최상위 업종의 누적 수익률은 약 <strong>+330%</strong>, 최하위는 약 <strong>−43%</strong>입니다. 횡단면 표준편차는 <strong>1.4%p에서 79.5%p</strong>로 확대되었고, 2026년 5~6월 약 120%p에서 정점을 찍었습니다.</p>
+    <p>동일가중으로는 종료 시점 <strong>34.6%p</strong>로 절반 이하이므로, 격차 확대는 <strong>업종 내 대형 주도주가 견인</strong>한 것으로 해석합니다.</p>
   </div>
 </section>
 
 <!-- 5 -->
-<section id="s5" data-end="280">
-  <h2>5. Q3의 결론: 평소엔 따로, 위기엔 같이 <span class="time">3:50 – 4:40</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 7 (Q3) · 왼쪽 정의 상자 → 그림 왼쪽 선 → 오른쪽 막대</div>
+<section id="s5" data-end="290">
+  <h2>5. Q3 업종 간 동조화 <span class="time">3:50 – 4:50</span></h2>
+  <div class="screen"><b>[화면]</b> 슬라이드 7 (Q3) · 왼쪽 계산식 → 그림 왼쪽 이동 상관 → 오른쪽 막대</div>
   <div class="say">
-    <p>셋째, 업종들은 같이 움직일까요? 상관계수는 <strong>1이면 똑같이, 0이면 따로</strong> 움직인다는 뜻입니다.</p>
-    <p class="defn">여기서는 반대로 업종 안 회사들을 <strong>똑같은 비중</strong>으로 평균했습니다. 대형주 한두 개에 업종 전체가 끌려가지 않게 하려는 것이고, 흔들린 날은 시장이 크게 오르거나 떨어진 <strong>상위 10%의 날</strong>로 잡았습니다.</p>
-    <p class="figdesc">왼쪽 선은 60일씩 끊어 본 상관으로, 0.4에서 0.8 사이를 크게 오르내립니다. 그래서 날을 나눈 게 오른쪽 막대입니다. 보통 날은 <strong>0.396</strong>, 흔들린 날은 <strong>0.874</strong>입니다.</p>
-    <p>제 결론은 <strong>"평소엔 따로, 위기엔 같이"</strong>입니다. 업종을 나눠 투자하는 효과가 <strong>가장 필요할 때 약해집니다.</strong></p>
+    <p>세 번째 질문은 업종 간 동조화입니다.</p>
+    <p class="defn">여기서는 업종 수익률을 <strong>동일가중</strong>으로 정의해 대형주 한두 종목이 업종을 지배하지 않게 했고, <strong>모든 업종 쌍의 피어슨 상관을 평균</strong>했습니다. 시장 충격일은 업종 평균 수익률의 <strong>절댓값이 상위 10%인 날</strong>, 약 58일입니다.</p>
+    <p class="figdesc">무조건부 평균 상관은 <strong>0.649</strong>지만, 60일 이동 상관은 0.4에서 0.8 사이를 크게 오갑니다. 충격일과 평상시로 나누면 <strong>평상시 0.396, 충격일 0.874</strong>로 2.2배 차이가 납니다. 시가총액 가중으로도 0.290과 0.708로 방향이 같습니다.</p>
+    <p>따라서 <strong>업종 분산의 위험 감소 효과는 하락 국면에서 약화</strong>됩니다. 다만 고변동 구간의 조건부 상관은 상향 편의를 가질 수 있어, 차이의 일부는 그 효과일 수 있습니다.</p>
   </div>
 </section>
 
 <!-- 6 -->
 <section id="s6" data-end="355">
-  <h2>6. Q4의 결론: 거래량은 주가를 뒤따른다 <span class="time">4:40 – 5:55</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 8 (Q4) · 왼쪽 정의 상자 → 그림 아래 한글 범례로 선 네 개 → 위쪽 세 선의 0 왼쪽 오르막 → 빨간 점선 → 아래 세 칸</div>
+  <h2>6. Q4 거래량과 가격의 선후관계 <span class="time">4:50 – 5:55</span></h2>
+  <div class="screen"><b>[화면]</b> 슬라이드 8 (Q4) · 왼쪽 계산식 → 그림 아래 범례로 네 선 → 아래 세 칸</div>
   <div class="say">
-    <p>넷째, "거래량이 주가에 앞선다"는 말은 맞을까요?</p>
-    <p class="defn">거래량 급증은 <strong>평소 한 달, 즉 20일 평균보다 5배 넘게</strong> 거래된 날로 정했습니다. 평소와 확실히 다른 날만 고르려는 것이고, 거래대금 100억 원 미만인 작은 회사는 착시를 막으려고 뺐습니다.</p>
-    <p class="figdesc">가로축 0이 거래량이 터진 날, 세로축은 그 전날 주가를 0으로 맞춘 수익률입니다. 선은 <strong>네 개</strong>입니다. <strong>진한 파란 선</strong>이 기본 정의인 5배 급증, <strong>주황 선</strong>은 10배로 더 엄격하게 잡은 경우, <strong>파란 점선</strong>은 급증 날 주가가 오른 경우만, <strong>빨간 점선</strong>은 떨어진 경우만 모은 것입니다.</p>
-    <p class="figdesc">위쪽 세 선은 모두 0 전부터 가파르게 올라오고, 그 뒤엔 조금씩 내려옵니다. 터지기 전 나흘 동안 <strong>이미 약 11% 오른</strong> 겁니다. 정의를 바꿔도 모양이 같으니 <strong>결론도 같습니다.</strong> 빨간 점선만 달리, 떨어진 뒤 <strong>되돌림 없이 더 내려갑니다.</strong></p>
-    <p>전날 기준으로는 20일 뒤 <strong>7.5% 올라</strong> 있지만, 기준을 하루 옮겨 당일부터 보면 오히려 <strong>2.7% 떨어졌습니다.</strong> 제 결론은 <strong>"거래량은 주가를 앞서지 않고 뒤따른다"</strong>입니다.</p>
+    <p>네 번째 질문은 거래량과 가격의 선후관계입니다.</p>
+    <p class="defn">거래량 급증은 <strong>거래대금 100억 원 이상이면서 거래량이 직전 20일 평균의 5배 이상</strong>인 날로 정의했고, 15,861건입니다. 사건 전 5일부터 후 20일까지 <strong>사건 평균 일별 수익률을 복리 누적</strong>했습니다.</p>
+    <p class="figdesc">네 선은 기본 정의, 10배 기준, 급증일 상승 사건, 하락 사건입니다. 앞의 세 선은 모두 <i>t</i>−1 이전부터 상승해, <strong>급증 전 4거래일 동안 이미 약 11%</strong> 올라 있습니다. 하락 사건만 급증 후에도 되돌림 없이 추가 하락합니다.</p>
+    <p>핵심은 기준 시점입니다. <i>t</i>−1 기준으로는 20일 후 누적 수익률이 <strong>+7.55%</strong>지만, 급증을 관측한 뒤 진입 가능한 <strong><i>t</i><sub>0</sub> 종가 기준으로는 −2.74%</strong>입니다. 따라서 거래량 급증은 <strong>가격에 선행하지 않고 동행·후행하며, 이후 평균 회귀</strong>가 나타난다고 결론지었습니다.</p>
   </div>
 </section>
 
 <!-- 7 -->
-<section id="s7" data-end="400">
-  <h2>7. 나의 결론과 얻은 것 <span class="time">5:55 – 6:40</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 9 (나의 결론)은 한 문장 → 슬라이드 10 (얻은 것)</div>
+<section id="s7" data-end="395">
+  <h2>7. 결론과 방법론적 교훈 <span class="time">5:55 – 6:35</span></h2>
+  <div class="screen"><b>[화면]</b> 슬라이드 9 (나의 결론)은 한 문장 → 슬라이드 10 (방법론적 교훈)</div>
   <div class="say">
-    <p>네 가지 결론을 정리하면 이 표와 같습니다. 이 분석으로 제가 얻은 것은 <strong>숫자를 볼 때 생긴 세 가지 습관</strong>입니다.</p>
-    <p>첫째, <strong>평균을 나눠 봅니다.</strong> 0.649라는 평균 안에 0.396과 0.874라는 두 모습이 숨어 있었습니다.</p>
-    <p>둘째, <strong>기준을 묻습니다.</strong> 기준점 하루 차이로 +7.5%가 −2.7%가 됐습니다.</p>
-    <p>셋째, <strong>자료를 의심합니다.</strong> Q1을 다시 계산하다가 상위 회사들의 시가총액이 똑같은 경우가 <strong>35건</strong>이나 나와서 코드를 의심했더니, 1조가 넘는 회사의 <strong>억 단위가 잘리는 버그</strong>였습니다. 분석의 절반은 이렇게 자료를 의심하고 정리하는 일이었습니다.</p>
-    <p class="cut">그래서 저장소에도 질문마다 비교용 정의를 같이 계산해 두었고, 자료의 결함과 처리 방법을 README에 모두 적어 두었습니다.</p>
+    <p>네 가지 결론은 이 표와 같습니다. 분석에서 얻은 <strong>방법론적 교훈</strong>은 세 가지입니다.</p>
+    <p>첫째, <strong>평균을 분해</strong>해야 합니다. 0.649라는 무조건부 평균은 두 국면의 혼합이었습니다.</p>
+    <p>둘째, <strong>기준 시점을 명시</strong>해야 합니다. 같은 사건 표본에서 기준 시점만 바꿔도 부호가 바뀌었습니다.</p>
+    <p>셋째, <strong>자료를 검증</strong>해야 합니다. 상위권 시가총액의 <strong>동점 35건</strong>에서 파싱 오류를 발견해 종가 × 주식수로 재계산했습니다.</p>
   </div>
 </section>
 
 <!-- 8 -->
 <section id="s8" data-end="420">
-  <h2>8. 마무리 <span class="time">6:40 – 7:00</span></h2>
+  <h2>8. 마무리 <span class="time">6:35 – 7:00</span></h2>
   <div class="screen"><b>[화면]</b> 슬라이드 11 (감사합니다, 저장소 주소). 질문이 나오면 슬라이드 12 (부록)</div>
   <div class="say">
-    <p>같은 자료라도 <strong>나눠 보고, 기준을 묻고, 의심해야</strong> 진짜 결론이 보인다는 것을 배웠습니다. 모든 코드와 결과는 <strong>화면의 저장소</strong>에 있으니 직접 확인해 보셔도 좋습니다. 감사합니다.</p>
+    <p>결론은 정의와 자료 검증에 따라 달라질 수 있어, <strong>정의를 명시하고 대안 정의로 강건성을 확인</strong>하는 방식으로 분석했습니다. 코드와 결과는 저장소에서 모두 확인하실 수 있습니다. 감사합니다.</p>
   </div>
 </section>
 
@@ -209,8 +205,6 @@ ul.check input{transform:scale(1.2);margin-right:8px}
     <dd>분석 서버에 한글 글꼴이 없어서 번호로 표시했습니다. 1위 업종은 생명과학도구및서비스이고, 나머지 이름은 수정 코드가 따로 정리하도록 해 두었습니다.</dd>
     <dt>30% 넘게 움직인 날을 빼면 진짜 급등락도 빠지지 않나요?</dt>
     <dd>맞습니다. 우리 시장의 하루 가격 제한폭이 30%라서, 이를 넘는 변동은 대부분 액면분할 같은 비정상 변화로 보고 뺐습니다. 다만 상장 첫날처럼 제한폭이 다른 경우도 함께 빠질 수 있다는 한계가 있습니다.</dd>
-    <dt>"상관 0.874"가 얼마나 큰 건가요?</dt>
-    <dd>1이 완전히 똑같이 움직이는 것이니, 0.874는 거의 모든 업종이 같은 방향으로 움직였다는 뜻입니다. 보통 날(0.396)의 두 배가 넘습니다.</dd>
     <dt>거래량이 "앞서지 않는다"는 건 어떻게 판단했나요?</dt>
     <dd>거래량이 터지기 전 나흘 동안 이미 약 11% 올랐고, 급증 당일을 기준으로 보면 그 뒤에는 오히려 내려왔습니다. 그래서 거래량이 상승을 미리 알려 준다기보다 상승 뒤에 나타난다고 판단했습니다.</dd>
     <dt>왜 기준점을 두 개(전날, 당일)로 봤나요?</dt>
