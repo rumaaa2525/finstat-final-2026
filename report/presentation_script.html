@@ -79,9 +79,9 @@ ul.check input{transform:scale(1.2);margin-right:8px}
 
 <header>
   <h1>1차 발표 대본 · 공통 질문 Q1~Q4</h1>
-  <p>목표 시간 <b>7분</b> · 발표 화면은 <b>q1_q4_slides.html</b> (← → 키로 넘기기, F 전체 화면)</p>
+  <p>목표 시간 <b>10분 이내</b> (대본 약 9분 40초) · 발표 화면은 <b>q1_q4_slides.html</b> (← → 키로 넘기기, F 전체 화면)</p>
   <p class="legend">
-    회색 <span class="cut">문장</span>은 시간이 모자라면 빼는 문장입니다. 초록 줄 <b>정의·이유</b> 문장은 슬라이드 왼쪽 계산식 상자를 가리키며 말하고, 파란 줄 <b>그림 읽기</b> 문장은 오른쪽 그림·수치를, 주황 줄 <b>정의 변경</b> 문장은 아래 "정의를 바꾸면" 상자를 가리키며 말합니다. 계산식 자체는 소리 내어 읽지 않아도 되며, 질문이 나오면 상자의 식을 가리키며 답하세요.
+    회색 <span class="cut">문장</span>은 시간이 모자라면 빼는 문장입니다. 초록 줄 <b>정의·이유</b> 문장은 슬라이드 왼쪽 <b>정의 패널</b>을, 파란 줄 <b>그림 읽기</b> 문장은 그림 패널과 그 아래 <b>값 상자 네 칸</b>(관찰 → 비교 기준 → 초록 "그래서" → 확인)을, 주황 줄 <b>정의 변경</b> 문장은 <b>"정의를 바꾸면" 패널</b>을 가리키며 말합니다. 계산식 자체는 소리 내어 읽지 않아도 되며, 질문이 나오면 상자의 식을 가리키며 답하세요.
   </p>
 </header>
 
@@ -98,96 +98,100 @@ ul.check input{transform:scale(1.2);margin-right:8px}
 </nav>
 
 <!-- 0 -->
-<section id="s0" data-end="15">
-  <h2>0. 시작 <span class="time">0:00 – 0:15</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 1 (제목)</div>
+<section id="s0" data-end="20">
+  <h2>0. 시작 <span class="time">0:00 – 0:20</span></h2>
+  <div class="screen"><b>[화면]</b> 슬라이드 1 (제목) · 아래 Q1~Q4 네 칸</div>
   <div class="say">
-    <p>안녕하세요, 유아름입니다. 네이버 증권 종목 페이지 아카이브로 <strong>공통 질문 Q1부터 Q4</strong>를 분석한 결과를 발표하겠습니다.</p>
+    <p>안녕하세요, 유아름입니다. 네이버 증권 종목 페이지를 매일 저장한 아카이브로 <strong>공통 질문 Q1부터 Q4</strong>를 분석했습니다. 화면의 네 질문을 차례로, 질문마다 <strong>정의, 결과, 비교 기준, 그래서 무엇을 알게 됐는지</strong> 순서로 말씀드리겠습니다.</p>
   </div>
 </section>
 
 <!-- 1 -->
-<section id="s1" data-end="45">
-  <h2>1. 분석 저장소 <span class="time">0:15 – 0:45</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 2 (GitHub 저장소) · 위 네 칸을 왼쪽부터</div>
+<section id="s1" data-end="65">
+  <h2>1. 분석 저장소 <span class="time">0:20 – 1:05</span></h2>
+  <div class="screen"><b>[화면]</b> 슬라이드 2 (GitHub 저장소) · 위 네 패널을 왼쪽부터 → 아래 값 상자 세 개</div>
   <div class="say">
-    <p class="figdesc">분석 전 과정은 <strong>GitHub 저장소 하나</strong>에 있습니다. <strong>data_prep</strong>에서 HTML 240만 개를 파싱·정제하고, <strong>common_questions</strong>의 질문별 스크립트가 표와 그림을 <strong>tables·figures</strong>에 저장합니다. 단계마다 남은 행 수를 기록한 표도 함께 저장해, <strong>README</strong>의 순서대로 실행하면 같은 결과가 나옵니다. 파싱은 64개 프로세스로 병렬화했습니다.</p>
+    <p class="figdesc">분석 전 과정은 <strong>GitHub 저장소 하나</strong>에 있습니다. 위 네 패널이 순서입니다. <strong>data_prep</strong>에서 HTML 240만 개를 읽어 표로 바꾸고 결함을 정리합니다. <strong>common_questions</strong>의 질문별 스크립트가 표와 그림을 <strong>figures·tables</strong>에 저장하고, <strong>README</strong>에 정의·결과·한계·재현 방법을 정리했습니다.</p>
+    <p>아래 값 상자처럼 파싱은 64개 프로세스로 병렬화했고, 초록 상자처럼 README의 명령을 순서대로 실행하면 누구나 같은 결과를 다시 만들 수 있습니다.</p>
+    <p class="cut">스크립트마다 단계별로 남은 행 수를 기록한 표도 함께 저장합니다.</p>
   </div>
 </section>
 
 <!-- 2 -->
-<section id="s2" data-end="75">
-  <h2>2. 자료와 정제 <span class="time">0:45 – 1:15</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 3 (자료) → 슬라이드 4 (자료 정리)</div>
+<section id="s2" data-end="110">
+  <h2>2. 자료와 정제 <span class="time">1:05 – 1:50</span></h2>
+  <div class="screen"><b>[화면]</b> 슬라이드 3 (자료) → 슬라이드 4 (자료 정리) · 네 패널을 ①부터</div>
   <div class="say">
-    <p>원자료는 2024년 3월 27일부터 2026년 9월 2일까지의 HTML입니다. 전 종목이 저장되기 시작한 <strong>2024년 4월 15일부터</strong>, ETF·스팩·우선주를 뺀 <strong>보통주</strong>만 썼고, 하루 ±30%를 넘는 914건은 액면분할 등으로 보고 0으로 처리했습니다. 저장된 583일 중 <strong>40일은 공휴일</strong>이라 실제 거래일은 542일입니다.</p>
+    <p class="figdesc">원자료는 2024년 3월 27일부터 2026년 9월 2일까지 591일, 약 240만 개 HTML입니다. 오른쪽 그림처럼 처음 며칠은 947개 종목만 저장되어 있었습니다.</p>
+    <p><b>[슬라이드 4]</b> 그래서 네 가지를 정리했습니다. 전 종목이 저장되기 시작한 <strong>2024년 4월 15일부터</strong> 썼고, ETF·스팩·우선주를 뺀 <strong>보통주</strong>만 남겼습니다. 하루 ±30%를 넘는 914건은 액면분할 같은 가격 단절로 보고 0으로 처리했고, 업종이 바뀐 220개 종목은 마지막 날 업종으로 통일했습니다. 분석 중에 저장된 583일 중 <strong>40일이 공휴일</strong>이라는 것도 찾아, 실제 거래일은 542일입니다.</p>
   </div>
 </section>
 
 <!-- 3 -->
-<section id="s3" data-end="150">
-  <h2>3. Q1 시가총액 순위 <span class="time">1:15 – 2:30</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 5 (정의와 기준선) → 슬라이드 6 (누가 바뀌었나) → 슬라이드 7 (업종으로 보면)</div>
+<section id="s3" data-end="230">
+  <h2>3. Q1 시가총액 순위 <span class="time">1:50 – 3:50</span></h2>
+  <div class="screen"><b>[화면]</b> 슬라이드 5 (왼쪽 정의 패널 → 그림 → 값 상자 네 칸 → 정의를 바꾸면) → 슬라이드 6 → 슬라이드 7</div>
   <div class="say">
-    <p class="defn">Q1은 시가총액 순위가 얼마나 바뀌었는가입니다. 하루가 아니라 <strong>처음 20거래일(2024년 4월 15일~5월 10일)과 마지막 20거래일(2026년 8월 6일~9월 2일)의 평균 시가총액</strong>으로 순위를 매겼습니다. 하루 값은 그날 주가에 흔들리기 때문입니다.</p>
-    <p class="figdesc">상위 30개 중 <strong>18개가 남았습니다.</strong> 이게 많은지 보려고 매일의 수익률을 종목끼리 섞는 <strong>무작위 시뮬레이션을 500번</strong> 했더니 평균 <strong>19.4개</strong>가 남았고, 18개 이하가 나올 확률이 33%였습니다. 교체 수는 특별하지 않습니다.</p>
-    <p class="figdesc"><b>[슬라이드 6]</b> 새로 들어온 12개 중 10개는 원래 31~50위였습니다. <b>[슬라이드 7]</b> 진짜 변화는 <strong>집중</strong>입니다. 삼성전자·SK하이닉스 비중이 <strong>24%에서 46%</strong>가 됐고, 반도체 업종 비중 증가는 이 두 회사가 만든 것입니다.</p>
-    <p class="alt">구간을 1·60일로, 상위 30을 10·50으로 바꿔도 남은 수는 거의 같았습니다.</p>
+    <p class="defn">Q1은 시가총액 순위가 얼마나 바뀌었는가입니다. 왼쪽 정의 패널처럼 하루가 아니라 <strong>처음 20거래일(2024년 4월 15일~5월 10일)과 마지막 20거래일(2026년 8월 6일~9월 2일)의 평균 시가총액</strong>으로 순위를 매겼습니다. 하루로 잡으면 그날 주가가 튄 것에 순위가 흔들리기 때문입니다. 시가총액은 종가에 상장주식수를 곱해 직접 계산했습니다.</p>
+    <p class="figdesc">값 상자를 왼쪽부터 보면, <b>관찰</b>은 상위 30개 중 <strong>18개가 남았다</strong>는 것입니다. 이게 많은지 보려고 매일의 수익률을 종목끼리 섞어 다시 굴리는 <strong>무작위 시뮬레이션을 500번</strong> 했고, 그림이 그 분포입니다. <b>비교 기준</b>은 무작위 평균 <strong>19.4개</strong>, 18개 이하가 나올 확률 33%입니다. <b>그래서</b>, 교체 수는 특별하지 않습니다.</p>
+    <p class="alt">구간을 1일·60일로, 상위 30을 10·50으로 바꿔도 남은 비율은 거의 같았습니다. 결론을 바꾼 것은 정의가 아니라 <strong>기준선</strong>이었습니다. 기준선 없이 보면 "12개 교체, 큰 변화"로 읽히기 때문입니다.</p>
+    <p class="figdesc"><b>[슬라이드 6]</b> 들어온 12개 중 10개는 원래 31~50위였습니다. 30위 바로 밖에 있다가 경계를 넘은 것입니다. <b>[슬라이드 7]</b> 진짜 변화는 <strong>집중</strong>입니다. 왼쪽 아래 표처럼 삼성전자·SK하이닉스 비중이 <strong>24%에서 46%</strong>가 됐습니다.</p>
+    <p class="cut">그림에서 방산·전력기기·조선은 종목 대부분의 순위가 올랐지만, 반도체는 순위 중앙값이 0 근처인데 비중은 23%p 늘었습니다. 두 회사가 업종을 끈 것입니다.</p>
     <p>제 결론은 <strong>"교체는 무작위 수준이고, 변화는 상위 집중"</strong>입니다.</p>
   </div>
 </section>
 
 <!-- 4 -->
-<section id="s4" data-end="220">
-  <h2>4. Q2 업종 간 수익률 격차 <span class="time">2:30 – 3:40</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 8 (정의와 기준선) → 슬라이드 9 (무엇이 격차를 만들었나)</div>
+<section id="s4" data-end="330">
+  <h2>4. Q2 업종 간 수익률 격차 <span class="time">3:50 – 5:30</span></h2>
+  <div class="screen"><b>[화면]</b> 슬라이드 8 (정의 패널 → 그림 → 값 상자) → 슬라이드 9 (왼쪽 표 → 그림 → 정의를 바꾸면)</div>
   <div class="say">
-    <p class="defn">Q2는 업종 간 차이가 벌어졌는가입니다. <strong>상위 5개 업종 평균에서 하위 5개 업종 평균을 뺀 누적 수익률</strong>을 격차로 보고, 시가총액 가중과 종목 동일 가중 두 가지로 계산했습니다. 동일 가중은 삼성전자 한 종목이 업종 전체를 대표하지 않게 하기 위해서입니다.</p>
-    <p class="figdesc">누적 격차는 업종이 의미 없어도 시간이 지나면 저절로 커지기 때문에, 업종 이름표를 무작위로 섞어 500번 다시 계산했습니다. 동일 가중 격차는 <strong>131%p로 무작위 61%p의 2배</strong>였고, 시가총액 가중 격차 288%p는 무작위 371%p보다 <strong>오히려 작았습니다.</strong></p>
-    <p class="figdesc"><b>[슬라이드 9]</b> 반도체는 시가총액 가중으로 <strong>326%</strong>, 동일 가중으로 <strong>30%</strong> 올랐습니다. 큰 격차는 소수 대형주가 만든 것입니다. 60거래일 구간별 격차도 커졌지만 기준선도 같이 커져서, 10개 구간 모두 기준선 안이었습니다.</p>
-    <p>업종 효과로 볼 수 있는 격차는 <strong>보통 종목 기준</strong>에서만 확인됩니다.</p>
+    <p class="defn">Q2는 업종 간 차이가 벌어졌는가입니다. <strong>상위 5개 업종 평균에서 하위 5개 업종 평균을 뺀 누적 수익률</strong>을 격차로 봤습니다. 표준편차보다 "잘된 업종과 안 된 업종의 차이"가 직접 설명되기 때문입니다. 업종 수익률은 시가총액 가중과, 삼성전자 한 종목이 업종을 대표하지 않도록 종목을 똑같이 평균한 동일 가중 두 가지로 계산했습니다.</p>
+    <p class="figdesc">누적 격차는 업종이 아무 의미 없어도 시간이 지나면 저절로 커집니다. 그래서 종목의 업종 이름표를 섞어 500번 다시 계산했습니다. 값 상자의 <b>관찰</b>은 동일 가중 131%p, 시총 가중 288%p이고, <b>비교 기준</b>은 무작위 61%p와 371%p입니다. <b>그래서</b> 동일 가중은 무작위의 <strong>2.1배로 업종 효과가 있지만</strong>, 시총 가중은 무작위보다도 작았습니다.</p>
+    <p class="figdesc"><b>[슬라이드 9]</b> 왼쪽 표처럼 반도체는 시총 가중으로 <strong>326%</strong>, 동일 가중으로 <strong>30%</strong> 올랐습니다. 그림의 파란 선도 2년 반 내내 회색 무작위 범위 안에 있습니다. 큰 격차는 소수 대형주가 만든 것이고, Q1의 집중과 같은 현상입니다.</p>
+    <p class="alt">아래 상자처럼 가중 방식만 바꿔도 결론이 반대가 됩니다. 반면 상위·하위를 3개나 10개로, 구간을 60일로 바꿔도 시총 가중은 모두 무작위 이하였습니다.</p>
+    <p>제 결론은 <strong>"업종 간 차이는 벌어졌지만, 업종 효과로 볼 수 있는 것은 보통 종목 기준"</strong>입니다.</p>
   </div>
 </section>
 
 <!-- 5 -->
-<section id="s5" data-end="275">
-  <h2>5. Q3 업종 간 동조화 <span class="time">3:40 – 4:35</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 10 (정의와 기준선) → 슬라이드 11 (언제 더 같이 움직이나)</div>
+<section id="s5" data-end="415">
+  <h2>5. Q3 업종 간 동조화 <span class="time">5:30 – 6:55</span></h2>
+  <div class="screen"><b>[화면]</b> 슬라이드 10 (정의 패널 → 그림 → 값 상자) → 슬라이드 11 (그림 → 오른쪽 표 → 정의를 바꾸면)</div>
   <div class="say">
-    <p class="defn">Q3는 업종들이 같이 움직이는가입니다. 상관계수 대신 <strong>그날 시장과 같은 방향으로 움직인 업종의 비율</strong>을 썼습니다. 따로 움직이면 50% 근처, 다 같이 움직이면 100%입니다.</p>
-    <p class="figdesc">실제는 <strong>78%</strong>로, 업종마다 날짜를 밀어 관계를 끊은 기준선 54%보다 훨씬 높았습니다. 그림처럼 전체 날의 절반은 업종 80% 이상이 같은 방향이었습니다. <b>[슬라이드 11]</b> 시장이 크게 움직인 날에는 <strong>98%</strong>였고, 크게 오른 날과 내린 날의 차이는 없었습니다. 2026년에 동조화가 늘어난 것도 큰 날 55일 중 37일이 2026년에 몰렸기 때문입니다.</p>
-    <p>업종들은 대체로 같이 움직이고, <strong>크게 움직이는 날에는 방향과 상관없이 하나처럼</strong> 움직입니다.</p>
+    <p class="defn">Q3는 업종들이 같이 움직이는가입니다. 상관계수 대신 <strong>그날 시장과 같은 방향으로 움직인 업종의 비율</strong>을 썼습니다. "오늘 몇 %의 업종이 같이 올랐나"라서 제가 직접 설명할 수 있기 때문입니다. 따로 움직이면 50% 근처, 다 같이 움직이면 100%입니다.</p>
+    <p class="figdesc">그림은 그날 오른 업종 비율의 분포입니다. 실제는 거의 다 오르거나 거의 다 내린 날이 많아, 양 끝이 두껍습니다. 값 상자의 <b>관찰</b>은 같은 방향 비율 <strong>78%</strong>, <b>비교 기준</b>은 업종마다 날짜를 밀어 관계를 끊은 기준선 54%입니다. <b>그래서</b> 업종들은 연결되어 같이 움직입니다.</p>
+    <p class="figdesc"><b>[슬라이드 11]</b> 시장이 움직인 크기를 10단계로 나누면 단계마다 올라가, 크게 움직인 날에는 <strong>98%</strong>입니다. 오른쪽 표처럼 크게 오른 날 98.5%, 크게 내린 날 97.7%로 차이가 없습니다. "위기에만"이 아니라 크게 움직이는 날이면 같이 움직입니다. 2026년에 동조화가 늘어난 것도 큰 날 55일 중 37일이 2026년에 몰렸기 때문입니다.</p>
+    <p class="alt">상관계수로 계산해도 같은 결론이고, 큰 날 기준을 5%·20%로 바꿔도 같았습니다. 시총 가중으로 바꾸면 수준만 조금 낮아집니다.</p>
   </div>
 </section>
 
 <!-- 6 -->
-<section id="s6" data-end="360">
-  <h2>6. Q4 거래량과 가격 <span class="time">4:35 – 6:00</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 12 (무엇이 먼저 움직였나) → 슬라이드 13 (급증을 보고 샀다면)</div>
+<section id="s6" data-end="520">
+  <h2>6. Q4 거래량과 가격 <span class="time">6:55 – 8:40</span></h2>
+  <div class="screen"><b>[화면]</b> 슬라이드 12 (정의 패널 → 그림의 막대와 선 → 값 상자) → 슬라이드 13 (그림의 회색 띠 → 오른쪽 표 → 정의를 바꾸면)</div>
   <div class="say">
-    <p class="defn">Q4는 거래량이 가격을 앞서는가입니다. <strong>거래량이 직전 20거래일 평균의 5배 이상이고 거래대금 100억 원 이상</strong>인 날을 급증으로 정의했습니다. 같은 종목이 20일 안에 다시 급증하면 첫 번째만 세서 <strong>7,273건</strong>입니다. 비교를 위해 거래대금 100억 이상인 아무 날을 같은 수만큼 뽑는 기준선을 300번 만들었습니다.</p>
-    <p class="figdesc">막대는 거래량, 선은 주가입니다. 전날 주가는 3.2% 올랐는데 거래량은 평소의 <strong>1.1배</strong>였고, 거래량은 주가가 <strong>11%</strong> 오른 당일에 15배로 터졌습니다. <strong>가격이 먼저 움직입니다.</strong></p>
-    <p class="figdesc"><b>[슬라이드 13]</b> 급증을 보고 그날 종가에 샀다면 20일 뒤 <strong>−1.0%</strong>로, 아무 날에 산 경우 <strong>+0.75%</strong>보다 낮고 회색 95% 범위 밖입니다. 시장 평균을 빼도 같았고, 급증 날 주가가 내린 경우는 20일 동안 2.5% 더 내렸습니다.</p>
-    <p class="alt">기준을 전날 종가로 잡으면 같은 사건이 "+10% 유지"로 보이고, 반복 급증을 모두 세면 하락이 두 배로 커집니다. 배수와 거래대금 기준을 바꿔도 모두 음수였습니다.</p>
+    <p class="defn">Q4는 거래량이 가격을 앞서는가입니다. <strong>거래량이 직전 20거래일 평균의 5배 이상이고 거래대금 100억 원 이상</strong>인 날을 급증으로 정의했습니다. 100억 원 기준은 거래가 거의 없던 종목이 조금만 사도 5배가 되는 것을 막기 위해서이고, 같은 종목이 20일 안에 또 급증하면 첫 번째만 세서 <strong>7,273건</strong>입니다. 비교를 위해 거래대금 100억 이상인 아무 날을 같은 수만큼 뽑는 기준선을 300번 만들었습니다.</p>
+    <p class="figdesc">그림의 막대는 거래량, 선은 주가입니다. <b>관찰</b>: 전날 주가는 3.2% 올랐는데 거래량은 평소의 <strong>1.1배</strong>였고, 거래량은 주가가 <strong>11%</strong> 오른 당일에 15배로 터졌습니다. <b>비교 기준</b>: 아무 날도 직전 4일 3.5% 오르기 때문에 급증만의 직전 상승은 1.5%p 정도입니다. <b>그래서</b> 가격이 먼저 움직이고, 거래량은 큰 가격 변동과 같은 날 일어납니다.</p>
+    <p class="figdesc"><b>[슬라이드 13]</b> 이번에는 급증을 보고 그날 종가에 샀다고 가정했습니다. 오른쪽 표처럼 20일 뒤 <strong>−1.0%</strong>로, 아무 날에 산 경우 <strong>+0.75%</strong>보다 낮고 그림의 회색 95% 범위 밖입니다. 시장 평균을 빼도 같았고, 급증 날 주가가 내린 경우는 2.5% 더 내렸습니다.</p>
+    <p class="alt">아래 상자의 첫 줄이 핵심입니다. 기준을 전날 종가로 잡으면 같은 사건이 "+10% 유지"로, 당일 종가로 잡으면 "−1%"로 부호가 바뀝니다. 반복 급증을 모두 세면 하락이 두 배로 부풀고, 배수와 거래대금 기준을 바꿔도 모두 음수였습니다.</p>
     <p>제 결론은 <strong>"거래량은 가격을 뒤따르고, 급증을 보고 따라 사면 보통 날보다 약 1.7%p 손해"</strong>입니다.</p>
   </div>
 </section>
 
 <!-- 7 -->
-<section id="s7" data-end="405">
-  <h2>7. 결론과 얻은 것 <span class="time">6:00 – 6:45</span></h2>
-  <div class="screen"><b>[화면]</b> 슬라이드 14 (나의 결론)는 짧게 → 슬라이드 15 (얻은 것)</div>
+<section id="s7" data-end="565">
+  <h2>7. 결론과 얻은 것 <span class="time">8:40 – 9:25</span></h2>
+  <div class="screen"><b>[화면]</b> 슬라이드 14 (나의 결론 네 칸) → 슬라이드 15 (얻은 것 세 패널)</div>
   <div class="say">
-    <p>네 질문의 결론은 이 표와 같습니다. 이 분석으로 얻은 것은 세 가지입니다.</p>
-    <p>첫째, 숫자는 <strong>기준선과 비교</strong>해야 의미가 생깁니다. "12개 교체"는 커 보였지만 무작위로도 그만큼 바뀌었고, Q4의 직전 상승 5%도 대부분은 거래대금이 큰 날이면 원래 있는 몫이었습니다.</p>
-    <p>둘째, <strong>기준 시점</strong>을 정해야 합니다. 같은 급증 사건도 전날 기준이면 +10%, 당일 기준이면 −1%로 부호가 바뀌었습니다.</p>
-    <p>셋째, <strong>자료를 검증</strong>해야 합니다. 시가총액 동점 35건에서 파싱 오류를, 수익률이 모두 0인 날에서 공휴일 40일을 찾았습니다.</p>
+    <p>네 질문의 결론은 이 네 칸과 같습니다. 이 분석으로 얻은 것은 세 가지입니다.</p>
+    <p><b>[슬라이드 15]</b> 첫째, 숫자는 <strong>기준선과 비교</strong>해야 의미가 생깁니다. "12개 교체"도, Q4의 직전 상승 5%도 기준선과 비교하니 평범한 몫이 컸습니다. 둘째, <strong>기준 시점</strong>을 정해야 합니다. 같은 급증 사건도 전날 기준이면 +10%, 당일 기준이면 −1%였습니다. 셋째, <strong>자료를 검증</strong>해야 합니다. 시가총액 동점 35건에서 파싱 오류를, 수익률이 모두 0인 날에서 공휴일 40일을 찾았습니다.</p>
   </div>
 </section>
 
 <!-- 8 -->
-<section id="s8" data-end="420">
-  <h2>8. 마무리 <span class="time">6:45 – 7:00</span></h2>
+<section id="s8" data-end="580">
+  <h2>8. 마무리 <span class="time">9:25 – 9:40</span></h2>
   <div class="screen"><b>[화면]</b> 슬라이드 16 (감사합니다, 저장소 주소)</div>
   <div class="say">
     <p>정의를 먼저 정하고, 기준선과 비교하고, 정의를 바꿔 다시 확인하는 순서로 분석했습니다. 코드와 결과는 저장소에서 모두 확인하실 수 있습니다. 감사합니다.</p>
@@ -237,7 +241,7 @@ ul.check input{transform:scale(1.2);margin-right:8px}
   <ul class="check">
     <li><label><input type="checkbox"> 발표 PC에서 q1_q4_slides.html을 열고 F로 전체 화면, ← →로 넘어가는지 확인</label></li>
     <li><label><input type="checkbox"> Q1~Q4 정의 상자의 "왜 이렇게?" 내용을 한 번씩 읽어 두기 (질문 대비)</label></li>
-    <li><label><input type="checkbox"> 스톱워치를 켜고 소리 내어 한 번 연습하기 (7분이 넘으면 회색 문장부터 빼기)</label></li>
+    <li><label><input type="checkbox"> 스톱워치를 켜고 소리 내어 한 번 연습하기 (10분이 넘으면 주황 "정의 변경" 문장을 한 줄로 줄이기)</label></li>
   </ul>
 </details>
 
@@ -247,7 +251,7 @@ ul.check input{transform:scale(1.2);margin-right:8px}
   var sections = Array.prototype.slice.call(document.querySelectorAll('section[data-end]'));
   var clock = document.getElementById('clock'), hint = document.getElementById('hint');
   var startBtn = document.getElementById('startBtn'), resetBtn = document.getElementById('resetBtn');
-  var LIMIT = 420, t0 = null, acc = 0, timer = null;
+  var LIMIT = 600, t0 = null, acc = 0, timer = null;
   function fmt(s){ s = Math.floor(s); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
   function now(){ return acc + (t0 ? (Date.now() - t0)/1000 : 0); }
   function tick(){
@@ -255,7 +259,7 @@ ul.check input{transform:scale(1.2);margin-right:8px}
     clock.textContent = fmt(s);
     clock.classList.toggle('over', s > LIMIT);
     var cur = sections.find(function(el){ return s < Number(el.dataset.end); });
-    if (s > LIMIT) hint.textContent = '7분을 넘었습니다. 회색 문장을 빼 보세요.';
+    if (s > LIMIT) hint.textContent = '10분을 넘었습니다. 정의 변경 문장을 줄여 보세요.';
     else if (cur) hint.textContent = '지금은 "' + cur.querySelector('h2').firstChild.textContent.trim() + '" 구간이어야 합니다';
   }
   startBtn.addEventListener('click', function(){
