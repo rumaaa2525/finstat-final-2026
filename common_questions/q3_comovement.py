@@ -129,16 +129,16 @@ def day_stats(rs):
     """rs: (일, 업종). 시장 = 업종 평균. 같은 방향 비율, 오른 업종 비율, 시장 수익률."""
     x = np.where(np.isfinite(rs), rs, 0.0)
     nz = x != 0
-    rm = np.nanmean(np.where(nz, x, np.nan), axis=1)
-    same = (np.sign(x) == np.sign(rm)[:, None]) & nz
+    mret = np.nanmean(np.where(nz, x, np.nan), axis=1)
+    same = (np.sign(x) == np.sign(mret)[:, None]) & nz
     agree = same.sum(axis=1) / nz.sum(axis=1)
     up = (x > 0).sum(axis=1) / nz.sum(axis=1)
-    return rm, agree, up
+    return mret, agree, up
 
-def summarize(rm, agree, q=BIG_Q):
-    a = np.abs(rm)
+def summarize(mret, agree, q=BIG_Q):
+    a = np.abs(mret)
     big = a >= np.quantile(a, q)
-    upd, dnd = rm > 0, rm < 0
+    upd, dnd = mret > 0, mret < 0
     dec = pd.qcut(pd.Series(a).rank(method='first'), 10, labels=False).values      # 0~9: 시장이 움직인 크기 10단계
     return dict(all=agree.mean(), normal=agree[~big].mean(), big=agree[big].mean(),
                 big_up=agree[big & upd].mean(), big_down=agree[big & dnd].mean(),
@@ -151,8 +151,8 @@ def summarize(rm, agree, q=BIG_Q):
                 big_mask=big)
 
 R_obs = rs_ew[valid]
-rm, agree, up = day_stats(R_obs)
-obs = summarize(rm, agree)
+mret, agree, up = day_stats(R_obs)
+obs = summarize(mret, agree)
 
 def rolling_mean(x, w=ROLL):
     c = np.cumsum(np.r_[0, x])
@@ -167,8 +167,8 @@ A_sum, A_up_pool, A_roll = [], [], np.empty((N_SIM, len(roll_obs)), dtype=np.flo
 for k in range(N_SIM):
     sh = rng.integers(1, Tv, S)
     Rs = np.column_stack([np.roll(R_obs[:, j], sh[j]) for j in range(S)])
-    rm_s, ag_s, up_s = day_stats(Rs)
-    A_sum.append(summarize(rm_s, ag_s))
+    mret_s, ag_s, up_s = day_stats(Rs)
+    A_sum.append(summarize(mret_s, ag_s))
     A_roll[k] = rolling_mean(ag_s)
     if k < 50:
         A_up_pool.append(up_s)
@@ -180,8 +180,8 @@ B_sum = []
 for k in range(N_SIM_B):
     perm = rng.permutation(len(codes))
     Rb = sector_returns(perm, sizes, 'ew')[valid]
-    rm_b, ag_b, _ = day_stats(Rb)
-    B_sum.append(summarize(rm_b, ag_b))
+    mret_b, ag_b, _ = day_stats(Rb)
+    B_sum.append(summarize(mret_b, ag_b))
 plog('4. 기준선 B', N_SIM_B, '시뮬레이션 한 번', '종목의 업종 이름표를 무작위로 섞음 (업종별 종목 수 유지)')
 
 def dist(lst, key):
@@ -189,7 +189,7 @@ def dist(lst, key):
     return v.mean(), np.percentile(v, 2.5), np.percentile(v, 97.5)
 
 # ---------- 5. 표 ----------
-daily = pd.DataFrame({'date': vdates, 'market_ret_pct': (rm * 100).round(3), 'up_share_pct': (up * 100).round(1),
+daily = pd.DataFrame({'date': vdates, 'market_ret_pct': (mret * 100).round(3), 'up_share_pct': (up * 100).round(1),
                       'agree_pct': (agree * 100).round(1), 'big_day': obs['big_mask']})
 save(daily, 'q3_1_daily.csv')
 
@@ -221,14 +221,14 @@ save(roll, 'q3_4_rolling.csv')
 # 민감도
 sens = []
 for q in (0.95, 0.90, 0.80):
-    s_ = summarize(rm, agree, q)
+    s_ = summarize(mret, agree, q)
     sens.append(dict(variant=f'큰 날 = 상위 {int(round((1 - q) * 100))}%', normal_pct=round(s_['normal'] * 100, 1), big_pct=round(s_['big'] * 100, 1),
                      big_up_pct=round(s_['big_up'] * 100, 1), big_down_pct=round(s_['big_down'] * 100, 1)))
 big20 = np.where(sizes >= 20)[0]
-rm20, ag20, _ = day_stats(R_obs[:, big20]); s20 = summarize(rm20, ag20)
+mret20, ag20, _ = day_stats(R_obs[:, big20]); s20 = summarize(mret20, ag20)
 sens.append(dict(variant=f'업종 20종목 이상만 ({len(big20)}개)', normal_pct=round(s20['normal'] * 100, 1), big_pct=round(s20['big'] * 100, 1),
                  big_up_pct=round(s20['big_up'] * 100, 1), big_down_pct=round(s20['big_down'] * 100, 1)))
-rmv, agv, _ = day_stats(rs_vw[valid]); sv = summarize(rmv, agv)
+mretv, agv, _ = day_stats(rs_vw[valid]); sv = summarize(mretv, agv)
 sens.append(dict(variant='업종 수익률 = 시총 가중', normal_pct=round(sv['normal'] * 100, 1), big_pct=round(sv['big'] * 100, 1),
                  big_up_pct=round(sv['big_up'] * 100, 1), big_down_pct=round(sv['big_down'] * 100, 1)))
 def avg_corr(x):
@@ -305,7 +305,7 @@ pd.set_option('display.width', 220)
 pd.set_option('display.max_columns', 20)
 print(f"\n===== Q3 결과 ({time.time() - t0:.0f}초) =====")
 print(f"업종 {S}개 ({MIN_N}종목 이상), 분석일 {Tv}일, 크게 움직인 날 {obs['n_big']}일 (오른 날 {obs['n_big_up']}, 내린 날 {obs['n_big_down']})")
-print(f"큰 날 기준: |시장 하루 수익률| ≥ {np.quantile(np.abs(rm), BIG_Q) * 100:.2f}%")
+print(f"큰 날 기준: |시장 하루 수익률| ≥ {np.quantile(np.abs(mret), BIG_Q) * 100:.2f}%")
 print('\n[보통 날 vs 크게 움직인 날: 같은 방향 비율 %]')
 print(summ.to_string(index=False))
 print('\n[시장이 움직인 크기 10단계별 같은 방향 비율 %]')
