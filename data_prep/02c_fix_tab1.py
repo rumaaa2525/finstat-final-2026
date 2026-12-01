@@ -29,7 +29,8 @@ def parse_mcap(raw_inner):
     m_jo = re.search(r'([\d,]+)조', clean)
     if m_jo:
         jo = float(m_jo.group(1).replace(',', ''))
-    m_eok = re.search(r'(?:조|^)([\d,]+)', clean)
+    # 수정: '조'가 있으면 그 뒤 숫자, 없으면 맨 앞 숫자가 억 단위 (이전 정규식은 조 숫자를 한 번 더 읽었음)
+    m_eok = re.search(r'조([\d,]+)', clean) if m_jo else re.match(r'([\d,]+)', clean)
     if m_eok:
         eok = float(m_eok.group(1).replace(',', ''))
     val = jo * 10000.0 + eok
