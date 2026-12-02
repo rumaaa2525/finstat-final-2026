@@ -72,6 +72,8 @@ ul.check input{transform:scale(1.2);margin-right:8px}
 .legend{font-size:14px;color:var(--muted);margin:6px 0 0}
 @media (max-width:600px){body{font-size:17px} section,details{padding:14px}}
 @media print{.bar,.toc{display:none} section,details{break-inside:avoid} details{display:block} body{background:#fff}}
+.say p.learn{border-left:3px solid #44ad6a;padding-left:12px}
+.say p.learn b.lh{display:block;color:#1d7a43;font-size:15px;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -79,7 +81,7 @@ ul.check input{transform:scale(1.2);margin-right:8px}
 
 <header>
   <h1>1차 발표 대본 · 공통 질문 Q1~Q4</h1>
-  <p>목표 시간 <b>10분 이내</b> (대본 약 9분 45초, 회색 ✂ 문장 포함 시 약 10분 15초 → 회색 문장은 빼고 연습) · 발표 화면은 <b>q1_q4_slides.html</b> (← → 키로 넘기기, F 전체 화면)</p>
+  <p>목표 시간 <b>10분 이내</b> (대본 약 9분 55초, 회색 ✂ 문장 포함 시 약 10분 25초 → 회색 문장은 빼고 연습) · 발표 화면은 <b>q1_q4_slides.html</b> (← → 키로 넘기기, F 전체 화면)</p>
   <p class="legend">
     회색 <span class="cut">문장</span>은 시간이 모자라면 빼는 문장입니다. 초록 줄 <b>정의·이유</b> 문장은 슬라이드 왼쪽 <b>정의 패널</b>을, 파란 줄 <b>그림 읽기</b> 문장은 그림 패널과 그 아래 <b>값 상자 네 칸</b>(관찰 → 비교 기준 → 초록 "그래서" → 확인)을, 주황 줄 <b>정의 변경</b> 문장은 <b>"정의를 바꾸면" 패널</b>을 가리키며 말합니다. 계산식 자체는 소리 내어 읽지 않아도 되며, 질문이 나오면 상자의 식을 가리키며 답하세요.
   </p>
@@ -102,7 +104,7 @@ ul.check input{transform:scale(1.2);margin-right:8px}
   <h2>0. 시작 <span class="time">0:00 – 0:20</span></h2>
   <div class="screen"><b>[화면]</b> 슬라이드 1 (제목) · 아래 Q1~Q4 네 칸</div>
   <div class="say">
-    <p>안녕하세요, 유아름입니다. 네이버 증권 종목 페이지를 매일 저장한 아카이브로 <strong>공통 질문 Q1부터 Q4</strong>를 분석했습니다. 화면의 네 질문을 차례로, 질문마다 <strong>정의, 결과, 비교 기준, 그래서 무엇을 알게 됐는지</strong> 순서로 말씀드리겠습니다.</p>
+    <p>안녕하세요, 유아름입니다. 네이버 증권 종목 페이지를 매일 저장한 아카이브로 <strong>공통 질문 Q1부터 Q4</strong>를 분석했습니다. 질문마다 <strong>정의, 결과, 비교 기준, 그래서 알게 된 것</strong> 순서로 말씀드리겠습니다.</p>
   </div>
 </section>
 
@@ -181,21 +183,23 @@ ul.check input{transform:scale(1.2);margin-right:8px}
 </section>
 
 <!-- 7 -->
-<section id="s7" data-end="570">
-  <h2>7. 결론과 알게 된 점 <span class="time">8:50 – 9:30</span></h2>
+<section id="s7" data-end="580">
+  <h2>7. 결론과 알게 된 점 <span class="time">8:50 – 9:40</span></h2>
   <div class="screen"><b>[화면]</b> 슬라이드 14 (나의 결론 네 칸) → 슬라이드 15 (알게 된 점 세 패널)</div>
   <div class="say">
-    <p>네 질문의 결론은 이 네 칸과 같습니다. 1차 프로젝트를 진행하면서 알게 된 점은 세 가지입니다.</p>
-    <p><b>[슬라이드 15]</b> 첫째, <strong>비교할 대상이 있어야 크다·작다를 말할 수 있었습니다.</strong> "12개 교체"도 무작위로 섞어 보니 평범했습니다. 둘째, <strong>언제부터 재느냐에 따라 결과가 뒤집혔습니다.</strong> 같은 급증도 전날부터 재면 +10%, 당일부터 재면 −1%였습니다. 셋째, <strong>자료를 그대로 믿으면 안 됐습니다.</strong> 시가총액이 똑같이 나온 35건에서 코드 오류를, 수익률이 모두 0인 날에서 공휴일 40일을 찾았습니다.</p>
+    <p>네 질문의 결론은 이 네 칸과 같습니다. <b>[슬라이드 15]</b> 마지막으로, <strong>1차 프로젝트를 진행하면서 알게 된 점 세 가지</strong>입니다.</p>
+    <p class="learn"><b class="lh">알게 된 점 1 · 비교할 대상이 있어야 크다·작다를 말할 수 있다</b>처음엔 상위 30개 중 12개가 바뀐 것을 큰 변화라고 생각했습니다. 그런데 무작위로 섞어 봐도 평균 19.4개만 남았습니다. 진짜 변화는 교체가 아니라 집중이었습니다.</p>
+    <p class="learn"><b class="lh">알게 된 점 2 · 언제부터 재느냐에 따라 결과가 뒤집힌다</b>같은 거래량 급증도 전날 종가부터 재면 20일 뒤 +10%, 급증 당일 종가부터 재면 −1%였습니다.</p>
+    <p class="learn"><b class="lh">알게 된 점 3 · 자료를 그대로 믿으면 안 된다</b>시가총액이 똑같이 나온 경우가 35건이라 읽는 코드의 오류를 찾았고, 모든 종목 수익률이 0인 날을 보고 공휴일 40일이 섞인 것을 찾았습니다.</p>
   </div>
 </section>
 
 <!-- 8 -->
-<section id="s8" data-end="585">
-  <h2>8. 마무리 <span class="time">9:30 – 9:45</span></h2>
+<section id="s8" data-end="595">
+  <h2>8. 마무리 <span class="time">9:40 – 9:55</span></h2>
   <div class="screen"><b>[화면]</b> 슬라이드 16 (감사합니다, 저장소 주소)</div>
   <div class="say">
-    <p>정의를 먼저 정하고, 기준선과 비교하고, 정의를 바꿔 다시 확인하는 순서로 분석했습니다. 코드와 결과는 저장소에서 모두 확인하실 수 있습니다. 감사합니다.</p>
+    <p>그래서 질문마다 정의를 먼저 정하고, 비교 기준을 만들고, 정의를 바꿔 다시 확인했습니다. 코드와 결과는 저장소에 모두 있습니다. 감사합니다.</p>
   </div>
 </section>
 
