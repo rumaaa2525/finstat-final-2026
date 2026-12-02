@@ -577,14 +577,14 @@ h2{font-size:24px;font-weight:600;line-height:1.35;border:1px solid var(--line);
 
 <!-- lessons -->
 <section class="slide">
-  <div class="kicker">이 분석으로 얻은 것</div>
-  <h2>방법론적 교훈 세 가지</h2>
+  <div class="kicker">1차 프로젝트를 하며 알게 된 점</div>
+  <h2>1차 프로젝트를 진행하면서 알게 된 점 세 가지</h2>
   <div class="lessons">
-    <div><div class="num">1</div><h3>기준선과 비교한다</h3><p class="ex">"12개 교체"를 큰 변화로 읽었지만, 무작위 기준(평균 <b>19.4개</b> 잔존)과 비교하니 평범했다. 진짜 변화는 <b>집중</b>이었다</p><p class="from">Q1 · Q2 · Q4</p></div>
-    <div><div class="num">2</div><h3>기준 시점을 묻는다</h3><p class="ex">같은 급증 사건도 기준 시점을 <i>t</i>−1 → <i>t</i><sub>0</sub>로 옮기자 20일 뒤가 <b>+10.0% → −1.0%</b>로 부호가 바뀌었다</p><p class="from">Q4 · Q1</p></div>
-    <div><div class="num">3</div><h3>자료를 검증한다</h3><p class="ex">시가총액 <b>동점 35건</b>에서 파싱 오류를, 수익률이 모두 0인 <b>공휴일 40일</b>에서 저장 결함을 찾았다</p><p class="from">Q1 · Q3</p></div>
+    <div><div class="num">1</div><h3>비교할 대상이 있어야<br>크다·작다를 말할 수 있다</h3><p class="ex">처음엔 "12개 교체"가 큰 변화라고 생각했는데, 무작위로 섞어 봐도 평균 <b>19.4개</b>만 남았다. 진짜 변화는 교체가 아니라 <b>집중</b>이었다</p><p class="from">Q1 · Q2 · Q4</p></div>
+    <div><div class="num">2</div><h3>언제부터 재느냐에 따라<br>결과가 뒤집힌다</h3><p class="ex">같은 거래량 급증도 전날 종가부터 재면 20일 뒤 <b>+10%</b>, 급증 당일 종가부터 재면 <b>−1%</b>였다</p><p class="from">Q4 · Q1</p></div>
+    <div><div class="num">3</div><h3>자료를 그대로<br>믿으면 안 된다</h3><p class="ex">상위 60개 회사 중 시가총액이 똑같이 나온 경우가 <b>35건</b>이라 읽는 코드의 오류를 찾았고, 모든 종목 수익률이 0인 날을 보고 <b>공휴일 40일</b>이 섞인 것을 찾았다</p><p class="from">Q1 · Q3</p></div>
   </div>
-  <div class="answer" style="margin-top:18px"><span>요약</span>결론은 정의(가중 방식, 조건부 구간, 기준 시점)와 자료 검증에 따라 달라지므로, 정의를 명시하고 대안 정의로 강건성을 확인해야 합니다.</div>
+  <div class="answer" style="margin-top:18px"><span>그래서</span>질문마다 정의를 먼저 정하고, 비교할 기준을 만들고, 정의를 바꿔 다시 확인하는 순서로 분석했습니다.</div>
 </section>
 
 <!-- 10 end -->
