@@ -500,7 +500,7 @@ python report/build_html.py               # → report/week2_submission.html
 | 2. 전체 시장 대비 업종 위치 그림 | 완료 (1차 Q2의 56개 업종 안 순위, 코스피·코스닥 대비 누적 수익률, 구간 순위) | [§7-3](#7-3-전체-시장-안에서-업종의-위치-발표-조건-2) |
 | 3. 종목 수준 분석·시각화, 아카이브와 수집분 연결 설명 | 완료 (질문 1 종목 산점도, 자료 연결과 검증) | [§7-4](#7-4-교수-아카이브와-내-수집분을-잇는-방법), [§7-5](#7-5-재무제표-질문-1-영업이익률과-주가-수익률) |
 | 4. 보고서와 데이터의 차이 | 완료 (질문 1: 이익률 전망과 주가가 어긋남 · 질문 2: 실적 표가 보고서보다 3주 늦고, 2Q 전망은 5개 중 2개만 맞음 · 질문 3: 보고서도 컨센서스와 같은 방향으로 빗나감 · 질문 4: 부채비율 숫자는 같지만, 보고서가 재무 개선으로 다룬 부채비율이 데이터에서는 흔들림을 거의 설명하지 못함) | [§7-5](#질문-1과-보고서-비교-발표-조건-4), [§7-6](#질문-2와-보고서-비교), [§7-7](#질문-3과-보고서-비교), [§7-8](#질문-4와-보고서-비교) |
-| 5. 코드가 깃헙에 있고 다른 사람이 돌릴 수 있다 | 코드와 API 시세는 저장소에 있음. 아카이브 정제 자료(`clean_q.pkl`)·실적 표(`fundamentals_events.csv`)는 서버에만 있어 업종 추출본 ⬜ | [§7-9](#7-9-재현-방법) |
+| 5. 코드가 깃헙에 있고 다른 사람이 돌릴 수 있다 | 코드와 API 시세는 저장소에 있음. 아카이브 정제 자료(`clean_q.pkl`)·실적 표(`fundamentals_events.csv`)는 서버에만 있어 업종 추출본 ⬜ | [§7-10](#7-10-재현-방법) |
 
 ### 7-2. 공통 전제
 
@@ -931,7 +931,32 @@ python report/build_html.py               # → report/week2_submission.html
   - 같은 회사, 같은 해의 전망이 증권사마다 다르다. 심텍 2026년 부채비율을 대신증권(6/18)은 153.7%, 교보증권(10/22)은 171.3%로 봤다. 18%p 차이다.
 - 실적 표에는 연간 부채비율 추정치 칸이 비어 있어(보고서 발행일 전 표의 FY2026 추정치 없음) 보고서만 앞으로의 부채비율을 준다.
 
-### 7-9. 재현 방법
+### 7-9. 재무제표 질문 5. 업종 안에서 PBR이 1 아래인 종목은 2년 반 뒤 어떻게 됐는가
+
+> 1차 Q9(시장 전체 저PBR 종목)의 정의를 업종 안으로 가져온다. 기간 시작(2024-04) 때 PBR이 1 아래였던 종목이 몇 개였는지, 그 뒤 ROE가 양수인 종목과 음수인 종목의 수익률이 어떻게 갈렸는지, 저PBR이 해소된 종목과 그대로인 종목은 무엇이 달랐는지 본다 (`sector/q5_low_pbr.py`).
+
+**정의와 계산 방법**
+
+| 항목 | 정의·계산 | 고른 이유 |
+|---|---|---|
+| PBR (기본) | 그날 종가 ÷ 그날까지 실적 표에 나온 가장 최근 확정 BPS (분기·연간 중 가장 최근 기간, 지배주주) | 아카이브의 PBR 열은 9/2에서 끝난다. 실적 표는 바뀐 날마다 표 전체가 저장돼 있어 그날 알려져 있던 BPS를 되살릴 수 있으므로, 같은 방법으로 12/3까지 잰다. 시작과 9/2에서 아카이브 PBR 열과 대조한다 |
+| 저PBR 종목 | 시작 시점(첫 5거래일 안에서 처음 관측된 값) PBR이 0 초과 1 미만. 비교군 = 1 이상 | 1차 Q9과 같다 |
+| ROE | 연간 확정 실적 FY2023의 ROE(지배주주, %). 양수 / 0 이하 | 시작 때 이미 알려진 값이다. 1차 Q9과 같다. FY2024는 기간 중에 나온 값이라 민감도로만 쓴다 |
+| 누적 수익률 | 시작일 다음 거래일부터 2026-12-03까지 하루 수익률의 복리 곱. \|하루 수익률\| > 30.5%는 0 | 질문 1과 같다. 9/2까지(1차와 같은 끝)도 함께 낸다 |
+| 해소 | 끝 시점(마지막 5거래일 안의 마지막 값) PBR ≥ 1. 1 미만 = 유지. 끝에 값이 없으면 중도 이탈 | 1차 Q9과 같다. PBR이 1을 처음 넘은 날과 그 뒤 1 이상이었던 날의 비율도 낸다(잠깐 넘었다 돌아온 종목 구별) |
+| 해소의 원인 | log(끝 PBR ÷ 시작 PBR) = log(종가 비율) − log(BPS 비율) | PBR이 오른 것이 주가가 올라서인지, 적자로 자본(BPS)이 줄어서인지 가른다. 자본이 줄어 해소된 것은 좋은 해소가 아니다 |
+| 업종의 위치 | 1차 정제 자료의 아카이브 PBR로 시장 전체 종목과 업종별(10종목 이상) 저PBR 비중을 같은 시점에 잰다 | 업종의 저PBR 비중이 시장 안에서 높은 편인지 낮은 편인지 본다. 1차 Q9의 시장 전체 결과도 같은 정의로 다시 계산해 업종과 견준다 |
+| 검정 | ROE 양수 − 0 이하 누적 수익률 중앙값 차이, ROE 이름표를 섞는 순열검정 20,000회. ROE 부호와 해소 여부는 Fisher 정확 검정 | 수익률은 수백 % 꼬리가 있어 중앙값으로 비교한다. 저PBR 종목 수가 적어 비율 비교는 정확 검정을 쓴다 |
+
+**결과** ⬜ (서버 실행 뒤 채움: `tables/sector/q5_summary.json`, `q5_groups.csv`, `q5_sensitivity.csv`, `q5_stocks.csv`, `q5_market.csv`)
+
+![q5](figures/sector/q5_low_pbr.png)
+
+#### 질문 5와 보고서 비교
+
+보고서 5편의 재무비율 표에 실린 연말 PBR·BPS·ROE(`sector/report_q5_pbr.csv`)를 실적 표와 주가로 계산한 값과 대조한다(`q5_report_check.csv`). 보고서 표에서는 PCB 4종목과 인터플렉스가 모두 FY2024 말 PBR 1 아래(0.7~0.9)였다. ⬜
+
+### 7-10. 재현 방법
 
 학교 서버(1차의 `clean_q.pkl`, `~/fundamentals_events.csv`가 있는 곳)에서 저장소 맨 위 폴더 기준으로 실행한다.
 
@@ -962,6 +987,10 @@ python3 sector/q3_estimate_error.py --fund ~/fundamentals_events.csv
 python3 sector/q4_debt_volatility.py --fund ~/fundamentals_events.csv
 #    → tables/sector/q4_*.csv, q4_summary.json, figures/sector/q4_debt_volatility.png
 
+# 3-5. 재무제표 질문 5 (서버)
+python3 sector/q5_low_pbr.py --clean <경로>/data_processed/clean_q.pkl --fund ~/fundamentals_events.csv
+#    → tables/sector/q5_*.csv, q5_summary.json, figures/sector/q5_low_pbr.png
+
 # 4. 보고서와 비교 (저장소 파일만 있으면 어디서나 돈다)
 python3 sector/report_check.py
 #    → tables/sector/report_check.csv, report_summary.json, figures/sector/report_vs_price.png
@@ -985,6 +1014,8 @@ python3 sector/market_position.py
 | `sector/report_q3_forecasts.csv` | 보고서에 실린 분기 영업이익 전망 (질문 3과 보고서 비교) |
 | `sector/q4_debt_volatility.py` | 재무제표 질문 4 |
 | `sector/report_q4_debt.csv` | 보고서 재무비율 표의 부채비율 (질문 4와 보고서 비교) |
+| `sector/q5_low_pbr.py` | 재무제표 질문 5 |
+| `sector/report_q5_pbr.csv` | 보고서 재무비율 표의 PBR·BPS·ROE (질문 5와 보고서 비교) |
 | `sector/report_claims.csv` | 중간고사 때 읽은 보고서 6편에서 옮긴 값 (발행일, 현재가, 목표주가, 이익률, 선호 여부) |
 | `sector/report_check.py` | 질문 1과 보고서 비교 (발표 조건 4) |
 | `sector/fetch_naver_index.py` | 코스피·코스닥 지수 받기 |
