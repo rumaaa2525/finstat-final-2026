@@ -29,6 +29,7 @@
   비정상 수익률 : AR = 종목 하루 수익률 − 같은 날 업종 동일 가중 평균(그 종목 제외).
                   업종 전체의 움직임을 빼고 남은 '그 종목만의 반응'. 민감도: 코스피 조정, 원수익률.
   하루 수익률   : 종가 수익률. |하루 수익률| > 30.5% 는 0 (질문 1과 같다). 공휴일에 저장된 날(업종 80% 이상 0)은 뺀다.
+  옛 분기       : 분기 말 후 120일 넘게 지나 확정치로 처음 나타난 분기는 표 구조가 바뀌며 다시 보인 옛 분기라 발표로 보지 않는다.
   창            : t=-10 ~ +10 거래일이 모두 있는 이벤트만. 창 안에 수집이 8일 넘게 빈 곳(2025-05, 07, 10)이 있으면 뺀다.
   CAR           : t=-10 부터 t 까지 평균 AR 의 합. 발표 뒤 반응 = t=0 ~ +10 의 합.
   반응 종료일   : t=0 이후 평균 AR 이 5% 수준에서 0과 다른(|t| ≥ 1.96) 마지막 날 (1차와 같다). 유의한 날이 없으면 0.
@@ -61,6 +62,7 @@ p.add_argument('--end-archive', default='2026-09-02')
 p.add_argument('--win', type=int, default=10)
 p.add_argument('--big', type=float, default=0.10, help='큰 서프라이즈 기준 (민감도)')
 p.add_argument('--gap-days', type=int, default=8, help='창 안에 이보다 긴 달력 공백이 있으면 뺀다')
+p.add_argument('--max-lag', type=int, default=120, help='분기 말 후 이보다 늦게 나타난 분기는 발표로 보지 않는다')
 p.add_argument('--n-perm', type=int, default=20000)
 p.add_argument('--out', default='tables/sector')
 p.add_argument('--fig', default='figures/sector')
@@ -169,6 +171,9 @@ def windows(win, ar):
     rows, keep, why = [], [], {}
     for i, e in ev.iterrows():
         p0 = e['p0']
+        if e['lag_days'] > a.max_lag:
+            why[i] = f'분기 말 후 {a.max_lag}일 넘게 지나 나타난 옛 분기 (발표가 아님)'
+            continue
         if pd.isna(p0) or p0 - win < 1 or p0 + win >= len(dates):
             why[i] = '창이 기간 밖'
             continue
@@ -285,6 +290,9 @@ def sens_row(name, Wm, e):
     post = Wm.loc[:, 0:].sum(axis=1) * 100
     d_, p_ = perm_diff(post[g['beat']], post[g['miss']]) if len(g['beat']) >= 5 and len(g['miss']) >= 5 else (None, None)
     row['beat_minus_miss_pctp'], row['p'] = d_, p_
+    pre = Wm.loc[:, :-1].sum(axis=1) * 100
+    d2, p2 = perm_diff(pre[g['beat']], pre[g['miss']]) if len(g['beat']) >= 5 and len(g['miss']) >= 5 else (None, None)
+    row['pre_beat_minus_miss_pctp'], row['p_pre'] = d2, p2
     sens.append(row)
 
 
@@ -296,7 +304,7 @@ for w_ in [5, 20]:
     Wx, _ = windows(w_, AR_sec)
     sens_row(f'창 ±{w_}일', Wx, ev_all.loc[Wx.index])
 sens_row('4분기(연간 실적) 빼기', W.loc[ev.index[~ev['is_q4']]], ev[~ev['is_q4']])
-sens_row('분기 말 후 45일 안에 바뀐 표만', W.loc[ev.index[ev['lag_days'] <= 45]], ev[ev['lag_days'] <= 45])
+sens_row('분기 말 후 60일 안에 바뀐 표만', W.loc[ev.index[ev['lag_days'] <= 60]], ev[ev['lag_days'] <= 60])
 big = ev[ev['surprise'].abs() >= a.big]
 sens_row(f'|서프라이즈| ≥ {a.big:.0%} 만', W.loc[big.index], big)
 sens = pd.DataFrame(sens)
@@ -329,14 +337,16 @@ rep.to_csv(f'{a.out}/q2_report_check.csv', index=False, encoding='utf-8-sig')
 # =====================================================================
 # 6. 요약
 # =====================================================================
-lag = ev_all['lag_days']
+lag = ev_all.loc[ev_all['lag_days'] <= a.max_lag, 'lag_days']
+q4m = ev_all.loc[lag.index, 'is_q4']
 summary = {
     'n_events_found': n_found, 'n_events_used': len(ev), 'n_stocks': int(ev['code'].nunique()),
     'excluded': dropped, 'holiday_dates_dropped': len(holiday), 'estimate_label_rows_fixed': n_label_fixed,
     'n_by_group': {k: int(len(v)) for k, v in G.items()},
-    'lag_days_median': {'all': float(lag.median()), 'q1_q3': float(lag[~ev_all['is_q4']].median()), 'q4': float(lag[ev_all['is_q4']].median())},
+    'lag_days_median': {'all': float(lag.median()), 'q1_q3': float(lag[~q4m].median()), 'q4': float(lag[q4m].median())},
     'lag_days_p10_p90': [float(lag.quantile(.1)), float(lag.quantile(.9))],
-    'share_lag_over_45': round(float((lag[~ev_all['is_q4']] > 45).mean()) * 100, 1),
+    'n_old_period': int((ev_all['lag_days'] > a.max_lag).sum()),
+    'share_lag_over_45': round(float((lag[~q4m] > 45).mean()) * 100, 1),
     'reaction_end_day': {k: v['end'] for k, v in res.items()},
     'ar0_pct': {k: round(float(v['m'][0]) * 100, 2) for k, v in res.items()},
     'car_pre_pct': {k: round(float(v['car'][-1]) * 100, 2) for k, v in res.items()},
@@ -417,14 +427,15 @@ ax.axhline(0, color=GREY, lw=.8)
 ax.set_xlabel('영업이익 서프라이즈 (%, ±150%에서 자름)')
 ax.set_ylabel(f'발표 뒤 CAR (t=0~+{a.win}, %)')
 rho = e2['sx'].rank().corr(e2['car_post'].rank()) if len(e2) >= 5 else np.nan
-ax.set_title('③ 종목 × 분기: 서프라이즈와 발표 뒤 반응 (파란 점 = PCB 4종목, 이름표 = 보고서가 말한 분기)', loc='left', fontsize=13, fontweight='bold', color=INK, pad=20)
-ax.text(0, 1.01, f'추정치가 있는 이벤트 {len(e2)}개 · 순위상관 ρ = {rho:.2f}', transform=ax.transAxes, fontsize=9, color=SUB)
+ax.set_title('③ 종목 × 분기: 서프라이즈와 발표 뒤 반응', loc='left', fontsize=13, fontweight='bold', color=INK, pad=20)
+ax.text(0, 1.01, f'추정치가 있는 이벤트 {len(e2)}개 · 순위상관 ρ = {rho:.2f} · 파란 점 = PCB 4종목, 이름표 = 보고서가 말한 분기', transform=ax.transAxes, fontsize=9, color=SUB)
 
 # ④ 분기 말부터 표가 바뀐 날까지
 ax = axes[1, 1]
-bins = np.arange(0, lag.max() + 6, 5) if lag.notna().any() else 10
-ax.hist(lag[~ev_all['is_q4']].dropna(), bins=bins, color=BLUE, alpha=.75, label=f"1~3분기 (중앙값 {summary['lag_days_median']['q1_q3']:.0f}일)")
-ax.hist(lag[ev_all['is_q4']].dropna(), bins=bins, color='#FF9500', alpha=.6, label=f"4분기 (중앙값 {summary['lag_days_median']['q4']:.0f}일)")
+lag = lag[lag <= a.max_lag]
+bins = np.arange(0, a.max_lag + 5, 5)
+ax.hist(lag[~ev_all.loc[lag.index, 'is_q4']].dropna(), bins=bins, color=BLUE, alpha=.75, label=f"1~3분기 (중앙값 {summary['lag_days_median']['q1_q3']:.0f}일)")
+ax.hist(lag[ev_all.loc[lag.index, 'is_q4']].dropna(), bins=bins, color='#FF9500', alpha=.6, label=f"4분기 (중앙값 {summary['lag_days_median']['q4']:.0f}일)")
 ax.axvline(45, color=INK, lw=1, ls='--')
 ax.text(45, .97, ' 분기보고서 제출 기한 45일', transform=ax.get_xaxis_transform(), fontsize=8.5, color=INK, va='top')
 ax.axvline(90, color=INK, lw=1, ls=':')
@@ -438,7 +449,7 @@ ax.set_xlabel('분기 마지막 날 → 실적 표가 바뀐 날 (달력 일)')
 ax.set_ylabel('이벤트 수')
 ax.legend(loc='upper right', fontsize=9, frameon=False, bbox_to_anchor=(1, .8))
 ax.set_title('④ 실적 표는 분기가 끝나고 며칠 뒤에 바뀌었나', loc='left', fontsize=13, fontweight='bold', color=INK, pad=20)
-ax.text(0, 1.01, f"찾은 이벤트 {n_found}개 · 1~3분기 중 45일 넘어 바뀐 비율 {summary['share_lag_over_45']}%", transform=ax.transAxes, fontsize=9, color=SUB)
+ax.text(0, 1.01, f"찾은 이벤트 {n_found}개 · 1~3분기 중 45일 넘어 바뀐 비율 {summary['share_lag_over_45']}% · {a.max_lag}일 넘는 {summary['n_old_period']}건은 옛 분기라 축 밖·분석 제외", transform=ax.transAxes, fontsize=9, color=SUB)
 
 fig.text(.01, .01, f"전자장비와기기 보통주 · {a.start} ~ {a.end} · 실적 표 = 교수 아카이브 기업실적분석 표(~{a.end_archive}) · "
          f"AR = 종목 수익률 - 업종 동일 가중 평균(그 종목 제외) · 창 안에 {a.gap_days}일 넘는 수집 공백이 있는 이벤트 제외",
