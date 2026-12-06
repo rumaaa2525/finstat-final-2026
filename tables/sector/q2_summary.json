@@ -1,91 +1,86 @@
 {
-  "n_events_found": 1542,
-  "n_events_used": 1257,
+  "n_events_found": 963,
+  "n_events_used": 798,
   "n_stocks": 98,
   "excluded": {
-    "창 안에 거래 없는 날": 177,
-    "창 안에 8일 넘는 수집 공백": 102,
-    "창이 기간 밖": 6
+    "창 안에 거래 없는 날": 155,
+    "창이 기간 밖": 6,
+    "창 안에 8일 넘는 수집 공백": 4
   },
   "holiday_dates_dropped": 40,
+  "estimate_label_rows_fixed": 352096,
   "n_by_group": {
-    "all": 1257,
-    "beat": 30,
-    "miss": 78,
-    "no_est": 1149,
-    "big_beat": 19,
-    "big_miss": 64
+    "all": 798,
+    "beat": 68,
+    "miss": 122,
+    "no_est": 606,
+    "big_beat": 47,
+    "big_miss": 102
   },
   "lag_days_median": {
-    "all": 51.0,
-    "q1_q3": 50.0,
-    "q4": 79.5
+    "all": 58.0,
+    "q1_q3": 57.0,
+    "q4": 86.0
   },
   "lag_days_p10_p90": [
-    -36.0,
-    82.0
+    50.0,
+    89.0
   ],
-  "share_lag_over_45": 59.1,
+  "share_lag_over_45": 96.1,
   "reaction_end_day": {
     "all": 0,
-    "beat": 9,
-    "miss": 8,
-    "no_est": 0,
-    "big_beat": 9,
-    "big_miss": 8
+    "beat": 0,
+    "miss": 0,
+    "no_est": 4,
+    "big_beat": 0,
+    "big_miss": 0
   },
   "ar0_pct": {
-    "all": -0.17,
-    "beat": 0.26,
-    "miss": -0.05,
-    "no_est": -0.18,
-    "big_beat": -0.47,
-    "big_miss": -0.06
+    "all": -0.19,
+    "beat": 0.99,
+    "miss": -0.02,
+    "no_est": -0.36,
+    "big_beat": 0.68,
+    "big_miss": -0.13
   },
   "car_pre_pct": {
-    "all": 0.3,
-    "beat": 1.8,
-    "miss": -1.0,
-    "no_est": 0.35,
-    "big_beat": 0.61,
-    "big_miss": -1.15
+    "all": 0.23,
+    "beat": 5.65,
+    "miss": -1.14,
+    "no_est": -0.21,
+    "big_beat": 3.72,
+    "big_miss": -1.82
   },
   "car_post_pct": {
-    "all": -0.14,
-    "beat": 0.54,
-    "miss": -1.05,
-    "no_est": -0.09,
-    "big_beat": 2.51,
-    "big_miss": -1.72
+    "all": -0.09,
+    "beat": 2.69,
+    "miss": -0.17,
+    "no_est": -0.36,
+    "big_beat": 3.0,
+    "big_miss": -1.07
   },
   "sig_days_after_0": {
     "all": [],
-    "beat": [
-      9
+    "beat": [],
+    "miss": [],
+    "no_est": [
+      0,
+      4
     ],
-    "miss": [
-      8
-    ],
-    "no_est": [],
-    "big_beat": [
-      9
-    ],
-    "big_miss": [
-      3,
-      8
-    ]
+    "big_beat": [],
+    "big_miss": []
   },
   "beat_minus_miss_post": [
-    1.59,
-    0.4435
+    2.86,
+    0.1113
   ],
   "beat_minus_miss_pre": [
-    2.8,
-    0.1082
+    6.79,
+    0.0002
   ],
   "beat_minus_miss_ar0": [
-    0.31,
-    0.5865
+    1.02,
+    0.0609
   ],
   "pcb_events": [
     {
@@ -147,79 +142,34 @@
       "period": "2025.09",
       "ann_date": "2025-11-21",
       "lag_days": 52,
-      "surprise": NaN,
+      "surprise": 25.5,
       "car_pre": 35.5,
       "car_post": 25.2
-    },
-    {
-      "name": "코리아써키트",
-      "period": "2025.09&#40;E&#41;",
-      "ann_date": "2025-08-20",
-      "lag_days": -41,
-      "surprise": NaN,
-      "car_pre": 2.3,
-      "car_post": 3.7
     },
     {
       "name": "코리아써키트",
       "period": "2025.12",
       "ann_date": "2026-03-30",
       "lag_days": 89,
-      "surprise": NaN,
+      "surprise": -2.4,
       "car_pre": 51.4,
       "car_post": -9.5
-    },
-    {
-      "name": "코리아써키트",
-      "period": "2025.12&#40;E&#41;",
-      "ann_date": "2025-11-21",
-      "lag_days": -40,
-      "surprise": NaN,
-      "car_pre": 35.5,
-      "car_post": 25.2
     },
     {
       "name": "코리아써키트",
       "period": "2026.03",
       "ann_date": "2026-05-25",
       "lag_days": 55,
-      "surprise": NaN,
+      "surprise": -9.0,
       "car_pre": 4.3,
       "car_post": 47.8
-    },
-    {
-      "name": "코리아써키트",
-      "period": "2026.03&#40;E&#41;",
-      "ann_date": "2026-03-30",
-      "lag_days": -1,
-      "surprise": NaN,
-      "car_pre": 51.4,
-      "car_post": -9.5
     },
     {
       "name": "코리아써키트",
       "period": "2026.06",
       "ann_date": "2026-08-21",
       "lag_days": 52,
-      "surprise": NaN,
-      "car_pre": 10.5,
-      "car_post": -17.7
-    },
-    {
-      "name": "코리아써키트",
-      "period": "2026.06&#40;E&#41;",
-      "ann_date": "2026-05-25",
-      "lag_days": -36,
-      "surprise": NaN,
-      "car_pre": 4.3,
-      "car_post": 47.8
-    },
-    {
-      "name": "코리아써키트",
-      "period": "2026.09&#40;E&#41;",
-      "ann_date": "2026-08-21",
-      "lag_days": -40,
-      "surprise": NaN,
+      "surprise": -35.9,
       "car_pre": 10.5,
       "car_post": -17.7
     },
@@ -273,7 +223,7 @@
       "period": "2025.06",
       "ann_date": "2025-08-19",
       "lag_days": 50,
-      "surprise": -10.1,
+      "surprise": 22.1,
       "car_pre": 17.0,
       "car_post": 11.1
     },
@@ -282,79 +232,34 @@
       "period": "2025.09",
       "ann_date": "2025-11-20",
       "lag_days": 51,
-      "surprise": NaN,
+      "surprise": -32.0,
       "car_pre": -4.6,
       "car_post": 10.6
-    },
-    {
-      "name": "비에이치",
-      "period": "2025.09&#40;E&#41;",
-      "ann_date": "2025-08-19",
-      "lag_days": -42,
-      "surprise": NaN,
-      "car_pre": 17.0,
-      "car_post": 11.1
     },
     {
       "name": "비에이치",
       "period": "2025.12",
       "ann_date": "2026-04-03",
       "lag_days": 93,
-      "surprise": NaN,
+      "surprise": 5.9,
       "car_pre": 10.3,
       "car_post": 25.9
-    },
-    {
-      "name": "비에이치",
-      "period": "2025.12&#40;E&#41;",
-      "ann_date": "2025-11-20",
-      "lag_days": -41,
-      "surprise": NaN,
-      "car_pre": -4.6,
-      "car_post": 10.6
     },
     {
       "name": "비에이치",
       "period": "2026.03",
       "ann_date": "2026-05-22",
       "lag_days": 52,
-      "surprise": NaN,
+      "surprise": 55.1,
       "car_pre": 20.0,
       "car_post": -11.6
-    },
-    {
-      "name": "비에이치",
-      "period": "2026.03&#40;E&#41;",
-      "ann_date": "2026-04-03",
-      "lag_days": 3,
-      "surprise": NaN,
-      "car_pre": 10.3,
-      "car_post": 25.9
     },
     {
       "name": "비에이치",
       "period": "2026.06",
       "ann_date": "2026-08-21",
       "lag_days": 52,
-      "surprise": NaN,
-      "car_pre": 15.2,
-      "car_post": 28.7
-    },
-    {
-      "name": "비에이치",
-      "period": "2026.06&#40;E&#41;",
-      "ann_date": "2026-05-22",
-      "lag_days": -39,
-      "surprise": NaN,
-      "car_pre": 20.0,
-      "car_post": -11.6
-    },
-    {
-      "name": "비에이치",
-      "period": "2026.09&#40;E&#41;",
-      "ann_date": "2026-08-21",
-      "lag_days": -40,
-      "surprise": NaN,
+      "surprise": -41.0,
       "car_pre": 15.2,
       "car_post": 28.7
     },
@@ -399,7 +304,7 @@
       "period": "2025.06",
       "ann_date": "2025-08-19",
       "lag_days": 50,
-      "surprise": 292.9,
+      "surprise": 323.1,
       "car_pre": 11.9,
       "car_post": 2.7
     },
@@ -408,79 +313,34 @@
       "period": "2025.09",
       "ann_date": "2025-11-19",
       "lag_days": 50,
-      "surprise": NaN,
+      "surprise": -43.6,
       "car_pre": -8.5,
       "car_post": 0.6
-    },
-    {
-      "name": "심텍",
-      "period": "2025.09&#40;E&#41;",
-      "ann_date": "2025-08-19",
-      "lag_days": -42,
-      "surprise": NaN,
-      "car_pre": 11.9,
-      "car_post": 2.7
     },
     {
       "name": "심텍",
       "period": "2025.12",
       "ann_date": "2026-03-23",
       "lag_days": 82,
-      "surprise": NaN,
+      "surprise": -29.9,
       "car_pre": 6.5,
       "car_post": -8.7
-    },
-    {
-      "name": "심텍",
-      "period": "2025.12&#40;E&#41;",
-      "ann_date": "2025-11-19",
-      "lag_days": -42,
-      "surprise": NaN,
-      "car_pre": -8.5,
-      "car_post": 0.6
     },
     {
       "name": "심텍",
       "period": "2026.03",
       "ann_date": "2026-05-21",
       "lag_days": 51,
-      "surprise": NaN,
+      "surprise": 69.1,
       "car_pre": 23.7,
       "car_post": 23.4
-    },
-    {
-      "name": "심텍",
-      "period": "2026.03&#40;E&#41;",
-      "ann_date": "2026-03-23",
-      "lag_days": -8,
-      "surprise": NaN,
-      "car_pre": 6.5,
-      "car_post": -8.7
     },
     {
       "name": "심텍",
       "period": "2026.06",
       "ann_date": "2026-08-20",
       "lag_days": 51,
-      "surprise": NaN,
-      "car_pre": 9.1,
-      "car_post": 9.8
-    },
-    {
-      "name": "심텍",
-      "period": "2026.06&#40;E&#41;",
-      "ann_date": "2026-05-21",
-      "lag_days": -40,
-      "surprise": NaN,
-      "car_pre": 23.7,
-      "car_post": 23.4
-    },
-    {
-      "name": "심텍",
-      "period": "2026.09&#40;E&#41;",
-      "ann_date": "2026-08-20",
-      "lag_days": -41,
-      "surprise": NaN,
+      "surprise": 33.0,
       "car_pre": 9.1,
       "car_post": 9.8
     },
@@ -534,7 +394,7 @@
       "period": "2025.06",
       "ann_date": "2025-08-19",
       "lag_days": 50,
-      "surprise": -64.8,
+      "surprise": -66.1,
       "car_pre": -1.2,
       "car_post": 5.2
     },
@@ -543,79 +403,34 @@
       "period": "2025.09",
       "ann_date": "2025-11-19",
       "lag_days": 50,
-      "surprise": NaN,
+      "surprise": 44.4,
       "car_pre": 30.2,
       "car_post": -5.8
-    },
-    {
-      "name": "대덕전자",
-      "period": "2025.09&#40;E&#41;",
-      "ann_date": "2025-08-19",
-      "lag_days": -42,
-      "surprise": NaN,
-      "car_pre": -1.2,
-      "car_post": 5.2
     },
     {
       "name": "대덕전자",
       "period": "2025.12",
       "ann_date": "2026-03-23",
       "lag_days": 82,
-      "surprise": NaN,
+      "surprise": 6.6,
       "car_pre": 19.9,
       "car_post": 2.4
-    },
-    {
-      "name": "대덕전자",
-      "period": "2025.12&#40;E&#41;",
-      "ann_date": "2025-11-19",
-      "lag_days": -42,
-      "surprise": NaN,
-      "car_pre": 30.2,
-      "car_post": -5.8
     },
     {
       "name": "대덕전자",
       "period": "2026.03",
       "ann_date": "2026-05-21",
       "lag_days": 51,
-      "surprise": NaN,
+      "surprise": 17.7,
       "car_pre": 18.8,
       "car_post": 25.7
-    },
-    {
-      "name": "대덕전자",
-      "period": "2026.03&#40;E&#41;",
-      "ann_date": "2026-03-23",
-      "lag_days": -8,
-      "surprise": NaN,
-      "car_pre": 19.9,
-      "car_post": 2.4
     },
     {
       "name": "대덕전자",
       "period": "2026.06",
       "ann_date": "2026-08-20",
       "lag_days": 51,
-      "surprise": NaN,
-      "car_pre": 11.7,
-      "car_post": -9.9
-    },
-    {
-      "name": "대덕전자",
-      "period": "2026.06&#40;E&#41;",
-      "ann_date": "2026-05-21",
-      "lag_days": -40,
-      "surprise": NaN,
-      "car_pre": 18.8,
-      "car_post": 25.7
-    },
-    {
-      "name": "대덕전자",
-      "period": "2026.09&#40;E&#41;",
-      "ann_date": "2026-08-20",
-      "lag_days": -41,
-      "surprise": NaN,
+      "surprise": 9.8,
       "car_pre": 11.7,
       "car_post": -9.9
     }
@@ -634,10 +449,10 @@
       "note": "발표 전 전망(preview). 단위 억원",
       "ann_date": "2026-03-30",
       "lag_days": 89,
-      "op_est_table": NaN,
+      "op_est_table": 370.0,
       "op_act_table": 361.0,
       "report_err_pct": -8.1,
-      "beat_table_est": null,
+      "beat_table_est": false,
       "days_report_minus_table": -70,
       "car_post": -9.45,
       "car_pre": 51.4
@@ -655,10 +470,10 @@
       "note": "잠정실적 발표 직후 보고서. 실적 표가 바뀐 날과 견준다",
       "ann_date": "2026-05-21",
       "lag_days": 51,
-      "op_est_table": NaN,
+      "op_est_table": 436.0,
       "op_act_table": 513.0,
       "report_err_pct": 0.0,
-      "beat_table_est": null,
+      "beat_table_est": true,
       "days_report_minus_table": -21,
       "car_post": 25.66,
       "car_pre": 18.85
@@ -676,10 +491,10 @@
       "note": "표 1 (십억원 → 억원)",
       "ann_date": "2026-08-21",
       "lag_days": 52,
-      "op_est_table": NaN,
+      "op_est_table": 134.0,
       "op_act_table": 79.0,
       "report_err_pct": -47.7,
-      "beat_table_est": null,
+      "beat_table_est": false,
       "days_report_minus_table": -64,
       "car_post": 28.71,
       "car_pre": 15.18
@@ -697,10 +512,10 @@
       "note": "표 1",
       "ann_date": "2026-08-20",
       "lag_days": 51,
-      "op_est_table": NaN,
+      "op_est_table": 473.0,
       "op_act_table": 629.0,
       "report_err_pct": 35.3,
-      "beat_table_est": null,
+      "beat_table_est": true,
       "days_report_minus_table": -63,
       "car_post": 9.77,
       "car_pre": 9.06
@@ -718,10 +533,10 @@
       "note": "표 1",
       "ann_date": "2026-08-20",
       "lag_days": 51,
-      "op_est_table": NaN,
+      "op_est_table": 640.0,
       "op_act_table": 703.0,
       "report_err_pct": 20.4,
-      "beat_table_est": null,
+      "beat_table_est": true,
       "days_report_minus_table": -63,
       "car_post": -9.92,
       "car_pre": 11.75
@@ -739,10 +554,10 @@
       "note": "표 1",
       "ann_date": "2026-08-21",
       "lag_days": 52,
-      "op_est_table": NaN,
+      "op_est_table": 301.0,
       "op_act_table": 193.0,
       "report_err_pct": -20.6,
-      "beat_table_est": null,
+      "beat_table_est": false,
       "days_report_minus_table": -64,
       "car_post": -17.7,
       "car_pre": 10.45
@@ -760,10 +575,10 @@
       "note": "표 1",
       "ann_date": "2026-08-26",
       "lag_days": 57,
-      "op_est_table": NaN,
+      "op_est_table": 3.0,
       "op_act_table": -52.0,
       "report_err_pct": -225.0,
-      "beat_table_est": null,
+      "beat_table_est": false,
       "days_report_minus_table": -69,
       "car_post": -1.89,
       "car_pre": -10.68
