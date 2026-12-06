@@ -63,12 +63,12 @@
    "rank_ret": 7
   },
   {
-   "name": "LG이노텍",
-   "opm_base": 4.0,
+   "name": "비에이치",
+   "opm_base": 5.3,
    "opm_end": 3.0,
-   "cumret": 15.9,
-   "cumret_archive": 96.7,
-   "rank_ret": 19
+   "cumret": 3.2,
+   "cumret_archive": 21.3,
+   "rank_ret": 25
   }
  ],
  "pcb_missing": [],
