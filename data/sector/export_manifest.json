@@ -1,0 +1,97 @@
+{
+  "sector": "전자장비와기기",
+  "n_sector_codes": 98,
+  "files": {
+    "data/sector/archive_sector.csv.gz": {
+      "rows": 54487,
+      "cols": [
+        "date",
+        "code",
+        "name",
+        "market",
+        "close",
+        "prev_close",
+        "open",
+        "high",
+        "low",
+        "volume",
+        "sector",
+        "market_cap",
+        "shares",
+        "per",
+        "pbr",
+        "div_yield",
+        "sec",
+        "raw_ret",
+        "ret",
+        "prev_mcap"
+      ],
+      "size_mb": 1.92,
+      "reread_rows_match": true,
+      "reread_values_match": true
+    },
+    "data/sector/market_pbr_snapshot.csv": {
+      "rows": 2413,
+      "size_mb": 0.15
+    },
+    "data/sector/fundamentals_sector.csv.gz": {
+      "rows": 128202,
+      "cols": [
+        "Date",
+        "Code",
+        "PeriodType",
+        "FiscalPeriod",
+        "IsEstimate",
+        "revenue",
+        "op_profit",
+        "net_income",
+        "op_margin",
+        "net_margin",
+        "roe",
+        "debt_ratio",
+        "eps",
+        "per",
+        "bps",
+        "pbr",
+        "dps",
+        "div_yield",
+        "payout_ratio",
+        "EventFlag"
+      ],
+      "size_mb": 1.24,
+      "reread_rows_match": true,
+      "reread_values_match": true
+    },
+    "data/sector/sector_prices.csv.gz": {
+      "rows": 60377,
+      "cols": [
+        "code",
+        "name",
+        "date",
+        "close",
+        "source",
+        "raw_ret",
+        "ret"
+      ],
+      "size_mb": 0.94,
+      "reread_rows_match": true,
+      "reread_values_match": true
+    }
+  },
+  "archive_codes_not_in_list": [],
+  "archive_date_range": [
+    "2024-04-15",
+    "2026-09-02"
+  ],
+  "fund_codes": 98,
+  "fund_codes_missing": [],
+  "fund_date_range": [
+    "2024-03-27",
+    "2026-09-02"
+  ],
+  "prices_date_range": [
+    "2024-04-15",
+    "2026-12-03"
+  ],
+  "prices_codes": 98
+}
