@@ -74,12 +74,12 @@
  "pcb_missing": [],
  "spearman_level_end_archive (rho, p, n)": [
   0.125,
-  0.2503,
+  0.2491,
   87
  ],
  "spearman_change_end_archive (rho, p, n)": [
   0.227,
-  0.0357,
+  0.0361,
   87
  ],
  "median_ret_all_end_archive": -35.0,
