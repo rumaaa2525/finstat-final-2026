@@ -32,10 +32,12 @@
   창            : t=-10 ~ +10 거래일이 모두 있는 이벤트만. 창 안에 수집이 8일 넘게 빈 곳(2025-05, 07, 10)이 있으면 뺀다.
   CAR           : t=-10 부터 t 까지 평균 AR 의 합. 발표 뒤 반응 = t=0 ~ +10 의 합.
   반응 종료일   : t=0 이후 평균 AR 이 5% 수준에서 0과 다른(|t| ≥ 1.96) 마지막 날 (1차와 같다). 유의한 날이 없으면 0.
+  추정치 표시   : 2025년 중반부터 표의 '(E)'가 HTML 코드('&#40;E&#41;')로 저장돼 추출 때 확정치로 읽혔다. 그런 행은 추정치로 바로잡는다.
   서프라이즈    : (확정 영업이익 − 발표 전 마지막 추정 영업이익) / |추정|. 추정치가 있는 이벤트만. beat > 0, miss < 0.
   beat − miss   : 발표 뒤 CAR(0~+10) 평균의 차이. p 값은 beat/miss 이름표를 섞는 순열검정 20,000 회.
 """
 import argparse
+import html
 import json
 import os
 import re
@@ -118,6 +120,12 @@ pos = pd.Series(np.arange(len(dates)), index=dates)
 fund = pd.read_csv(a.fund, usecols=['Date', 'Code', 'PeriodType', 'FiscalPeriod', 'IsEstimate', 'op_profit'],
                    dtype={'Code': str, 'FiscalPeriod': str})
 fund['Code'] = fund['Code'].str.zfill(6)
+# 2025년 중반부터 표의 '(E)' 가 '&#40;E&#41;' 로 저장돼 추출 때 확정치(IsEstimate=0)로 잘못 읽혔다. 여기서 바로잡는다.
+fp_ = fund['FiscalPeriod'].astype(str).map(html.unescape)
+est_label = fp_.str.contains('(E)', regex=False)
+n_label_fixed = int((est_label & (fund['IsEstimate'] == 0)).sum())
+fund['IsEstimate'] = np.where(est_label, 1, fund['IsEstimate'])
+fund['FiscalPeriod'] = fp_.str.replace('(E)', '', regex=False).str.strip()
 fund = fund[fund['Code'].isin(R.columns)]
 fund['Date'] = pd.to_datetime(fund['Date'])
 first_seen = fund.groupby('Code')['Date'].min()
@@ -324,7 +332,7 @@ rep.to_csv(f'{a.out}/q2_report_check.csv', index=False, encoding='utf-8-sig')
 lag = ev_all['lag_days']
 summary = {
     'n_events_found': n_found, 'n_events_used': len(ev), 'n_stocks': int(ev['code'].nunique()),
-    'excluded': dropped, 'holiday_dates_dropped': len(holiday),
+    'excluded': dropped, 'holiday_dates_dropped': len(holiday), 'estimate_label_rows_fixed': n_label_fixed,
     'n_by_group': {k: int(len(v)) for k, v in G.items()},
     'lag_days_median': {'all': float(lag.median()), 'q1_q3': float(lag[~ev_all['is_q4']].median()), 'q4': float(lag[ev_all['is_q4']].median())},
     'lag_days_p10_p90': [float(lag.quantile(.1)), float(lag.quantile(.9))],

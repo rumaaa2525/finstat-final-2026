@@ -42,6 +42,7 @@
                     그룹 수익률은 중앙값을 기본으로 본다 (몇 종목의 급등이 평균을 끌기 때문).
 """
 import argparse
+import html
 import json
 import os
 
@@ -141,6 +142,12 @@ fund = pd.read_csv(a.fund, usecols=['Date', 'Code', 'PeriodType', 'FiscalPeriod'
                                     'revenue', 'op_profit'],
                    dtype={'Code': str, 'FiscalPeriod': str, 'Date': str})
 fund['Code'] = fund['Code'].str.zfill(6)
+# 2025년 중반부터 표의 '(E)' 가 '&#40;E&#41;' 로 저장돼 추출 때 확정치(IsEstimate=0)로 잘못 읽혔다. 여기서 바로잡는다.
+fp_ = fund['FiscalPeriod'].astype(str).map(html.unescape)
+est_label = fp_.str.contains('(E)', regex=False)
+n_label_fixed = int((est_label & (fund['IsEstimate'] == 0)).sum())
+fund['IsEstimate'] = np.where(est_label, 1, fund['IsEstimate'])
+fund['FiscalPeriod'] = fp_.str.replace('(E)', '', regex=False).str.strip()
 fund = fund[fund['Code'].isin(stock.index) & (fund['PeriodType'] == 'Y') & (fund['IsEstimate'] == 0)
             & (fund['Date'] <= a.end_archive)].copy()
 fund['FY'] = fund['FiscalPeriod'].str[:4]
@@ -262,6 +269,7 @@ dropped_reasons = {k: len(v) for k, v in dropped_reasons.items()}
 
 pcb_rows = d[d['pcb']].sort_values('cumret', ascending=False)
 summary = {
+    'estimate_label_rows_fixed': n_label_fixed,
     'sector': a.sector, 'period': f'{pd.Timestamp(days[0]).date()} ~ {pd.Timestamp(days[-1]).date()}',
     'n_sector_stocks_in_period': int(n_sector_all),
     'n_full_period': int(n_price),
