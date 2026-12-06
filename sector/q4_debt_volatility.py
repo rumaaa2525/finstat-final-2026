@@ -440,15 +440,13 @@ cuts = use.groupby('grp', observed=True)['debt'].agg(['min', 'max'])
 for gname, g_ in use.groupby('grp', observed=True):
     med = g_['vol'].median()
     ax.hlines(med, g_['debt'].min(), g_['debt'].max(), color=GC[str(gname)], lw=3, alpha=.9)
-    ax.text(g_['debt'].min(), med, f"{gname} {med:.0f}% ", ha='right', va='center',
-            fontsize=8.5, color=GC[str(gname)], fontweight='bold', bbox=dict(boxstyle='round,pad=.15', fc='white', ec='none', alpha=.85))
 ax.set_xscale('log')
 ax.set_xlabel(f'부채비율 (%, FY{a.base_fy} 확정치, 로그축)')
 ax.set_ylabel('하루 수익률 변동성 (연율 %)')
 r0 = rel['vol']
 ax.set_title('① 부채비율이 높은 종목이 더 크게 흔들렸나', loc='left', fontsize=13, fontweight='bold', color=INK, pad=20)
 ax.text(0, 1.01, f"종목 {r0['n']}개 · 순위상관 {r0['rho']:+.2f} ({fp(r0['p'])}) · 시가총액 통제 {rel['vol_size_ctrl']['rho']:+.2f} · "
-        f"가로 막대 = 3분위 변동성 중앙값", transform=ax.transAxes, fontsize=9, color=SUB)
+        f"가로 막대 = 3분위 변동성 중앙값 (" + " / ".join(f"{g} {v:.0f}%" for g, v in use.groupby('grp', observed=True)['vol'].median().items()) + ")", transform=ax.transAxes, fontsize=9, color=SUB)
 
 # ② 급락일 vs 보통날 (3분위)
 ax = axs[1]
