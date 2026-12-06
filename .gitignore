@@ -12,3 +12,7 @@ __pycache__/
 
 # 분석 결과 표는 저장소에 올린다
 !tables/**/*.csv
+# 2차 발표 설정 파일(종목 목록)은 저장소에 올린다
+!sector/*.csv
+!data/sector/*.csv
+!data/sector/*.csv.gz

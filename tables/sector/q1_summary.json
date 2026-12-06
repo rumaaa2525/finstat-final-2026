@@ -1,0 +1,88 @@
+{
+ "estimate_label_rows_fixed": 12238,
+ "sector": "전자장비와기기",
+ "period": "2024-04-15 ~ 2026-12-03",
+ "n_sector_stocks_in_period": 98,
+ "n_full_period": 87,
+ "dropped_not_full_period": {
+  "시작 뒤 상장·관측 시작": 8,
+  "9/2 뒤 잇지 못함 (no_api)": 3
+ },
+ "n_with_opm": 87,
+ "dropped_no_financials": [],
+ "opm_base_median": 3.21,
+ "spearman_level (rho, p, n)": [
+  0.134,
+  0.2169,
+  87
+ ],
+ "spearman_change (rho, p, n)": [
+  0.249,
+  0.0227,
+  87
+ ],
+ "spearman_end_opm (rho, p, n)": [
+  0.47,
+  0.0,
+  87
+ ],
+ "pearson_level_reference": 0.056,
+ "median_ret_orig_high": -38.9,
+ "median_ret_opm_rose": -39.1,
+ "median_ret_high_and_fell (only orig high)": [
+  -47.5,
+  30
+ ],
+ "median_ret_low_and_rose (only rose)": [
+  -42.5,
+  24
+ ],
+ "median_ret_all": -41.5,
+ "pcb": [
+  {
+   "name": "코리아써키트",
+   "opm_base": -2.4,
+   "opm_end": 3.6,
+   "cumret": 394.3,
+   "cumret_archive": 245.4,
+   "rank_ret": 3
+  },
+  {
+   "name": "심텍",
+   "opm_base": -8.5,
+   "opm_end": 0.8,
+   "cumret": 307.5,
+   "cumret_archive": 303.9,
+   "rank_ret": 4
+  },
+  {
+   "name": "대덕전자",
+   "opm_base": 2.6,
+   "opm_end": 4.6,
+   "cumret": 274.1,
+   "cumret_archive": 348.1,
+   "rank_ret": 7
+  },
+  {
+   "name": "비에이치",
+   "opm_base": 5.3,
+   "opm_end": 3.0,
+   "cumret": 3.2,
+   "cumret_archive": 21.3,
+   "rank_ret": 25
+  }
+ ],
+ "pcb_missing": [],
+ "spearman_level_end_archive (rho, p, n)": [
+  0.125,
+  0.2491,
+  87
+ ],
+ "spearman_change_end_archive (rho, p, n)": [
+  0.227,
+  0.0361,
+  87
+ ],
+ "median_ret_all_end_archive": -35.0,
+ "n_jump_days_checked": 232
+}

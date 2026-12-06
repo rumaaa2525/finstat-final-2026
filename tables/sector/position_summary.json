@@ -1,0 +1,60 @@
+{
+  "period_1st": "2024-04-15 ~ 2026-09-02",
+  "n_sectors": 56,
+  "total_vw_pct": 234.7,
+  "rank_vw": 4,
+  "total_ew_pct": -4.57,
+  "rank_ew": 26,
+  "sector_ew_median_pct": -5.9,
+  "sector_vw_median_pct": 7.3,
+  "kospi_total_pct": 150.9,
+  "kosdaq_total_pct": -2.9,
+  "share_start_pct": 1.57,
+  "share_end_pct": 2.57,
+  "share_rank": "15 → 6 (/78)",
+  "blocks_top5_vw": 2,
+  "blocks_bottom5_vw": 2,
+  "blocks_top5_ew": 0,
+  "blocks_bottom5_ew": 0,
+  "beta_vw": 1.13,
+  "corr_vw": 0.8,
+  "beta_ew": 0.6,
+  "corr_ew": 0.74,
+  "beta_vw_after_9_2": 1.45,
+  "corr_vw_after_9_2": 0.88,
+  "beta_days": 542,
+  "cum_to_9_2_pct": {
+    "sector_vw": 238.9,
+    "sector_ew": -4.2,
+    "KOSPI": 145.8,
+    "KOSDAQ": -5.7
+  },
+  "cum_to_end_pct": {
+    "sector_vw": 168.9,
+    "sector_ew": -7.0,
+    "KOSPI": 106.6,
+    "KOSDAQ": -11.3
+  },
+  "ret_9_2_to_end_pct": {
+    "sector_vw": -20.7,
+    "sector_ew": -2.9,
+    "KOSPI": -15.9,
+    "KOSDAQ": -6.0
+  },
+  "sector_vw_peak": {
+    "date": "2026-06-19",
+    "cum_pct": 437.6
+  },
+  "n_stocks_after_9_2": 95,
+  "splice_check": {
+    "days": 163,
+    "corr_vw": 1.0,
+    "corr_ew": 0.9997,
+    "median_abs_diff_vw_pctp": 0.033,
+    "median_abs_diff_ew_pctp": 0.033,
+    "cum_vw_1st_pct": 105.1,
+    "cum_vw_api_pct": 102.5,
+    "cum_ew_1st_pct": 13.5,
+    "cum_ew_api_pct": 14.6
+  }
+}

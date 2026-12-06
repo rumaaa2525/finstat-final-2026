@@ -1,0 +1,588 @@
+{
+  "n_events_found": 963,
+  "n_events_used": 781,
+  "n_stocks": 98,
+  "excluded": {
+    "창 안에 거래 없는 날": 155,
+    "분기 말 후 120일 넘게 지나 나타난 옛 분기 (발표가 아님)": 17,
+    "창이 기간 밖": 6,
+    "창 안에 8일 넘는 수집 공백": 4
+  },
+  "holiday_dates_dropped": 40,
+  "estimate_label_rows_fixed": 12238,
+  "n_by_group": {
+    "all": 781,
+    "beat": 68,
+    "miss": 122,
+    "no_est": 589,
+    "big_beat": 47,
+    "big_miss": 102
+  },
+  "lag_days_median": {
+    "all": 58.0,
+    "q1_q3": 57.0,
+    "q4": 85.0
+  },
+  "lag_days_p10_p90": [
+    50.0,
+    86.0
+  ],
+  "n_old_period": 17,
+  "share_lag_over_45": 96.0,
+  "reaction_end_day": {
+    "all": 0,
+    "beat": 0,
+    "miss": 0,
+    "no_est": 0,
+    "big_beat": 0,
+    "big_miss": 0
+  },
+  "ar0_pct": {
+    "all": -0.18,
+    "beat": 0.99,
+    "miss": -0.02,
+    "no_est": -0.34,
+    "big_beat": 0.68,
+    "big_miss": -0.13
+  },
+  "car_pre_pct": {
+    "all": 0.36,
+    "beat": 5.65,
+    "miss": -1.14,
+    "no_est": -0.05,
+    "big_beat": 3.72,
+    "big_miss": -1.82
+  },
+  "car_post_pct": {
+    "all": -0.19,
+    "beat": 2.69,
+    "miss": -0.17,
+    "no_est": -0.5,
+    "big_beat": 3.0,
+    "big_miss": -1.07
+  },
+  "sig_days_after_0": {
+    "all": [],
+    "beat": [],
+    "miss": [],
+    "no_est": [
+      0
+    ],
+    "big_beat": [],
+    "big_miss": []
+  },
+  "beat_minus_miss_post": [
+    2.86,
+    0.1099
+  ],
+  "beat_minus_miss_pre": [
+    6.79,
+    0.0001
+  ],
+  "beat_minus_miss_ar0": [
+    1.02,
+    0.0589
+  ],
+  "pcb_events": [
+    {
+      "name": "코리아써키트",
+      "period": "2024.03",
+      "ann_date": "2024-05-27",
+      "lag_days": 57,
+      "surprise": -810.0,
+      "car_pre": -6.2,
+      "car_post": -4.7
+    },
+    {
+      "name": "코리아써키트",
+      "period": "2024.06",
+      "ann_date": "2024-08-21",
+      "lag_days": 52,
+      "surprise": -130.0,
+      "car_pre": 2.4,
+      "car_post": -7.1
+    },
+    {
+      "name": "코리아써키트",
+      "period": "2024.09",
+      "ann_date": "2024-11-19",
+      "lag_days": 50,
+      "surprise": -274.5,
+      "car_pre": -9.5,
+      "car_post": 2.1
+    },
+    {
+      "name": "코리아써키트",
+      "period": "2024.12",
+      "ann_date": "2025-03-27",
+      "lag_days": 86,
+      "surprise": -54.7,
+      "car_pre": 5.2,
+      "car_post": -16.1
+    },
+    {
+      "name": "코리아써키트",
+      "period": "2025.03",
+      "ann_date": "2025-05-23",
+      "lag_days": 53,
+      "surprise": -111.7,
+      "car_pre": -3.4,
+      "car_post": 8.5
+    },
+    {
+      "name": "코리아써키트",
+      "period": "2025.06",
+      "ann_date": "2025-08-20",
+      "lag_days": 51,
+      "surprise": -27.1,
+      "car_pre": 2.3,
+      "car_post": 3.7
+    },
+    {
+      "name": "코리아써키트",
+      "period": "2025.09",
+      "ann_date": "2025-11-21",
+      "lag_days": 52,
+      "surprise": 25.5,
+      "car_pre": 35.5,
+      "car_post": 25.2
+    },
+    {
+      "name": "코리아써키트",
+      "period": "2025.12",
+      "ann_date": "2026-03-30",
+      "lag_days": 89,
+      "surprise": -2.4,
+      "car_pre": 51.4,
+      "car_post": -9.5
+    },
+    {
+      "name": "코리아써키트",
+      "period": "2026.03",
+      "ann_date": "2026-05-25",
+      "lag_days": 55,
+      "surprise": -9.0,
+      "car_pre": 4.3,
+      "car_post": 47.8
+    },
+    {
+      "name": "코리아써키트",
+      "period": "2026.06",
+      "ann_date": "2026-08-21",
+      "lag_days": 52,
+      "surprise": -35.9,
+      "car_pre": 10.5,
+      "car_post": -17.7
+    },
+    {
+      "name": "비에이치",
+      "period": "2024.03",
+      "ann_date": "2024-05-27",
+      "lag_days": 57,
+      "surprise": 1.2,
+      "car_pre": 7.6,
+      "car_post": -12.3
+    },
+    {
+      "name": "비에이치",
+      "period": "2024.06",
+      "ann_date": "2024-08-23",
+      "lag_days": 54,
+      "surprise": 39.7,
+      "car_pre": -4.7,
+      "car_post": 5.1
+    },
+    {
+      "name": "비에이치",
+      "period": "2024.09",
+      "ann_date": "2024-11-25",
+      "lag_days": 56,
+      "surprise": -15.4,
+      "car_pre": 7.5,
+      "car_post": 1.8
+    },
+    {
+      "name": "비에이치",
+      "period": "2024.12",
+      "ann_date": "2025-04-01",
+      "lag_days": 91,
+      "surprise": -132.3,
+      "car_pre": -0.5,
+      "car_post": -9.2
+    },
+    {
+      "name": "비에이치",
+      "period": "2025.03",
+      "ann_date": "2025-05-23",
+      "lag_days": 53,
+      "surprise": -1116.0,
+      "car_pre": 0.3,
+      "car_post": -5.9
+    },
+    {
+      "name": "비에이치",
+      "period": "2025.06",
+      "ann_date": "2025-08-19",
+      "lag_days": 50,
+      "surprise": 22.1,
+      "car_pre": 17.0,
+      "car_post": 11.1
+    },
+    {
+      "name": "비에이치",
+      "period": "2025.09",
+      "ann_date": "2025-11-20",
+      "lag_days": 51,
+      "surprise": -32.0,
+      "car_pre": -4.6,
+      "car_post": 10.6
+    },
+    {
+      "name": "비에이치",
+      "period": "2025.12",
+      "ann_date": "2026-04-03",
+      "lag_days": 93,
+      "surprise": 5.9,
+      "car_pre": 10.3,
+      "car_post": 25.9
+    },
+    {
+      "name": "비에이치",
+      "period": "2026.03",
+      "ann_date": "2026-05-22",
+      "lag_days": 52,
+      "surprise": 55.1,
+      "car_pre": 20.0,
+      "car_post": -11.6
+    },
+    {
+      "name": "비에이치",
+      "period": "2026.06",
+      "ann_date": "2026-08-21",
+      "lag_days": 52,
+      "surprise": -41.0,
+      "car_pre": 15.2,
+      "car_post": 28.7
+    },
+    {
+      "name": "심텍",
+      "period": "2024.03",
+      "ann_date": "2024-05-23",
+      "lag_days": 53,
+      "surprise": 3.9,
+      "car_pre": 4.9,
+      "car_post": -2.7
+    },
+    {
+      "name": "심텍",
+      "period": "2024.06",
+      "ann_date": "2024-08-21",
+      "lag_days": 52,
+      "surprise": -35.7,
+      "car_pre": -15.8,
+      "car_post": -18.7
+    },
+    {
+      "name": "심텍",
+      "period": "2024.12",
+      "ann_date": "2025-03-21",
+      "lag_days": 80,
+      "surprise": 10.0,
+      "car_pre": 17.6,
+      "car_post": -12.5
+    },
+    {
+      "name": "심텍",
+      "period": "2025.03",
+      "ann_date": "2025-05-23",
+      "lag_days": 53,
+      "surprise": 30.3,
+      "car_pre": -6.2,
+      "car_post": 33.7
+    },
+    {
+      "name": "심텍",
+      "period": "2025.06",
+      "ann_date": "2025-08-19",
+      "lag_days": 50,
+      "surprise": 323.1,
+      "car_pre": 11.9,
+      "car_post": 2.7
+    },
+    {
+      "name": "심텍",
+      "period": "2025.09",
+      "ann_date": "2025-11-19",
+      "lag_days": 50,
+      "surprise": -43.6,
+      "car_pre": -8.5,
+      "car_post": 0.6
+    },
+    {
+      "name": "심텍",
+      "period": "2025.12",
+      "ann_date": "2026-03-23",
+      "lag_days": 82,
+      "surprise": -29.9,
+      "car_pre": 6.5,
+      "car_post": -8.7
+    },
+    {
+      "name": "심텍",
+      "period": "2026.03",
+      "ann_date": "2026-05-21",
+      "lag_days": 51,
+      "surprise": 69.1,
+      "car_pre": 23.7,
+      "car_post": 23.4
+    },
+    {
+      "name": "심텍",
+      "period": "2026.06",
+      "ann_date": "2026-08-20",
+      "lag_days": 51,
+      "surprise": 33.0,
+      "car_pre": 9.1,
+      "car_post": 9.8
+    },
+    {
+      "name": "대덕전자",
+      "period": "2024.03",
+      "ann_date": "2024-05-27",
+      "lag_days": 57,
+      "surprise": -133.0,
+      "car_pre": 2.2,
+      "car_post": -7.1
+    },
+    {
+      "name": "대덕전자",
+      "period": "2024.06",
+      "ann_date": "2024-08-15",
+      "lag_days": 46,
+      "surprise": 38.0,
+      "car_pre": -1.7,
+      "car_post": -6.0
+    },
+    {
+      "name": "대덕전자",
+      "period": "2024.09",
+      "ann_date": "2024-11-18",
+      "lag_days": 49,
+      "surprise": -20.7,
+      "car_pre": 2.0,
+      "car_post": -9.3
+    },
+    {
+      "name": "대덕전자",
+      "period": "2024.12",
+      "ann_date": "2025-03-21",
+      "lag_days": 80,
+      "surprise": -207.1,
+      "car_pre": 5.0,
+      "car_post": -13.5
+    },
+    {
+      "name": "대덕전자",
+      "period": "2025.03",
+      "ann_date": "2025-05-23",
+      "lag_days": 53,
+      "surprise": -63.2,
+      "car_pre": -1.7,
+      "car_post": 6.7
+    },
+    {
+      "name": "대덕전자",
+      "period": "2025.06",
+      "ann_date": "2025-08-19",
+      "lag_days": 50,
+      "surprise": -66.1,
+      "car_pre": -1.2,
+      "car_post": 5.2
+    },
+    {
+      "name": "대덕전자",
+      "period": "2025.09",
+      "ann_date": "2025-11-19",
+      "lag_days": 50,
+      "surprise": 44.4,
+      "car_pre": 30.2,
+      "car_post": -5.8
+    },
+    {
+      "name": "대덕전자",
+      "period": "2025.12",
+      "ann_date": "2026-03-23",
+      "lag_days": 82,
+      "surprise": 6.6,
+      "car_pre": 19.9,
+      "car_post": 2.4
+    },
+    {
+      "name": "대덕전자",
+      "period": "2026.03",
+      "ann_date": "2026-05-21",
+      "lag_days": 51,
+      "surprise": 17.7,
+      "car_pre": 18.8,
+      "car_post": 25.7
+    },
+    {
+      "name": "대덕전자",
+      "period": "2026.06",
+      "ann_date": "2026-08-20",
+      "lag_days": 51,
+      "surprise": 9.8,
+      "car_pre": 11.7,
+      "car_post": -9.9
+    }
+  ],
+  "report_check": [
+    {
+      "report_id": "S1",
+      "broker": "SK증권",
+      "published": "2026-01-19",
+      "code": "007810",
+      "name": "코리아써키트",
+      "period": "2025.12",
+      "report_op": 393,
+      "report_cons": NaN,
+      "report_says": "4Q25 연결 영업이익 393억 전망",
+      "note": "발표 전 전망(preview). 단위 억원",
+      "ann_date": "2026-03-30",
+      "lag_days": 89,
+      "op_est_table": 370.0,
+      "op_act_table": 361.0,
+      "report_err_pct": -8.1,
+      "beat_table_est": false,
+      "days_report_minus_table": -70,
+      "car_post": -9.45,
+      "car_pre": 51.4
+    },
+    {
+      "report_id": "S2",
+      "broker": "교보증권",
+      "published": "2026-04-30",
+      "code": "353200",
+      "name": "대덕전자",
+      "period": "2026.03",
+      "report_op": 513,
+      "report_cons": NaN,
+      "report_says": "1Q26 Review: 영업이익 513억(잠정)",
+      "note": "잠정실적 발표 직후 보고서. 실적 표가 바뀐 날과 견준다",
+      "ann_date": "2026-05-21",
+      "lag_days": 51,
+      "op_est_table": 436.0,
+      "op_act_table": 513.0,
+      "report_err_pct": 0.0,
+      "beat_table_est": true,
+      "days_report_minus_table": -21,
+      "car_post": 25.66,
+      "car_pre": 18.85
+    },
+    {
+      "report_id": "I2",
+      "broker": "대신증권",
+      "published": "2026-06-18",
+      "code": "090460",
+      "name": "비에이치",
+      "period": "2026.06",
+      "report_op": 151,
+      "report_cons": NaN,
+      "report_says": "2Q26 영업이익 컨센서스 11.9% 상회 전망",
+      "note": "표 1 (십억원 → 억원)",
+      "ann_date": "2026-08-21",
+      "lag_days": 52,
+      "op_est_table": 134.0,
+      "op_act_table": 79.0,
+      "report_err_pct": -47.7,
+      "beat_table_est": false,
+      "days_report_minus_table": -64,
+      "car_post": 28.71,
+      "car_pre": 15.18
+    },
+    {
+      "report_id": "I2",
+      "broker": "대신증권",
+      "published": "2026-06-18",
+      "code": "222800",
+      "name": "심텍",
+      "period": "2026.06",
+      "report_op": 465,
+      "report_cons": 426.0,
+      "report_says": "2Q26 영업이익 465억으로 컨센서스(426억) 상회 전망",
+      "note": "표 1",
+      "ann_date": "2026-08-20",
+      "lag_days": 51,
+      "op_est_table": 473.0,
+      "op_act_table": 629.0,
+      "report_err_pct": 35.3,
+      "beat_table_est": true,
+      "days_report_minus_table": -63,
+      "car_post": 9.77,
+      "car_pre": 9.06
+    },
+    {
+      "report_id": "I2",
+      "broker": "대신증권",
+      "published": "2026-06-18",
+      "code": "353200",
+      "name": "대덕전자",
+      "period": "2026.06",
+      "report_op": 584,
+      "report_cons": NaN,
+      "report_says": "2Q26 영업이익 584억 전망",
+      "note": "표 1",
+      "ann_date": "2026-08-20",
+      "lag_days": 51,
+      "op_est_table": 640.0,
+      "op_act_table": 703.0,
+      "report_err_pct": 20.4,
+      "beat_table_est": true,
+      "days_report_minus_table": -63,
+      "car_post": -9.92,
+      "car_pre": 11.75
+    },
+    {
+      "report_id": "I2",
+      "broker": "대신증권",
+      "published": "2026-06-18",
+      "code": "007810",
+      "name": "코리아써키트",
+      "period": "2026.06",
+      "report_op": 243,
+      "report_cons": NaN,
+      "report_says": "2Q26 영업이익 243억 전망",
+      "note": "표 1",
+      "ann_date": "2026-08-21",
+      "lag_days": 52,
+      "op_est_table": 301.0,
+      "op_act_table": 193.0,
+      "report_err_pct": -20.6,
+      "beat_table_est": false,
+      "days_report_minus_table": -64,
+      "car_post": -17.7,
+      "car_pre": 10.45
+    },
+    {
+      "report_id": "I2",
+      "broker": "대신증권",
+      "published": "2026-06-18",
+      "code": "051370",
+      "name": "인터플렉스",
+      "period": "2026.06",
+      "report_op": -16,
+      "report_cons": NaN,
+      "report_says": "2Q26 영업적자 전환 전망",
+      "note": "표 1",
+      "ann_date": "2026-08-26",
+      "lag_days": 57,
+      "op_est_table": 3.0,
+      "op_act_table": -52.0,
+      "report_err_pct": -225.0,
+      "beat_table_est": false,
+      "days_report_minus_table": -69,
+      "car_post": -1.89,
+      "car_pre": -10.68
+    }
+  ]
+}
