@@ -1,61 +1,63 @@
 {
   "n_events_found": 963,
-  "n_events_used": 798,
+  "n_events_used": 781,
   "n_stocks": 98,
   "excluded": {
     "창 안에 거래 없는 날": 155,
+    "분기 말 후 120일 넘게 지나 나타난 옛 분기 (발표가 아님)": 17,
     "창이 기간 밖": 6,
     "창 안에 8일 넘는 수집 공백": 4
   },
   "holiday_dates_dropped": 40,
   "estimate_label_rows_fixed": 352096,
   "n_by_group": {
-    "all": 798,
+    "all": 781,
     "beat": 68,
     "miss": 122,
-    "no_est": 606,
+    "no_est": 589,
     "big_beat": 47,
     "big_miss": 102
   },
   "lag_days_median": {
     "all": 58.0,
     "q1_q3": 57.0,
-    "q4": 86.0
+    "q4": 85.0
   },
   "lag_days_p10_p90": [
     50.0,
-    89.0
+    86.0
   ],
-  "share_lag_over_45": 96.1,
+  "n_old_period": 17,
+  "share_lag_over_45": 96.0,
   "reaction_end_day": {
     "all": 0,
     "beat": 0,
     "miss": 0,
-    "no_est": 4,
+    "no_est": 0,
     "big_beat": 0,
     "big_miss": 0
   },
   "ar0_pct": {
-    "all": -0.19,
+    "all": -0.18,
     "beat": 0.99,
     "miss": -0.02,
-    "no_est": -0.36,
+    "no_est": -0.34,
     "big_beat": 0.68,
     "big_miss": -0.13
   },
   "car_pre_pct": {
-    "all": 0.23,
+    "all": 0.36,
     "beat": 5.65,
     "miss": -1.14,
-    "no_est": -0.21,
+    "no_est": -0.05,
     "big_beat": 3.72,
     "big_miss": -1.82
   },
   "car_post_pct": {
-    "all": -0.09,
+    "all": -0.19,
     "beat": 2.69,
     "miss": -0.17,
-    "no_est": -0.36,
+    "no_est": -0.5,
     "big_beat": 3.0,
     "big_miss": -1.07
   },
@@ -64,23 +66,22 @@
     "beat": [],
     "miss": [],
     "no_est": [
-      0,
-      4
+      0
     ],
     "big_beat": [],
     "big_miss": []
   },
   "beat_minus_miss_post": [
     2.86,
-    0.1113
+    0.1099
   ],
   "beat_minus_miss_pre": [
     6.79,
-    0.0002
+    0.0001
   ],
   "beat_minus_miss_ar0": [
     1.02,
-    0.0609
+    0.0589
   ],
   "pcb_events": [
     {
