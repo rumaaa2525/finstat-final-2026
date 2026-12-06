@@ -174,8 +174,8 @@ d['change'] = np.where(d['opm_chg'] > 0, '상승', '하락')
 def spearman(x, y):
     m = x.notna() & y.notna()
     x, y = x[m].rank().to_numpy(), y[m].rank().to_numpy()
-    if len(x) < 4:
-        return np.nan, np.nan, len(x)
+    if len(x) < 5:      # 4개 이하로 낸 순위상관은 의미가 없어 비운다
+        return None, None, int(len(x))
     rho = np.corrcoef(x, y)[0, 1]
     perm = np.array([np.corrcoef(x, rng.permutation(y))[0, 1] for _ in range(a.n_perm)])
     pval = (np.sum(np.abs(perm) >= abs(rho)) + 1) / (a.n_perm + 1)
@@ -233,7 +233,7 @@ add('시작 시총 상위 절반만: 변화폭', big['opm_chg'], big['cumret'])
 add('종료일을 9/2로 (아카이브만, 같은 종목): 이익률', d['opm_base'], d['cumret_archive'], '1차와 같은 기간')
 add('종료일을 9/2로 (아카이브만, 같은 종목): 변화폭', d['opm_chg'], d['cumret_archive'])
 pcb_only = d[d['pcb']]
-add('PCB 종목만: 이익률', pcb_only['opm_base'], pcb_only['cumret'], '4개라 순위상관을 계산하지 않음(n<4 일 때 비움)')
+add('PCB 종목만: 이익률', pcb_only['opm_base'], pcb_only['cumret'], '5개 미만이라 순위상관을 계산하지 않음')
 
 sens = pd.DataFrame(sens)
 sens.to_csv(f'{a.out}/q1_sensitivity.csv', index=False, encoding='utf-8-sig')
@@ -308,22 +308,40 @@ def scatter(ax, xcol, xlabel, rho, rho_alt):
                    edgecolors='white', linewidths=.6, zorder=z)
         for side, mk in [(d[xcol] < -CLIP, '<'), (d[xcol] > CLIP, '>')]:
             ax.scatter(x[m & side], yv[m & side], s=60, c=color, marker=mk, zorder=z)
-    for c_, r in d[d['pcb']].iterrows():
-        ax.annotate(r['name'], (x[c_], yv[c_]), xytext=(6, 4), textcoords='offset points',
-                    fontsize=10, color=BLUE, fontweight='bold')
-    top = d[~d['pcb']].nlargest(3, 'cumret')
-    for c_, r in top.iterrows():
-        ax.annotate(r['name'], (x[c_], yv[c_]), xytext=(6, 4), textcoords='offset points',
-                    fontsize=8, color='#4E5968')
     ax.axhline(1, color=GREY, lw=.8)
     ax.axvline(0, color=GREY, lw=.8)
     # 세로축: 1원이 몇 원이 됐나(배수)를 로그 눈금으로. -50% 와 +100% 가 같은 거리에 놓인다.
     ax.set_yscale('log')
     lo_, hi_ = yv.min(), yv.max()
-    ticks = [t for t in [-90, -75, -50, 0, 100, 300, 900, 2900] if lo_ / 1.3 <= 1 + t / 100 <= hi_ * 1.3]
+    ax.set_ylim(lo_ / 1.25, hi_ * 1.4)
+    ticks = [t for t in [-95, -90, -75, -50, 0, 100, 300, 900, 1900, 4900]
+             if lo_ / 1.25 <= 1 + t / 100 <= hi_ * 1.4]
     ax.set_yticks([1 + t / 100 for t in ticks])
     ax.set_yticklabels([f'{t:+d}%' if t else '0%' for t in ticks])
     ax.minorticks_off()
+    # 이름표: PCB 4종목과 그 밖의 수익률 상위 3종목. 이미 놓인 이름표와 겹치지 않는 자리를 차례로 고른다.
+    ax.figure.canvas.draw()
+    placed = []
+    labels = [(c_, BLUE, 10, 'bold') for c_ in d[d['pcb']].sort_values('cumret', ascending=False).index]
+    labels += [(c_, '#4E5968', 8, 'normal') for c_ in d[~d['pcb']].nlargest(3, 'cumret').index]
+    pt = ax.figure.dpi / 72
+    for c_, *_ in labels:      # 이름표를 붙일 점 자체도 가리지 않도록 장애물로 넣는다
+        qx, qy = ax.transData.transform((x[c_], yv[c_]))
+        placed.append((qx - 7 * pt, qy - 7 * pt, qx + 7 * pt, qy + 7 * pt))
+    for c_, color, fs, fw in labels:
+        px_, py_ = ax.transData.transform((x[c_], yv[c_]))
+        w, h = len(d.loc[c_, 'name']) * fs * pt * 1.05 + 4 * pt, fs * pt * 1.4
+        for dx, dy in [(8, 2), (8, -14), (8, 16), (-8, 2), (-8, -14), (-8, 16), (8, 30), (8, -28),
+                       (-8, 30), (-8, -28), (30, 2), (-30, 2)]:
+            x0 = px_ + dx * pt - (w if dx < 0 else 0)
+            y0 = py_ + dy * pt
+            box = (x0, y0, x0 + w, y0 + h)
+            if not any(box[0] < b[2] and b[0] < box[2] and box[1] < b[3] and b[1] < box[3] for b in placed):
+                break
+        placed.append(box)
+        ax.annotate(d.loc[c_, 'name'], (x[c_], yv[c_]), xytext=(dx, dy), textcoords='offset points',
+                    ha='right' if dx < 0 else 'left', fontsize=fs, color=color, fontweight=fw,
+                    arrowprops=dict(arrowstyle='-', color=color, lw=.5) if abs(dy) > 10 else None)
     ax.set_xlabel(xlabel)
     ax.set_ylabel('누적 수익률 (로그 눈금)')
     ax.set_title(f'ρ = {rho[0]}  (p = {rho[1]}, n = {rho[2]})   ·   9/2까지로 끊으면 ρ = {rho_alt[0]}',
