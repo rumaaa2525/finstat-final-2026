@@ -180,9 +180,12 @@ B = B.reindex(B.index.union(dates)).ffill().reindex(dates).reindex(columns=C.col
 P_ = P_.reindex(P_.index.union(dates)).ffill().reindex(dates).reindex(columns=C.columns)
 PBR = C / B.where(B > 0)
 
-share_daily = (PBR < 1).sum(axis=1) / PBR.notna().sum(axis=1) * 100
+n_daily = PBR.notna().sum(axis=1)
+full_day = n_daily >= 0.8 * n_daily.median()          # 아카이브에 일부 종목만 저장된 날(예: 2024-09-04, 11-21, 11-22)은 비중이 튀므로 뺀다
+share_daily = ((PBR < 1).sum(axis=1) / n_daily * 100)[full_day]
+arch_daily = arch_daily[arch_daily.index.isin(share_daily.index)]
 pd.DataFrame({'share_own': share_daily.round(2), 'share_archive': arch_daily.reindex(dates).round(2),
-              'n_own': PBR.notna().sum(axis=1)}).to_csv(f'{a.out}/q5_daily_share.csv', index_label='date', encoding='utf-8-sig')
+              'n_own': n_daily, 'full_day': full_day}).to_csv(f'{a.out}/q5_daily_share.csv', index_label='date', encoding='utf-8-sig')
 
 
 def snap_value(df, win, first=True):
@@ -410,6 +413,7 @@ summary = {
     'sector_low_n': base['n_low'], 'sector_low_share': base['share_low'], 'sector_median_pbr_start': round(float(st['pbr_start'].median()), 2),
     'market_low_share': round(mkt_share, 1), 'market_n': int(len(mk)),
     'sector_rank_low_share': int(sec_row['rank']) if sec_row is not None else None, 'n_sectors_ranked': int(len(mkt_tab)),
+    'n_partial_days_dropped': int((~full_day).sum()),
     'share_low_end': round(float(share_daily.iloc[-1]), 1), 'share_low_min': round(float(share_daily.min()), 1),
     'share_low_min_date': str(share_daily.idxmin().date()), 'share_low_max': round(float(share_daily.max()), 1),
     'share_low_max_date': str(share_daily.idxmax().date()),
@@ -482,7 +486,7 @@ ax.set_yticks([.1, .2, .5, 1, 2, 3, 5, 10, 20])
 ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f'{(v - 1) * 100:+.0f}%'))
 ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
 lo_y = min(1 + st['cumret'].min() / 100, .9) if st['cumret'].notna().any() else .5
-ax.set_ylim(max(.05, lo_y * .8), (1 + st['cumret'].max() / 100) * 1.3 if st['cumret'].notna().any() else 10)
+ax.set_ylim(max(.02, lo_y * .8), (1 + st['cumret'].max() / 100) * 1.3 if st['cumret'].notna().any() else 10)
 ax.axhline(1, color=INK, lw=.8)
 ax.set_xticks(range(3))
 ax.set_xticklabels([f'저PBR · {lab}\n{len(d)}종목' if i < 2 else f'{lab}\n{len(d)}종목' for i, (lab, d, _) in enumerate(cats)])
@@ -501,7 +505,9 @@ for g, col in [('ROE 양수', BLUE), ('ROE 0 이하', RED), ('ROE 없음', ORANG
     if len(d):
         ax.scatter(d['pbr_start'], d['pbr_end'], s=46, color=col, edgecolor=INK, lw=.4, label=f'저PBR · {g} ({len(d)})', zorder=3)
 for c, r_ in st[m_ & st['pcb']].iterrows():
-    ax.annotate(r_['name'], (r_['pbr_start'], r_['pbr_end']), xytext=(5, 4), textcoords='offset points', fontsize=8.5,
+    off = {'007810': (-6, 6), '353200': (6, -12)}.get(c, (5, 4))
+    ax.annotate(r_['name'], (r_['pbr_start'], r_['pbr_end']), xytext=off, textcoords='offset points', fontsize=8.5,
+                ha='right' if off[0] < 0 else 'left',
                 color=COLORS.get(c, BLUE), fontweight='bold')
 ax.set_xscale('log')
 ax.set_yscale('log')
