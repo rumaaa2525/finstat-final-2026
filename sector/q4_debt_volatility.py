@@ -234,7 +234,10 @@ for i, e in episodes.iterrows():
 use = st[(st['n_days'] >= a.min_days) & st['debt'].notna()].copy()
 n_no_debt = int(((st['n_days'] >= a.min_days) & st['debt'].isna()).sum())
 n_short = int((st['n_days'] < a.min_days).sum())
-use['grp'] = pd.qcut(use['debt'].rank(method='first'), 3, labels=['저부채', '중간', '고부채'])
+# 3분위: 순위 r(1~n)을 floor(3r/n) 로 나눈다 (남는 종목은 고부채 쪽). pd.qcut 은 pandas 버전에 따라 경계 종목이 달라져 직접 나눈다.
+_r = use['debt'].rank(method='first')
+use['grp'] = pd.Categorical(np.array(['저부채', '중간', '고부채'])[np.minimum((3 * _r // len(use)).astype(int), 2)],
+                            categories=['저부채', '중간', '고부채'], ordered=True)
 st['grp'] = use['grp']
 
 

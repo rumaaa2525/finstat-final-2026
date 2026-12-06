@@ -53,7 +53,7 @@ def market_pbr_snapshot(cq, start, end_archive, snap=5, limit=0.305):
     a0 = pb[pb['date'].isin(first_win)].groupby('code')[['date', 'pbr']].first()
     a0.columns = ['start_date', 'pbr_start']
     a1 = pb[pb['date'].isin(last_win)].groupby('code')['pbr'].last().rename('pbr_end')
-    mk = a0.join(a1)
+    mk = a0.join(a1, how='outer')        # 시작 PBR 이 없는 종목(기간 중 상장)도 끝 PBR 은 남긴다
     mk['sec'] = secs.reindex(mk.index)
     r = cq[['code', 'date', 'ret']].copy()
     r['rc'] = r['ret'].fillna(0.0)

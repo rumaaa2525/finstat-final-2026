@@ -18,6 +18,7 @@
 추출본은 원본의 행을 고르기만 하고 값은 바꾸지 않는다. 실행 뒤 원본과 다시 읽은 추출본이 같은지 확인해 manifest 에 적는다.
 """
 import argparse
+import html
 import json
 import os
 import sys
@@ -80,18 +81,29 @@ num = [c for c in ['close', 'market_cap', 'ret', 'pbr'] if c in sec_out.columns]
 save(sec_out, EXTRACT['clean'], ['code', 'date'] + num)
 
 # 2. 시장 전체 PBR 요약 (질문 5)
-mk = market_pbr_snapshot(cq, a.start, a.end_archive)
-mk.to_csv(EXTRACT['market'], index_label='code', encoding='utf-8-sig')
-man['files'][EXTRACT['market']] = dict(rows=len(mk), size_mb=round(os.path.getsize(EXTRACT['market']) / 1e6, 2))
+mk = market_pbr_snapshot(cq, a.start, a.end_archive)          # ROE 를 붙여 아래 3에서 저장한다
 print(EXTRACT['market'], len(mk))
 del cq
 
 # 3. 실적 표의 업종 부분 (덩어리로 읽어 메모리를 아낀다)
-parts = []
+parts, roe_rows = [], []
 for ch in pd.read_csv(a.fund, dtype={'Code': str, 'FiscalPeriod': str}, chunksize=500_000, low_memory=False):
     ch['Code'] = ch['Code'].str.zfill(6)
     parts.append(ch[ch['Code'].isin(codes)])
+    # 시장 전체 종목의 연간 확정 ROE (질문 5 의 시장 비교, '(E)' 표시는 질문 2~5 와 같이 바로잡는다)
+    y = ch[(ch['PeriodType'] == 'Y') & ch['roe'].notna() & (ch['Date'].astype(str) <= a.end_archive)].copy()
+    fp_ = y['FiscalPeriod'].astype(str).map(html.unescape)
+    y = y[(y['IsEstimate'] == 0) & ~fp_.str.contains('(E)', regex=False)]
+    y['fy'] = fp_[y.index].str[:4]
+    roe_rows.append(y[y['fy'].isin(['2023', '2024', '2025'])][['Date', 'Code', 'fy', 'roe']])
 fd = pd.concat(parts, ignore_index=True)
+ry = pd.concat(roe_rows).sort_values('Date')
+for fy in ['2023', '2024', '2025']:
+    mk[f'roe_fy{fy}'] = ry[ry['fy'] == fy].groupby('Code')['roe'].last().reindex(mk.index)
+mk.to_csv(EXTRACT['market'], index_label='code', encoding='utf-8-sig')
+man['files'][EXTRACT['market']] = dict(rows=len(mk), with_start_pbr=int(mk['pbr_start'].notna().sum()),
+                                       with_roe_fy2023=int(mk['roe_fy2023'].notna().sum()),
+                                       size_mb=round(os.path.getsize(EXTRACT['market']) / 1e6, 2))
 man['fund_codes'] = int(fd['Code'].nunique())
 man['fund_codes_missing'] = sorted(codes - set(fd['Code']))
 man['fund_date_range'] = [str(fd['Date'].min()), str(fd['Date'].max())]

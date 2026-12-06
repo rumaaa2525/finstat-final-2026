@@ -102,7 +102,7 @@ fund = pd.read_csv(a.fund, usecols=['Date', 'Code', 'PeriodType', 'FiscalPeriod'
 fund['Code'] = fund['Code'].str.zfill(6)
 fp_ = fund['FiscalPeriod'].astype(str).map(html.unescape)
 est_label = fp_.str.contains('(E)', regex=False)
-n_label_fixed = int((est_label & (fund['IsEstimate'] == 0)).sum())
+fund['label_fixed'] = est_label & (fund['IsEstimate'] == 0)        # 업종 종목만 세려고 표시해 둔다 (아래 3에서 센다)
 fund['IsEstimate'] = np.where(est_label, 1, fund['IsEstimate'])
 fund['FiscalPeriod'] = fp_.str.replace('(E)', '', regex=False).str.strip()
 fund['Date'] = pd.to_datetime(fund['Date'])
@@ -127,6 +127,8 @@ cq = cq[(cq['date'] >= a.start) & (cq['date'] <= a.end_archive)]
 if cq['sec'].nunique() > 1:
     # 시장 전체 자료(1차 clean_q)가 있으면 직접 재고, 다른 사람이 쓸 수 있게 종목별 결과를 저장소에 남긴다
     mk = market_pbr_snapshot(cq, a.start, a.end_archive, a.snap, LIMIT)
+    for fy in ['2023', '2024', '2025']:
+        mk[f'roe_fy{fy}'] = roe_all[fy].reindex(mk.index)
     mk.to_csv(a.market, index_label='code', encoding='utf-8-sig')
     market_src = 'clean_q'
 else:
@@ -135,9 +137,11 @@ else:
     mk['code'] = mk['code'].str.zfill(6)
     mk = mk.set_index('code')
     market_src = a.market
-mk['roe'] = roe_all[a.base_fy].reindex(mk.index)
-a0 = mk[['start_date', 'pbr_start']]
+# 시장 전체 ROE: 저장소의 요약(업종 추출본만 있을 때)에는 열로 들어 있다
+mk['roe'] = mk[f'roe_fy{a.base_fy}'] if f'roe_fy{a.base_fy}' in mk.columns else roe_all[a.base_fy].reindex(mk.index)
+a0 = mk.loc[mk['pbr_start'].notna(), ['start_date', 'pbr_start']]
 a1 = mk['pbr_end']
+mk = mk[mk['pbr_start'].notna()]                 # 시장 비교는 시작 PBR 이 있는 종목만 (1차 Q9 과 같다)
 secs = cq.sort_values('date').groupby('code')['sec'].last()
 pb = cq[cq['pbr'].notna() & (cq['pbr'] > 0)].sort_values('date')
 arch_daily = pb[pb['code'].isin(secs[secs == a.sector].index)].groupby('date')['pbr'].apply(lambda s: (s < 1).mean() * 100)
@@ -176,6 +180,7 @@ P_ = snap.pivot(index='Date', columns='Code', values='FiscalPeriod')
 B = B.reindex(B.index.union(dates)).ffill().reindex(dates).reindex(columns=C.columns)
 P_ = P_.reindex(P_.index.union(dates)).ffill().reindex(dates).reindex(columns=C.columns)
 PBR = C / B.where(B > 0)
+n_label_fixed = int(fund.loc[fund['Code'].isin(C.columns), 'label_fixed'].sum())
 
 n_daily = PBR.notna().sum(axis=1)
 full_day = n_daily >= 0.8 * n_daily.median()          # 아카이브에 일부 종목만 저장된 날(예: 2024-09-04, 11-21, 11-22)은 비중이 튀므로 뺀다

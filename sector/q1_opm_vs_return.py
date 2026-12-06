@@ -147,7 +147,7 @@ fund['Code'] = fund['Code'].str.zfill(6)
 # 2025년 중반부터 표의 '(E)' 가 '&#40;E&#41;' 로 저장돼 추출 때 확정치(IsEstimate=0)로 잘못 읽혔다. 여기서 바로잡는다.
 fp_ = fund['FiscalPeriod'].astype(str).map(html.unescape)
 est_label = fp_.str.contains('(E)', regex=False)
-n_label_fixed = int((est_label & (fund['IsEstimate'] == 0)).sum())
+n_label_fixed = int((est_label & (fund['IsEstimate'] == 0) & fund['Code'].isin(px['code'].unique())).sum())   # 업종 종목만 센다
 fund['IsEstimate'] = np.where(est_label, 1, fund['IsEstimate'])
 fund['FiscalPeriod'] = fp_.str.replace('(E)', '', regex=False).str.strip()
 fund = fund[fund['Code'].isin(stock.index) & (fund['PeriodType'] == 'Y') & (fund['IsEstimate'] == 0)
