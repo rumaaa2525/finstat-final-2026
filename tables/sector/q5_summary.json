@@ -5,7 +5,7 @@
     "own": 89,
     "": 9
   },
-  "estimate_label_rows_fixed": 352096,
+  "estimate_label_rows_fixed": 12238,
   "start_window": [
     "2024-04-15",
     "2024-04-19"
@@ -31,6 +31,7 @@
   "sector_low_n": 32,
   "sector_low_share": 36.0,
   "sector_median_pbr_start": 1.44,
+  "market_source": "clean_q",
   "market_low_share": 47.1,
   "market_n": 2413,
   "sector_rank_low_share": 36,

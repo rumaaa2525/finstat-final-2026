@@ -31,8 +31,10 @@
       "reread_values_match": true
     },
     "data/sector/market_pbr_snapshot.csv": {
-      "rows": 2413,
-      "size_mb": 0.15
+      "rows": 2635,
+      "with_start_pbr": 2413,
+      "with_roe_fy2023": 2598,
+      "size_mb": 0.2
     },
     "data/sector/fundamentals_sector.csv.gz": {
       "rows": 128202,
