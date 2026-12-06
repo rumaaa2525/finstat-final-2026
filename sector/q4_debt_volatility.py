@@ -170,7 +170,7 @@ n_label_fixed = int((est_label & (fund['IsEstimate'] == 0)).sum())
 fund['IsEstimate'] = np.where(est_label, 1, fund['IsEstimate'])
 fund['FiscalPeriod'] = fp_.str.replace('(E)', '', regex=False).str.strip()
 fund['Date'] = pd.to_datetime(fund['Date'])
-fund = fund[(fund['Date'] <= a.end_archive) & (fund['PeriodType'] == 'Y')].sort_values('Date')
+fund = fund[(fund['Date'] <= a.end_archive) & (fund['PeriodType'] == 'Y')].sort_values(['Date', 'FiscalPeriod'], kind='mergesort')   # 같은 날이면 최근 결산기(결산월 변경 종목)
 fund['fy'] = fund['FiscalPeriod'].str[:4]
 
 

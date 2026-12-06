@@ -156,7 +156,7 @@ fund['FY'] = fund['FiscalPeriod'].str[:4]
 
 
 def opm_table(fys):
-    f = fund[fund['FY'].isin(fys)].sort_values('Date')
+    f = fund[fund['FY'].isin(fys)].sort_values(['Date', 'FiscalPeriod'], kind='mergesort')   # 같은 날이면 최근 결산기(결산월 변경 종목)
     f = f.groupby(['Code', 'FY'])[['revenue', 'op_profit']].last().reset_index()   # 정정 시 마지막 값
     f = f[(f['revenue'] > 0) & f['op_profit'].notna()]
     f['opm'] = f['op_profit'] / f['revenue'] * 100

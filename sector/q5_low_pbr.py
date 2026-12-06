@@ -114,7 +114,7 @@ def annual(col, fy, codes=None):
     f = fund[(fund['PeriodType'] == 'Y') & (fund['IsEstimate'] == 0) & (fund['fy'] == str(fy)) & fund[col].notna()]
     if codes is not None:
         f = f[f['Code'].isin(codes)]
-    return f.sort_values('Date').groupby('Code')[col].last()
+    return f.sort_values(['Date', 'FiscalPeriod'], kind='mergesort').groupby('Code')[col].last()
 
 
 roe_all = {fy: annual('roe', fy) for fy in ['2023', '2024', '2025']}

@@ -328,10 +328,10 @@
     {
       "case": "부채비율 FY2024",
       "n": 95,
-      "rho_debt_vol": 0.196,
-      "p_vol": 0.0578,
-      "rho_debt_crash_ret": -0.03,
-      "p_crash": 0.7774,
+      "rho_debt_vol": 0.197,
+      "p_vol": 0.055,
+      "rho_debt_crash_ret": -0.028,
+      "p_crash": 0.7854,
       "n_days": 603,
       "n_crash_days": 61
     },
@@ -438,10 +438,10 @@
     {
       "case": "시점별: 2025-04~2026-03 / FY2024",
       "n": 95,
-      "rho_debt_vol": 0.154,
-      "p_vol": 0.1444,
-      "rho_debt_crash_ret": -0.048,
-      "p_crash": 0.6535,
+      "rho_debt_vol": 0.156,
+      "p_vol": 0.141,
+      "rho_debt_crash_ret": -0.047,
+      "p_crash": 0.6623,
       "n_days": 210,
       "n_crash_days": 21
     },
