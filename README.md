@@ -3,7 +3,7 @@
 > 네이버 증권 종목 페이지 일별 아카이브(2024-03-27 ~ 2026-09-02)를 전수 파싱해
 > **시가총액 순위 · 업종 수익률 격차 · 업종 간 동조화 · 거래량과 가격의 선후관계**를 분석한다.
 >
-> - 1차 발표: 전체 종목 데이터 정제 + 공통 질문 4개 + 재무제표 질문 5개
+> - 1차 발표: 전체 종목 데이터 정제 + 공통 질문 4개
 > - 2차 발표: 전자장비와기기(PCB) 업종 심층 분석 및 산업·종목 보고서 비교
 
 `⬜`는 아직 채우지 못한 항목이다.
@@ -29,8 +29,6 @@
 | 고유 종목코드 | **5,760개** (ETF/ETN 1,923 · 스팩 149 · 우선주 232 포함) | `data_prep/02_parse_all.py` |
 | 하루 유효 파일 수 | 약 3,900 → 4,300개로 완만히 증가 (아래 그림) | `data_prep/01_plot_coverage.py` |
 | 파싱 후 시세 행 수 · 분석 대상 종목 수 | ⬜ `data_prep/02_parse_all.py` / `archive/04_common_questions.py` 실행 로그 값 기입 | |
-| 재무 표(기업실적분석) | 보유 종목 **3,837개**, 변경 스냅샷 **363,336건** | `data_prep/02b_parse_financials.py` |
-| 재무 표 변경 이벤트 추출 (신규) | `fundamentals_events.csv` (건수 ⬜) | `financial_statements/extract_fundamentals.py` |
 
 ![coverage](figures/data/week1_archive_coverage.png)
 
@@ -409,7 +407,7 @@ pip install pandas numpy matplotlib
 - 모든 스크립트는 **저장소 루트에서** `python <폴더>/<파일>.py` 로 실행한다. 입력은 `data_processed/`, `logs/`(서버에만 있음), 출력은 `figures/`, `tables/` 상대경로를 쓴다.
 - 원자료 경로가 `/mnt/data/stock`(`BASE_DIR`)으로 고정되어 있다. 자료를 다른 곳에 두었다면 심볼릭 링크를 만들거나 `BASE_DIR`을 고친다.
 - 파싱 스크립트는 `ProcessPoolExecutor(max_workers=64)`를 쓴다. 코어가 적으면 `max_workers`를 줄인다.
-- 원자료와 중간 산출물(`*.pkl`, `fundamentals_events.csv`)은 `.gitignore`로 제외되어 저장소에 없다. `tables/` 아래 결과 표(csv)만 저장소에 올린다.
+- 원자료와 중간 산출물(`*.pkl`)은 `.gitignore`로 제외되어 저장소에 없다. `tables/` 아래 결과 표(csv)만 저장소에 올린다.
 
 ### 실행 순서
 ```bash
@@ -437,18 +435,10 @@ python common_questions/q2_sector_gap.py      # → tables/common/q2/*.csv, figu
 python common_questions/q3_comovement.py      # → tables/common/q3/*.csv, figures/common/q3_fig1~3.png (Q3 개정판)
 python common_questions/q4_volume_price.py    # → tables/common/q4/*.csv, figures/common/q4_fig1~3.png (Q4 개정판)
 
-# 3. 재무제표 질문 Q5~Q9
-python financial_statements/extract_fundamentals.py   # → ~/fundamentals_events.csv (실적 표가 바뀐 날만 저장)
-python financial_statements/plot_fundamentals.py      # → figures/financial/events_timeline.png, fundamentals_summary.png
-for q in 5 6 7 8 9; do python financial_statements/run_q$q.py ~/fundamentals_events.csv; done
-#   → tables/financial/q5_*.csv ~ q9_*.csv, q*_summary.txt / figures/financial/q5~q9 그림
-
-# 4. 보고서 HTML
+# 3. 보고서 HTML
 python report/build_html.py               # → report/week2_submission.html
 ```
-> `plot_fundamentals.py`는 CSV를 `/home/s202325492/fundamentals_events.csv` **고정 경로**에서 읽는다. 다른 환경에서는 경로를 고쳐야 한다. `extract_fundamentals.py`는 `max_workers=8`이다.
->
-> `run_q1.py`가 `tables/meta.json`을 새로 만들고 이후 스크립트(Q2~Q9)가 값을 덧붙이므로 순서를 지켜야 한다.
+> `run_q1.py`가 `tables/meta.json`을 새로 만들고 이후 스크립트(Q2~Q4)가 값을 덧붙이므로 순서를 지켜야 한다.
 
 ---
 
@@ -459,16 +449,13 @@ python report/build_html.py               # → report/week2_submission.html
 ├── README.md
 ├── data_prep/               # 자료 점검·파싱·정제
 ├── common_questions/        # 공통 질문 Q1~Q4 스크립트
-├── financial_statements/    # 재무제표 질문 Q5~Q9 스크립트 (실적 표 추출 포함)
 ├── figures/                 # 그래프
 │   ├── data/                #   자료 점검 (커버리지)
-│   ├── common/              #   Q1~Q4
-│   └── financial/           #   실적 표 요약, Q5~Q9
+│   └── common/              #   Q1~Q4
 ├── tables/                  # 표(csv·txt)
 │   ├── meta.json            #   모든 질문의 핵심 수치 (스크립트가 갱신)
 │   ├── data/                #   자료 점검 요약
-│   ├── common/              #   Q1~Q4 요약
-│   └── financial/           #   Q5~Q9 결과 표·요약
+│   └── common/              #   Q1~Q4 요약
 ├── report/                  # 제출물과 HTML 생성 스크립트
 └── archive/                 # 이전 시도·중복 스크립트 (유지보수 안 함)
 ```
@@ -478,7 +465,7 @@ python report/build_html.py               # → report/week2_submission.html
 | `data_prep/` | `01_scan_archive.py`, `01_plot_coverage.py` | 날짜별 파일 수·결함 스캔, 커버리지 그림 |
 | | `02_parse_all.py`, `02c_fix_tab1.py`, `02d_fix_sector.py`, `02b_parse_financials.py` | HTML → 시세·시가총액·PBR·업종·재무 표 |
 | | `03_diagnose_defects.py` | 업종 결측, 특수 종목, 재분류, 가격 불연속 진단 |
-| | `run_q12.py` | 보통주 필터, 수익률 계산 → `clean_q.pkl` (Q1~Q9 공통 입력) |
+| | `run_q12.py` | 보통주 필터, 수익률 계산 → `clean_q.pkl` (Q1~Q4 공통 입력) |
 | `common_questions/` | `run_q1.py` ~ `run_q4.py` | Q1~Q4 질문별 분석·그림 |
 | | `run_q23.py` | Q2·Q3 시총가중(VW) 그림 |
 | | `fix_q12_full.py` | Q1·Q2 최종 그림 |
@@ -487,13 +474,6 @@ python report/build_html.py               # → report/week2_submission.html
 | | `q3_comovement.py` | **Q3 개정판**: 같은 방향 비율, 오른 업종 비율 분포, 기준선 A(날짜 밀기)·B(이름표 섞기), 시장 변동 크기 10단계, 민감도 |
 | | `q2_sector_gap.py` | **Q2 개정판**: 상위 5 − 하위 5 격차, 20거래일 평균 기준, 업종 이름표 섞기 기준선, 60거래일 구간별 격차, 민감도 |
 | | `one.py` | `fix_q12_full.py`의 수정본 (하드코딩 라벨 제거, `tables/common/q1_q2_summary.txt` 생성) |
-| `financial_statements/` | `extract_fundamentals.py`, `plot_fundamentals.py` | 기업실적분석 표 변경 이벤트 추출, 월별 분포·실적/추정 분포 그림 |
-| | `run_q5.py` | 업종별 영업이익률 vs 누적 수익률 |
-| | `run_q6.py` | 실적 발표일(추정→확정) 기준 전후 10일 CAR, 반응 종료일, beat/miss 비교 |
-| | `run_q7.py` | 업종별 추정 오차 크기·방향 쏠림, 발표 전 추정치 수정 경로 |
-| | `run_q8.py` | 업종 부채비율 vs 변동성·급락일 수익률·베타 |
-| | `run_q9.py` | 저PBR 종목의 업종 분포, ROE 부호별·해소 여부별 이후 수익률 |
-| | `q5_draft.py` | Q5 초안 (예시 숫자, 실제 결과 아님) |
 | `report/` | `week1_submission.md` | 1주차 제출: 아카이브 범위·결함 스캔 |
 | | `week2_common_questions.md` | 2주차 초기 메모 (수치는 HTML이 최신) |
 | | `week2_submission.html`, `build_html.py` | 2주차 면담 보고서와 생성 스크립트 |
