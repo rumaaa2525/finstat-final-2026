@@ -14,3 +14,4 @@ __pycache__/
 !tables/**/*.csv
 # 2차 발표 설정 파일(종목 목록)은 저장소에 올린다
 !sector/*.csv
+!data/sector/*.csv
