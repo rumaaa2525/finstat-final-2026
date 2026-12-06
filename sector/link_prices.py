@@ -40,8 +40,10 @@ import matplotlib.ticker
 import numpy as np
 import pandas as pd
 
+from sector_io import default, read_table
+
 p = argparse.ArgumentParser()
-p.add_argument('--clean', default='data_processed/clean_q.pkl')
+p.add_argument('--clean', default=default('clean'))
 p.add_argument('--api', default='data/sector/naver_prices.csv')
 p.add_argument('--pcb', default='sector/pcb_codes.csv')
 p.add_argument('--sector', default='전자장비와기기')
@@ -69,7 +71,7 @@ for fp in ['NanumGothic.ttf', 'NanumGothic.otf', '/usr/share/fonts/truetype/nanu
 plt.rcParams['axes.unicode_minus'] = False
 
 # ---------- 1. 두 자료 읽기 ----------
-df = pd.read_pickle(a.clean)
+df = read_table(a.clean)
 df['code'] = df['code'].astype(str).str.zfill(6)
 df['date'] = pd.to_datetime(df['date']).dt.strftime('%Y-%m-%d')
 arch = df[(df['sec'] == a.sector) & (df['date'] >= a.start) & (df['date'] <= a.end_archive)]

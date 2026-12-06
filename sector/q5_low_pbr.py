@@ -52,10 +52,13 @@ import matplotlib.ticker
 import numpy as np
 import pandas as pd
 
+from sector_io import EXTRACT, default, market_pbr_snapshot, read_table
+
 p = argparse.ArgumentParser()
-p.add_argument('--clean', default='data_processed/clean_q.pkl')
-p.add_argument('--prices', default='data_processed/sector_prices.pkl')
-p.add_argument('--fund', default=os.path.expanduser('~/fundamentals_events.csv'))
+p.add_argument('--clean', default=default('clean'))
+p.add_argument('--prices', default=default('prices'))
+p.add_argument('--fund', default=default('fund'))
+p.add_argument('--market', default=EXTRACT['market'], help='시장 전체 종목별 PBR (clean_q 가 업종 추출본일 때 읽는다)')
 p.add_argument('--pcb', default='sector/pcb_codes.csv')
 p.add_argument('--report', default='sector/report_q5_pbr.csv')
 p.add_argument('--sector', default='전자장비와기기')
@@ -119,29 +122,26 @@ roe_all = {fy: annual('roe', fy) for fy in ['2023', '2024', '2025']}
 # =====================================================================
 # 2. 시장 전체: 아카이브 PBR (1차 Q9 과 같은 정의)
 # =====================================================================
-cq = pd.read_pickle(a.clean)
-cq['code'] = cq['code'].astype(str).str.zfill(6)
-cq['date'] = pd.to_datetime(cq['date'])
+cq = read_table(a.clean)
 cq = cq[(cq['date'] >= a.start) & (cq['date'] <= a.end_archive)]
-secs = cq.sort_values('date').groupby('code')['sec'].last()
-adates = np.sort(cq['date'].unique())
-first_win, last_win = adates[:a.snap], adates[-a.snap:]
-pb = cq[cq['pbr'].notna() & (cq['pbr'] > 0)].sort_values('date')
-a0 = pb[pb['date'].isin(first_win)].groupby('code')[['date', 'pbr']].first()
-a0.columns = ['start_date', 'pbr_start']
-a1 = pb[pb['date'].isin(last_win)].groupby('code')['pbr'].last().rename('pbr_end')
-mk = a0.join(a1)
-mk['sec'] = secs.reindex(mk.index)
-# 시장 전체 누적 수익률 (~9/2, 1차와 같다)
-cq['rc'] = cq['ret'].fillna(0.0)
-cq.loc[cq['rc'].abs() > LIMIT, 'rc'] = 0.0
-cq = cq.merge(a0[['start_date']], left_on='code', right_index=True)
-cq = cq[cq['date'] > cq['start_date']]
-mk['cumret'] = (np.exp(cq.groupby('code')['rc'].apply(lambda s: np.log1p(s).sum())) - 1).reindex(mk.index) * 100
-last_seen = cq.groupby('code')['date'].max()
-mk.loc[last_seen.reindex(mk.index) < last_win[0], 'pbr_end'] = np.nan
+if cq['sec'].nunique() > 1:
+    # 시장 전체 자료(1차 clean_q)가 있으면 직접 재고, 다른 사람이 쓸 수 있게 종목별 결과를 저장소에 남긴다
+    mk = market_pbr_snapshot(cq, a.start, a.end_archive, a.snap, LIMIT)
+    mk.to_csv(a.market, index_label='code', encoding='utf-8-sig')
+    market_src = 'clean_q'
+else:
+    # 업종 추출본만 있으면 저장소의 시장 전체 결과를 읽는다
+    mk = pd.read_csv(a.market, dtype={'code': str}, encoding='utf-8-sig', parse_dates=['start_date'])
+    mk['code'] = mk['code'].str.zfill(6)
+    mk = mk.set_index('code')
+    market_src = a.market
 mk['roe'] = roe_all[a.base_fy].reindex(mk.index)
-del cq
+a0 = mk[['start_date', 'pbr_start']]
+a1 = mk['pbr_end']
+secs = cq.sort_values('date').groupby('code')['sec'].last()
+pb = cq[cq['pbr'].notna() & (cq['pbr'] > 0)].sort_values('date')
+arch_daily = pb[pb['code'].isin(secs[secs == a.sector].index)].groupby('date')['pbr'].apply(lambda s: (s < 1).mean() * 100)
+del cq, pb
 
 n_sec = mk.groupby('sec').size()
 mkt_tab = mk[mk['sec'].isin(n_sec[n_sec >= a.min_sec].index)].groupby('sec').agg(
@@ -152,14 +152,11 @@ mkt_tab['rank'] = np.arange(1, len(mkt_tab) + 1)
 mkt_tab.round(2).to_csv(f'{a.out}/q5_market.csv', encoding='utf-8-sig')
 mkt_share = float((mk['pbr_start'] < 1).mean() * 100)
 sec_row = mkt_tab.loc[a.sector] if a.sector in mkt_tab.index else None
-arch_daily = pb[pb['code'].isin(secs[secs == a.sector].index)].groupby('date')['pbr'].apply(lambda s: (s < 1).mean() * 100)
-mkt_daily_start = pb[pb['date'] == first_win[0]]['pbr']
-del pb
 
 # =====================================================================
 # 3. 업종: 종가와 그날 알려진 BPS 로 PBR 직접 계산
 # =====================================================================
-px = pd.read_pickle(a.prices)
+px = read_table(a.prices)
 px['date'] = pd.to_datetime(px['date'])
 px['code'] = px['code'].astype(str).str.zfill(6)
 px = px[(px['date'] >= a.start) & (px['date'] <= a.end)].sort_values(['code', 'date'])
@@ -411,7 +408,7 @@ summary = {
     'end_window': [str(pd.Timestamp(lw[0]).date()), str(pd.Timestamp(lw[-1]).date())],
     'own_vs_archive_pbr': chk,
     'sector_low_n': base['n_low'], 'sector_low_share': base['share_low'], 'sector_median_pbr_start': round(float(st['pbr_start'].median()), 2),
-    'market_low_share': round(mkt_share, 1), 'market_n': int(len(mk)),
+    'market_source': market_src, 'market_low_share': round(mkt_share, 1), 'market_n': int(len(mk)),
     'sector_rank_low_share': int(sec_row['rank']) if sec_row is not None else None, 'n_sectors_ranked': int(len(mkt_tab)),
     'n_partial_days_dropped': int((~full_day).sum()),
     'share_low_end': round(float(share_daily.iloc[-1]), 1), 'share_low_min': round(float(share_daily.min()), 1),

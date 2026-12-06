@@ -53,11 +53,13 @@ import matplotlib.font_manager as fm
 import numpy as np
 import pandas as pd
 
+from sector_io import default, read_table
+
 p = argparse.ArgumentParser()
-p.add_argument('--prices', default='data_processed/sector_prices.pkl')
-p.add_argument('--clean', default='data_processed/clean_q.pkl')
+p.add_argument('--prices', default=default('prices'))
+p.add_argument('--clean', default=default('clean'))
 p.add_argument('--link-check', default='tables/sector/link_check.csv')
-p.add_argument('--fund', default=os.path.expanduser('~/fundamentals_events.csv'))
+p.add_argument('--fund', default=default('fund'))
 p.add_argument('--pcb', default='sector/pcb_codes.csv')
 p.add_argument('--sector', default='전자장비와기기')
 p.add_argument('--start', default='2024-04-15')
@@ -93,7 +95,7 @@ plt.rcParams['axes.unicode_minus'] = False
 # =====================================================================
 # 1. 업종 종목과 누적 수익률
 # =====================================================================
-px = pd.read_pickle(a.prices)
+px = read_table(a.prices)
 px['date'] = pd.to_datetime(px['date'])
 px['code'] = px['code'].astype(str).str.zfill(6)
 px = px[(px['date'] >= a.start) & (px['date'] <= a.end)].sort_values(['code', 'date'])
@@ -101,7 +103,7 @@ days = np.sort(px['date'].unique())               # 이은 자료의 거래일
 n_sector_all = px['code'].nunique()
 
 # 시작 시가총액은 아카이브(clean_q)에서
-cq = pd.read_pickle(a.clean)[['code', 'date', 'market_cap']]
+cq = read_table(a.clean)[['code', 'date', 'market_cap']]
 cq['code'] = cq['code'].astype(str).str.zfill(6)
 cq['date'] = pd.to_datetime(cq['date'])
 mcap_start = cq[cq['date'] >= a.start].sort_values('date').groupby('code')['market_cap'].first()

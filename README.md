@@ -500,7 +500,7 @@ python report/build_html.py               # → report/week2_submission.html
 | 2. 전체 시장 대비 업종 위치 그림 | 완료 (1차 Q2의 56개 업종 안 순위, 코스피·코스닥 대비 누적 수익률, 구간 순위) | [§7-3](#7-3-전체-시장-안에서-업종의-위치-발표-조건-2) |
 | 3. 종목 수준 분석·시각화, 아카이브와 수집분 연결 설명 | 완료 (질문 1 종목 산점도, 자료 연결과 검증) | [§7-4](#7-4-교수-아카이브와-내-수집분을-잇는-방법), [§7-5](#7-5-재무제표-질문-1-영업이익률과-주가-수익률) |
 | 4. 보고서와 데이터의 차이 | 완료 (질문 1: 이익률 전망과 주가가 어긋남 · 질문 2: 실적 표가 보고서보다 3주 늦고, 2Q 전망은 5개 중 2개만 맞음 · 질문 3: 보고서도 컨센서스와 같은 방향으로 빗나감 · 질문 4: 부채비율 숫자는 같지만, 보고서가 재무 개선으로 다룬 부채비율이 데이터에서는 흔들림을 거의 설명하지 못함 · 질문 5: 보고서가 PBR 1 위로 갈 것으로 본 비에이치는 0.70에 머물고, 같은 해 BPS가 증권사마다 다름) | [§7-5](#질문-1과-보고서-비교-발표-조건-4), [§7-6](#질문-2와-보고서-비교), [§7-7](#질문-3과-보고서-비교), [§7-8](#질문-4와-보고서-비교), [§7-9](#질문-5와-보고서-비교) |
-| 5. 코드가 깃헙에 있고 다른 사람이 돌릴 수 있다 | 코드와 API 시세는 저장소에 있음. 아카이브 정제 자료(`clean_q.pkl`)·실적 표(`fundamentals_events.csv`)는 서버에만 있어 업종 추출본 ⬜ | [§7-10](#7-10-재현-방법) |
+| 5. 코드가 깃헙에 있고 다른 사람이 돌릴 수 있다 | 코드·API 시세와 함께 서버 자료의 업종 추출본을 올려, 서버 없이 질문 1~5를 다시 돌릴 수 있게 함 (추출본은 서버 실행 뒤 올라감 ⬜) | [§7-10](#7-10-재현-방법) |
 
 ### 7-2. 공통 전제
 
@@ -1000,6 +1000,35 @@ python report/build_html.py               # → report/week2_submission.html
 
 ### 7-10. 재현 방법
 
+#### 서버 없이 다시 돌리기 (발표 조건 5)
+
+서버에만 있던 자료 세 개의 업종 부분을 저장소에 올려 두었다(`sector/export_sector_data.py`가 만든 추출본). 각 스크립트는 서버 경로가 없으면 이 추출본을 기본값으로 읽으므로, 저장소를 내려받아 인자 없이 실행하면 된다. 필요한 것은 Python 3, pandas, numpy, matplotlib과 한글 글꼴(나눔고딕·맑은 고딕·애플SD고딕 중 하나)뿐이다.
+
+| 추출본 | 원본 (서버) | 내용 | 읽는 스크립트 |
+|---|---|---|---|
+| `data/sector/archive_sector.csv.gz` | 1차 `clean_q.pkl` | 업종 종목의 아카이브 일별 시세, 모든 열 | `link_prices.py`, 질문 1, 질문 5 |
+| `data/sector/fundamentals_sector.csv.gz` | `~/fundamentals_events.csv` | 업종 98종목의 실적 표, 모든 행·열 (표가 바뀐 날의 표 전체) | 질문 1~5 |
+| `data/sector/sector_prices.csv.gz` | `data_processed/sector_prices.pkl` | 아카이브와 네이버 API를 이은 업종 일별 종가 | 질문 1~5 |
+| `data/sector/market_pbr_snapshot.csv` | 1차 `clean_q.pkl` | 시장 전체 종목의 시작·끝 PBR, 누적 수익률 (1차 Q9 정의) | 질문 5의 시장 비교 |
+| `data/sector/export_manifest.json` | | 행 수, 종목 수, 기간, 파일 크기, 다시 읽은 값이 원본과 같은지 | |
+
+추출본은 원본의 행을 고르기만 하고 값을 바꾸지 않는다. 시장 전체 1차 자료는 크기 때문에 올리지 않았고, 질문 5의 시장 비교에 필요한 종목별 요약만 올렸다. 1차 Q1~Q4와 조건 2(`market_position.py`)는 이미 저장소에 있는 1차 결과 표를 읽는다.
+
+```bash
+python3 sector/link_prices.py           # 추출본으로 아카이브와 API 시세를 다시 잇는다 (선택: 결과는 sector_prices.csv.gz 와 같다)
+python3 sector/q1_opm_vs_return.py
+python3 sector/q2_earnings_reaction.py
+python3 sector/q3_estimate_error.py
+python3 sector/q4_debt_volatility.py
+python3 sector/q5_low_pbr.py
+python3 sector/report_check.py
+python3 sector/market_position.py
+```
+
+결과는 `tables/sector/`와 `figures/sector/`에 다시 쓰인다. 저장소에 있는 결과와 같은지는 `git diff --stat tables/sector`로 확인할 수 있다.
+
+#### 서버에서 처음부터 만들기
+
 학교 서버(1차의 `clean_q.pkl`, `~/fundamentals_events.csv`가 있는 곳)에서 저장소 맨 위 폴더 기준으로 실행한다.
 
 ```bash
@@ -1041,6 +1070,10 @@ python3 sector/report_check.py
 python3 sector/fetch_naver_index.py      # 코스피·코스닥 지수 → data/sector/naver_index.csv (인터넷 필요, 이미 저장소에 있음)
 python3 sector/market_position.py
 #    → tables/sector/position_*.csv, position_summary.json, figures/sector/market_position.png
+
+# 6. 업종 추출본 만들기 (발표 조건 5, 위 2번 다음 아무 때나)
+python3 sector/export_sector_data.py --clean <경로>/data_processed/clean_q.pkl --fund ~/fundamentals_events.csv
+#    → data/sector/archive_sector.csv.gz, fundamentals_sector.csv.gz, sector_prices.csv.gz, market_pbr_snapshot.csv, export_manifest.json
 ```
 
 | 파일 | 역할 |
@@ -1064,3 +1097,6 @@ python3 sector/market_position.py
 | `sector/market_position.py` | 시장 안에서 업종의 위치 (발표 조건 2) |
 | `data/sector/naver_index.csv` | 받은 코스피·코스닥 지수 (2024-04 ~ 2026-12-04) |
 | `data/sector/naver_prices.csv` | 받은 API 시세 (2026-12-07 받음) |
+| `sector/sector_io.py` | 서버 자료가 없으면 업종 추출본을 읽게 하는 도우미 |
+| `sector/export_sector_data.py` | 서버 자료에서 업종 추출본 만들기 (발표 조건 5) |
+| `data/sector/*.csv.gz`, `market_pbr_snapshot.csv` | 업종 추출본 (위 표) |

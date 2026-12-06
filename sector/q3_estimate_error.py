@@ -50,8 +50,10 @@ import matplotlib.font_manager as fm
 import numpy as np
 import pandas as pd
 
+from sector_io import default, read_table
+
 p = argparse.ArgumentParser()
-p.add_argument('--fund', default=os.path.expanduser('~/fundamentals_events.csv'))
+p.add_argument('--fund', default=default('fund'))
 p.add_argument('--codes', default='sector/sector_codes.csv')
 p.add_argument('--q1', default='tables/sector/q1_stock_table.csv')
 p.add_argument('--pcb', default='sector/pcb_codes.csv')

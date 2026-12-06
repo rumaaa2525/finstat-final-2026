@@ -50,9 +50,11 @@ import matplotlib.font_manager as fm
 import numpy as np
 import pandas as pd
 
+from sector_io import default, read_table
+
 p = argparse.ArgumentParser()
-p.add_argument('--prices', default='data_processed/sector_prices.pkl')
-p.add_argument('--fund', default=os.path.expanduser('~/fundamentals_events.csv'))
+p.add_argument('--prices', default=default('prices'))
+p.add_argument('--fund', default=default('fund'))
 p.add_argument('--index', default='data/sector/naver_index.csv')
 p.add_argument('--pcb', default='sector/pcb_codes.csv')
 p.add_argument('--report', default='sector/report_q2_checks.csv')
@@ -86,7 +88,7 @@ plt.rcParams['axes.unicode_minus'] = False
 # =====================================================================
 # 1. 일별 수익률, AR
 # =====================================================================
-px = pd.read_pickle(a.prices)
+px = read_table(a.prices)
 px['date'] = pd.to_datetime(px['date'])
 px['code'] = px['code'].astype(str).str.zfill(6)
 px = px[(px['date'] >= a.start) & (px['date'] <= a.end)].sort_values(['code', 'date'])
