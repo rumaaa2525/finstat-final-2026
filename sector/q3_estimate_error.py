@@ -331,8 +331,8 @@ x = -r2['months_before'].values
 ax.fill_between(x, r2['q25'], r2['q75'], color=BLUE, alpha=.15, lw=0, label='가운데 50%')
 ax.plot(x, r2['med_err'], color=BLUE, lw=2.2, marker='o', label='오차 중앙값')
 for xi, (_, r_) in zip(x, r2.iterrows()):
-    ax.annotate(f"못 미침 {r_['miss_share']:.0f}%\nn={int(r_['n'])}", (xi, r_['q75']), xytext=(0, 6), textcoords='offset points',
-                ha='center', fontsize=8, color=SUB)
+    ax.annotate(f"못 미침 {r_['miss_share']:.0f}%\nn={int(r_['n'])}", (xi, r_['q25']), xytext=(0, -8), textcoords='offset points',
+                ha='center', va='top', fontsize=8, color=SUB)
 ax.axhline(0, color=INK, lw=.8)
 ax.set_xticks(x)
 ax.set_xticklabels([f'{-v}개월 전' if v else '마지막\n추정치' for v in x])
@@ -358,6 +358,7 @@ ax.text(0, 1.01, f"전체 {b0.loc['전체', 'n']}개 중 못 미침 {b0.loc['전
 
 # ④ PCB 종목: 보고서가 말한 분기의 추정치 경로
 ax = axs[3]
+seen_codes = set()                     # 같은 종목의 두 번째 분기는 점선
 for _, r_ in (rep.drop_duplicates(['code', 'period']) if len(rep) else rep).iterrows():
     h = est[(est['code'] == r_['code']) & (est['period'] == r_['period'])]
     e = ev[(ev['code'] == r_['code']) & (ev['period'] == r_['period'])]
@@ -365,9 +366,11 @@ for _, r_ in (rep.drop_duplicates(['code', 'period']) if len(rep) else rep).iter
         continue
     e = e.iloc[0]
     col = COLORS.get(r_['code'], GREY)
+    ls = '--' if r_['code'] in seen_codes else '-'
+    seen_codes.add(r_['code'])
     xs = list(h['date']) + [e['ann_date']]
     ys = list(h['op_est'] / e['op_act'] * 100) + [h['op_est'].iloc[-1] / e['op_act'] * 100]
-    ax.step(xs, ys, where='post', color=col, lw=1.8, label=f"{r_['name']} {str(r_['period'])[2:]} (확정 {e['op_act']:,.0f}억, 표 {e['ann_date']:%m/%d})")
+    ax.step(xs, ys, where='post', color=col, lw=1.8, ls=ls, label=f"{r_['name']} {str(r_['period'])[2:]} (확정 {e['op_act']:,.0f}억, 표 {e['ann_date']:%m/%d})")
     ax.scatter([e['ann_date']], [100], color=col, s=40, marker='D', zorder=4)
     for _, b_ in rep[(rep['code'] == r_['code']) & (rep['period'] == r_['period'])].iterrows():
         ax.scatter([pd.Timestamp(b_['published'])], [b_['report_op'] / e['op_act'] * 100], color=col, s=80, marker='*', edgecolor=INK, lw=.5, zorder=5)
