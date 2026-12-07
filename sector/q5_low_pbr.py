@@ -52,7 +52,7 @@ import matplotlib.ticker
 import numpy as np
 import pandas as pd
 
-from sector_io import EXTRACT, default, market_pbr_snapshot, read_table
+from sector_io import EXTRACT, default, label_stars, market_pbr_snapshot, read_table
 
 p = argparse.ArgumentParser()
 p.add_argument('--clean', default=default('clean'))
@@ -532,6 +532,7 @@ ax.text(0, 1.01, f"해소 비율: ROE 양수 {base['resolved_share_roe_pos']}% �
 
 # ④ 보고서의 PBR vs 계산한 PBR
 ax = axs[3]
+stars = []
 if len(rep):
     for k, (c, g_) in enumerate(rep.groupby('code', sort=False)):
         col = COLORS.get(c, GREY)
@@ -546,6 +547,8 @@ if len(rep):
             if b_['kind'] == 'F':      # 전망: 별, 종목끼리 겹치지 않게 조금씩 옆으로
                 ax.scatter([int(b_['fy']) + (k - 2) * 0.05], [b_['report_pbr']], marker='*', s=110,
                            color=col, edgecolor=INK, lw=.5, zorder=5)
+                stars.append((int(b_['fy']) + (k - 2) * 0.05, b_['report_pbr'], col, c,
+                              f"{b_['broker'].replace('증권', '')} {pd.Timestamp(b_['published']):%-m/%-d}"))
             else:                      # 실적: 계산한 점을 감싸는 굵은 빈 원 (같은 값이면 점이 원 한가운데)
                 ax.scatter([int(b_['fy'])], [b_['report_pbr']], marker='o', s=230, facecolors='none',
                            edgecolors=col, lw=2.2, zorder=5)
@@ -557,6 +560,7 @@ if len(rep):
     ax.set_xticks([2023, 2024, 2025, 2026])
     ax.set_xticklabels(['2023년 말', '2024년 말', '2025년 말', f'2026년\n(★ 전망, ● {pd.Timestamp(lw[-1]):%m/%d})'])
     ax.legend(loc='upper left', ncol=3, fontsize=8.5, frameon=False, bbox_to_anchor=(0, -.12))
+    label_stars(ax, stars)
 ax.set_ylabel('PBR (배, 로그축)')
 ax.set_title('④ 보고서의 PBR(○ 실적, ★ 전망)과 주가·실적 표로 계산한 PBR(선·점)', loc='left', fontsize=13, fontweight='bold', color=INK, pad=20)
 ax.text(0, 1.01, '선·점 = 연말 종가 ÷ 그해 BPS (2026은 마지막 날 종가 ÷ 그날 알려진 BPS) · 점이 원 한가운데 = 보고서 실적과 같음', transform=ax.transAxes, fontsize=9, color=SUB)

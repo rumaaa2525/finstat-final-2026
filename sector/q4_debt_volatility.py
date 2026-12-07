@@ -54,7 +54,7 @@ import matplotlib.ticker
 import numpy as np
 import pandas as pd
 
-from sector_io import default, read_table
+from sector_io import default, label_stars, read_table
 
 p = argparse.ArgumentParser()
 p.add_argument('--prices', default=default('prices'))
@@ -497,6 +497,7 @@ ax.text(0, 1.01, f"ρ = 그 구간의 부채비율 vs 수익률 순위상관 (�
 
 # ④ 보고서 부채비율 vs 실적 표
 ax = axs[3]
+stars = []
 if len(rep):
     for k, (c, g_) in enumerate(rep.groupby('code', sort=False)):
         col = COLORS.get(c, GREY)
@@ -508,6 +509,8 @@ if len(rep):
             if b_['kind'] == 'F':      # 전망: 별, 종목끼리 겹치지 않게 조금씩 옆으로
                 ax.scatter([int(b_['fy']) + (k - 2) * 0.05], [b_['report_debt']], marker='*', s=110,
                            color=col, edgecolor=INK, lw=.5, zorder=5)
+                stars.append((int(b_['fy']) + (k - 2) * 0.05, b_['report_debt'], col, c,
+                              f"{b_['broker'].replace('증권', '')} {pd.Timestamp(b_['published']):%-m/%-d}"))
             else:                      # 실적: 표의 점을 감싸는 굵은 빈 원 (같은 값이면 점이 원 한가운데)
                 ax.scatter([int(b_['fy'])], [b_['report_debt']], marker='o', s=230, facecolors='none',
                            edgecolors=col, lw=2.2, zorder=5)
@@ -518,6 +521,7 @@ if len(rep):
     ax.yaxis.set_major_formatter(matplotlib.ticker.ScalarFormatter())
     ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax.legend(loc='upper left', ncol=3, fontsize=8.5, frameon=False, bbox_to_anchor=(0, -.08))
+    label_stars(ax, stars, left_dy=-1.3)   # 2025년 별(SK 1/19)의 이름표는 선 아래로
 ax.set_ylabel('부채비율 (%, 로그축)')
 ax.set_title('④ 보고서의 부채비율(○ 실적, ★ 전망)과 실적 표(선·점)', loc='left', fontsize=13, fontweight='bold', color=INK, pad=20)
 ax.text(0, 1.01, '선·점 = 실적 표의 연간 확정치 · 점이 원 한가운데 = 보고서 실적과 같음 · 보고서 전망은 모두 부채비율 하락', transform=ax.transAxes, fontsize=9, color=SUB)
