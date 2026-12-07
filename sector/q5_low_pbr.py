@@ -552,7 +552,7 @@ if len(rep):
     ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax.axhline(1, color=INK, lw=.8)
     ax.set_xticks([2023, 2024, 2025, 2026])
-    ax.set_xticklabels(['FY2023 말', 'FY2024 말', 'FY2025 말', f'2026\n(★ 전망, ● {pd.Timestamp(lw[-1]):%m/%d})'])
+    ax.set_xticklabels(['2023년 말', '2024년 말', '2025년 말', f'2026년\n(★ 전망, ● {pd.Timestamp(lw[-1]):%m/%d})'])
     ax.legend(loc='upper left', ncol=3, fontsize=8.5, frameon=False, bbox_to_anchor=(0, -.12))
 ax.set_ylabel('PBR (배, 로그축)')
 ax.set_title('④ 보고서의 PBR(× 실적, ★ 전망)과 주가·실적 표로 계산한 PBR(선)', loc='left', fontsize=13, fontweight='bold', color=INK, pad=20)

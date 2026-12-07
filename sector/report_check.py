@@ -224,7 +224,7 @@ if len(fc):
     lo, hi = min(fc['ret_to_end'].min(), m), max(fc['ret_to_end'].max(), m)
     ax.set_ylim(lo - 10, hi + 10)
     rid = fc.iloc[0]
-    ax.set_xlabel(f"예상 개선폭 (%p) = {rid['broker']} 2026 전망 이익률 - FY2025 실적")
+    ax.set_xlabel(f"예상 개선폭 (%p) = {rid['broker']} 2026년 전망 이익률 - 2025년 실적")
     ax.set_ylabel(f"보고서 뒤 수익률 ({pd.Timestamp(rid['base_date']):%m/%d} → {end:%m/%d}, %)")
     ax.set_title(f"② 이익률이 크게 오른다던 종목이 올랐나\n{rid['broker']} 산업보고서 {rid['published']:%Y-%m-%d}",
                  loc='left', fontsize=12, fontweight='bold', color=INK)

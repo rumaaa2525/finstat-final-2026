@@ -446,7 +446,7 @@ for gname, g_ in use.groupby('grp', observed=True):
     med = g_['vol'].median()
     ax.hlines(med, g_['debt'].min(), g_['debt'].max(), color=GC[str(gname)], lw=3, alpha=.9)
 ax.set_xscale('log')
-ax.set_xlabel(f'부채비율 (%, FY{a.base_fy} 확정치, 로그축)')
+ax.set_xlabel(f'부채비율 (%, {a.base_fy}년 확정치, 로그축)')
 ax.set_ylabel('하루 수익률 변동성 (연율 %)')
 r0 = rel['vol']
 ax.set_title('① 부채비율이 높은 종목이 더 크게 흔들렸나', loc='left', fontsize=13, fontweight='bold', color=INK, pad=20)
@@ -509,7 +509,7 @@ if len(rep):
             ax.scatter([x_], [b_['report_debt']], marker='*' if b_['kind'] == 'F' else 'x', s=110 if b_['kind'] == 'F' else 50,
                        color=col, edgecolor=INK if b_['kind'] == 'F' else None, lw=.5, zorder=5)
     ax.set_xticks([2023, 2024, 2025, 2026])
-    ax.set_xticklabels(['FY2023', 'FY2024', 'FY2025', 'FY2026'])
+    ax.set_xticklabels(['2023년', '2024년', '2025년', '2026년'])
     ax.set_yscale('log')
     ax.set_yticks([10, 20, 30, 50, 100, 200, 400])
     ax.yaxis.set_major_formatter(matplotlib.ticker.ScalarFormatter())
