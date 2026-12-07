@@ -505,9 +505,12 @@ if len(rep):
         lab = f"{g_['name'].iloc[0]} (변동성 {use['vol'].rank(ascending=False).get(c, np.nan):.0f}위/{len(use)})" if c in use.index else g_['name'].iloc[0]
         ax.plot([int(f) for f in fys], vals, color=col, lw=2, marker='o', label=lab)
         for _, b_ in g_.iterrows():
-            x_ = int(b_['fy']) + (k - 2) * 0.05
-            ax.scatter([x_], [b_['report_debt']], marker='*' if b_['kind'] == 'F' else 'x', s=110 if b_['kind'] == 'F' else 50,
-                       color=col, edgecolor=INK if b_['kind'] == 'F' else None, lw=.5, zorder=5)
+            if b_['kind'] == 'F':      # 전망: 별, 종목끼리 겹치지 않게 조금씩 옆으로
+                ax.scatter([int(b_['fy']) + (k - 2) * 0.05], [b_['report_debt']], marker='*', s=110,
+                           color=col, edgecolor=INK, lw=.5, zorder=5)
+            else:                      # 실적: 표의 점을 감싸는 굵은 빈 원 (같은 값이면 점이 원 한가운데)
+                ax.scatter([int(b_['fy'])], [b_['report_debt']], marker='o', s=230, facecolors='none',
+                           edgecolors=col, lw=2.2, zorder=5)
     ax.set_xticks([2023, 2024, 2025, 2026])
     ax.set_xticklabels(['2023년', '2024년', '2025년', '2026년'])
     ax.set_yscale('log')
@@ -516,8 +519,8 @@ if len(rep):
     ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax.legend(loc='upper left', ncol=3, fontsize=8.5, frameon=False, bbox_to_anchor=(0, -.08))
 ax.set_ylabel('부채비율 (%, 로그축)')
-ax.set_title('④ 보고서의 부채비율(× 실적, ★ 전망)과 실적 표(선)', loc='left', fontsize=13, fontweight='bold', color=INK, pad=20)
-ax.text(0, 1.01, '선 = 실적 표의 연간 확정치 · 보고서 전망은 모두 부채비율 하락', transform=ax.transAxes, fontsize=9, color=SUB)
+ax.set_title('④ 보고서의 부채비율(○ 실적, ★ 전망)과 실적 표(선·점)', loc='left', fontsize=13, fontweight='bold', color=INK, pad=20)
+ax.text(0, 1.01, '선·점 = 실적 표의 연간 확정치 · 점이 원 한가운데 = 보고서 실적과 같음 · 보고서 전망은 모두 부채비율 하락', transform=ax.transAxes, fontsize=9, color=SUB)
 
 fig.text(.01, .0, f"전자장비와기기 보통주 · 주가 {a.start} ~ {a.end} (~{a.end_archive} 교수 아카이브, 이후 네이버 공식 종가) · "
          f"부채비율 = 아카이브 기업실적분석 표 · 수익률 {a.min_days}일 이상이고 부채비율이 있는 {len(use)}종목", fontsize=9, color=SUB)
