@@ -361,9 +361,9 @@ def scatter(ax, xcol, xlabel, rho, rho_alt):
 
 
 fig, axes = plt.subplots(1, 3, figsize=(19, 6.2), dpi=150, gridspec_kw={'width_ratios': [1, 1, .8]})
-scatter(axes[0], 'opm_base', f'FY{a.base_fy} 영업이익률 (%)', rho_level,
+scatter(axes[0], 'opm_base', f'{a.base_fy}년 영업이익률 (%)', rho_level,
         summary['spearman_level_end_archive (rho, p, n)'])
-scatter(axes[1], 'opm_chg', f'영업이익률 변화폭 FY{a.base_fy}→FY{a.end_fy} (%p)', rho_change,
+scatter(axes[1], 'opm_chg', f'영업이익률 개선폭 {a.base_fy}→{a.end_fy}년 (%p)', rho_change,
         summary['spearman_change_end_archive (rho, p, n)'])
 axes[0].text(0, 1.10, '① 원래 이익률이 높았던 종목이 더 올랐나', transform=axes[0].transAxes,
              fontsize=13, fontweight='bold', color=INK)
@@ -389,7 +389,7 @@ ax.axvline(0, color=INK, lw=.8)
 ax.set_xlabel('누적 수익률 중앙값 (%)')
 ax.text(0, 1.10, "③ '원래 높았던' vs '올라간'", transform=ax.transAxes, fontsize=13, fontweight='bold',
         color=INK)
-ax.set_title(f'기준: FY{a.base_fy} 이익률 업종 중앙값 {med:.1f}%', fontsize=10, loc='left', color='#4E5968')
+ax.set_title(f'기준: {a.base_fy}년 이익률 업종 중앙값 {med:.1f}%', fontsize=10, loc='left', color='#4E5968')
 for s in ['top', 'right']:
     ax.spines[s].set_visible(False)
 
