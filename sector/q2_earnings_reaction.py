@@ -15,7 +15,7 @@
   - sector/report_q2_checks.csv       보고서가 말한 분기 영업이익 (보고서와 비교)
 
 출력
-  - tables/sector/q2_events.csv         이벤트(종목 × 분기): 표가 바뀐 날, 분기 말부터 걸린 날, 추정·확정 영업이익, 서프라이즈, 전후 CAR
+  - tables/sector/q2_events.csv         이벤트(종목 × 분기): 표가 바뀐 날, 분기 말부터 걸린 날, 추정·확정 영업이익, 어닝 서프라이즈, 전후 CAR
   - tables/sector/q2_car_by_day.csv     상대 거래일(t=-10~+10)별 평균 AR, t값, CAR, 95% 구간 (그룹별)
   - tables/sector/q2_sensitivity.csv    정의를 바꿨을 때의 반응 종료일과 beat−miss 차이
   - tables/sector/q2_report_check.csv   보고서의 분기 영업이익 vs 실적 표
@@ -34,7 +34,7 @@
   CAR           : t=-10 부터 t 까지 평균 AR 의 합. 발표 뒤 반응 = t=0 ~ +10 의 합.
   반응 종료일   : t=0 이후 평균 AR 이 5% 수준에서 0과 다른(|t| ≥ 1.96) 마지막 날 (1차와 같다). 유의한 날이 없으면 0.
   추정치 표시   : 2025년 중반부터 표의 '(E)'가 HTML 코드('&#40;E&#41;')로 저장돼 추출 때 확정치로 읽혔다. 그런 행은 추정치로 바로잡는다.
-  서프라이즈    : (확정 영업이익 − 발표 전 마지막 추정 영업이익) / |추정|. 추정치가 있는 이벤트만. beat > 0, miss < 0.
+  어닝 서프라이즈    : (확정 영업이익 − 발표 전 마지막 추정 영업이익) / |추정|. 추정치가 있는 이벤트만. beat > 0, miss < 0.
   beat − miss   : 발표 뒤 CAR(0~+10) 평균의 차이. p 값은 beat/miss 이름표를 섞는 순열검정 20,000 회.
 """
 import argparse
@@ -62,7 +62,7 @@ p.add_argument('--start', default='2024-04-15')
 p.add_argument('--end', default='2026-12-03')
 p.add_argument('--end-archive', default='2026-09-02')
 p.add_argument('--win', type=int, default=10)
-p.add_argument('--big', type=float, default=0.10, help='큰 서프라이즈 기준 (민감도)')
+p.add_argument('--big', type=float, default=0.10, help='큰 어닝 서프라이즈 기준 (민감도)')
 p.add_argument('--gap-days', type=int, default=8, help='창 안에 이보다 긴 달력 공백이 있으면 뺀다')
 p.add_argument('--max-lag', type=int, default=120, help='분기 말 후 이보다 늦게 나타난 분기는 발표로 보지 않는다')
 p.add_argument('--n-perm', type=int, default=20000)
@@ -119,7 +119,7 @@ AR_kospi = R.sub(k_r, axis=0)
 pos = pd.Series(np.arange(len(dates)), index=dates)
 
 # =====================================================================
-# 2. 실적 표가 바뀐 날과 서프라이즈
+# 2. 실적 표가 바뀐 날과 어닝 서프라이즈
 # =====================================================================
 fund = pd.read_csv(a.fund, usecols=['Date', 'Code', 'PeriodType', 'FiscalPeriod', 'IsEstimate', 'op_profit'],
                    dtype={'Code': str, 'FiscalPeriod': str})
@@ -308,7 +308,7 @@ for w_ in [5, 20]:
 sens_row('4분기(연간 실적) 빼기', W.loc[ev.index[~ev['is_q4']]], ev[~ev['is_q4']])
 sens_row('분기 말 후 60일 안에 바뀐 표만', W.loc[ev.index[ev['lag_days'] <= 60]], ev[ev['lag_days'] <= 60])
 big = ev[ev['surprise'].abs() >= a.big]
-sens_row(f'|서프라이즈| ≥ {a.big:.0%} 만', W.loc[big.index], big)
+sens_row(f'|어닝 서프라이즈| ≥ {a.big:.0%} 만', W.loc[big.index], big)
 sens = pd.DataFrame(sens)
 sens.to_csv(f'{a.out}/q2_sensitivity.csv', index=False, encoding='utf-8-sig')
 
@@ -413,7 +413,7 @@ ax.legend(loc='upper left', fontsize=9, frameon=False)
 ax.set_title('② 하루씩 본 평균 반응 (진한 색 = 5% 수준에서 0과 다름)', loc='left', fontsize=13, fontweight='bold', color=INK, pad=20)
 ax.text(0, 1.01, f"반응 종료일 = t=0 이후 |t| ≥ 1.96 인 마지막 날 · 전체 이벤트 {len(ev)}개, 종목 {ev['code'].nunique()}개", transform=ax.transAxes, fontsize=9, color=SUB)
 
-# ③ 종목 수준: 서프라이즈 vs 발표 뒤 CAR
+# ③ 종목 수준: 어닝 서프라이즈 vs 발표 뒤 CAR
 ax = axes[1, 0]
 e2 = ev[ev['surprise'].notna()].copy()
 e2['sx'] = (e2['surprise'] * 100).clip(-150, 150)
@@ -426,10 +426,10 @@ for _, r_ in pe[[k in rep_keys for k in zip(pe['code'], pe['period'])]].iterrows
                 fontsize=7.5, color=BLUE)
 ax.axvline(0, color=INK, lw=.8)
 ax.axhline(0, color=GREY, lw=.8)
-ax.set_xlabel('영업이익 서프라이즈 (%, ±150%에서 자름)')
+ax.set_xlabel('어닝 서프라이즈 (%, ±150%에서 자름)')
 ax.set_ylabel(f'발표 뒤 CAR (t=0~+{a.win}, %)')
 rho = e2['sx'].rank().corr(e2['car_post'].rank()) if len(e2) >= 5 else np.nan
-ax.set_title('③ 종목 × 분기: 서프라이즈와 발표 뒤 반응', loc='left', fontsize=13, fontweight='bold', color=INK, pad=20)
+ax.set_title('③ 종목 × 분기: 어닝 서프라이즈와 발표 뒤 반응', loc='left', fontsize=13, fontweight='bold', color=INK, pad=20)
 ax.text(0, 1.01, f'추정치가 있는 이벤트 {len(e2)}개 · 순위상관 ρ = {rho:.2f} · 파란 점 = PCB 4종목, 이름표 = 보고서가 말한 분기', transform=ax.transAxes, fontsize=9, color=SUB)
 
 # ④ 분기 말부터 표가 바뀐 날까지
