@@ -372,7 +372,12 @@ for _, r_ in (rep.drop_duplicates(['code', 'period']) if len(rep) else rep).iter
     seen_codes.add(r_['code'])
     xs = list(h['date']) + [e['ann_date']]
     ys = list(h['op_est'] / e['op_act'] * 100) + [h['op_est'].iloc[-1] / e['op_act'] * 100]
-    ax.step(xs, ys, where='post', color=col, lw=1.8, ls=ls, label=f"{r_['name']} {str(r_['period'])[2:]} (확정 {e['op_act']:,.0f}억, 표 {e['ann_date']:%m/%d})")
+    per = str(r_['period'])
+    qlabel = f"{per[:4]}년 {int(per[5:7]) // 3}분기"
+    reps = rep[(rep['code'] == r_['code']) & (rep['period'] == r_['period'])].sort_values('published')
+    by = ' · '.join(f"{b_['broker'].replace('증권', '')} {pd.Timestamp(b_['published']):%-m/%-d}" for _, b_ in reps.iterrows())
+    ax.step(xs, ys, where='post', color=col, lw=1.8, ls=ls,
+            label=f"{r_['name']} {qlabel} (보고서 {by} · 확정 {e['op_act']:,.0f}억, 표 {e['ann_date']:%-m/%-d})")
     ax.scatter([e['ann_date']], [100], color=col, s=40, marker='D', zorder=4)
     for _, b_ in rep[(rep['code'] == r_['code']) & (rep['period'] == r_['period'])].iterrows():
         ax.scatter([pd.Timestamp(b_['published'])], [b_['report_op'] / e['op_act'] * 100], color=col, s=80, marker='*', edgecolor=INK, lw=.5, zorder=5)
@@ -381,9 +386,11 @@ for _, r_ in (rep.drop_duplicates(['code', 'period']) if len(rep) else rep).iter
 ax.axhline(100, color=INK, lw=.8)
 ax.set_ylabel('추정치 ÷ 확정치 (%, 100 = 맞힘)')
 ax.xaxis.set_major_locator(mdates.MonthLocator())
-ax.xaxis.set_major_formatter(mdates.DateFormatter('%y.%m'))
+ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: (lambda d: f'{d:%Y}년\n{d.month}월' if d.month in (1, 12) and (d.month == 1 or v == ax.get_xticks()[0]) else f'{d.month}월')(mdates.num2date(v))))
 lo_, hi_ = ax.get_ylim()
 ax.set_ylim(max(lo_, -100), min(hi_, 400))
+lo_, hi_ = ax.get_ylim()
+ax.set_ylim(lo_, hi_ + (hi_ - lo_) * .35)   # 범례가 선을 가리지 않도록 위쪽 여백
 ax.legend(loc='upper left', fontsize=8, frameon=False)
 ax.set_title('④ 보고서가 말한 분기: 표의 추정치(선)와 보고서 전망(★)', loc='left', fontsize=13, fontweight='bold', color=INK, pad=20)
 ax.text(0, 1.01, '◆ = 실적 표가 확정치로 바뀐 날 · 계단 = 그날까지 표에 있던 추정치', transform=ax.transAxes, fontsize=9, color=SUB)
