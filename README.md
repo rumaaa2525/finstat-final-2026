@@ -1104,6 +1104,7 @@ python3 sector/export_sector_data.py --clean <경로>/data_processed/clean_q.pkl
 | `sector/report_claims.csv` | 중간고사 때 읽은 보고서 6편에서 옮긴 값 (발행일, 현재가, 목표주가, 이익률, 선호 여부) |
 | `sector/report_check.py` | 질문 1과 보고서 비교 (발표 조건 4) |
 | `sector/fetch_naver_index.py` | 코스피·코스닥 지수 받기 |
+| `sector/make_slide_figures.py` | 발표 슬라이드용 그림: 분석 그림에서 대본이 가리키는 패널만 잘라 `figures/sector/slide/`에 저장 |
 | `sector/market_position.py` | 시장 안에서 업종의 위치 (발표 조건 2) |
 | `data/sector/naver_index.csv` | 받은 코스피·코스닥 지수 (2024-04 ~ 2026-12-04) |
 | `data/sector/naver_prices.csv` | 받은 API 시세 (2026-12-07 받음) |
