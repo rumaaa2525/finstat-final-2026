@@ -1,0 +1,56 @@
+{
+ "n_stocks": 87,
+ "n_with_ttm": 86,
+ "no_ttm": [
+  "인터엠"
+ ],
+ "api_vs_archive_quarters_compared": 348,
+ "api_vs_archive_same_revenue": 0.98,
+ "api_vs_archive_same_op_profit": 0.968,
+ "median_opm_2023": 3.16,
+ "median_opm_2025": 0.13,
+ "median_opm_ttm": 1.55,
+ "median_chg_2023_2025": -1.54,
+ "median_chg_2023_ttm": -0.26,
+ "groups_ttm": {
+  "원래 낮음 · 상승": {
+   "n": 27,
+   "median": -34.7
+  },
+  "원래 낮음 · 하락": {
+   "n": 16,
+   "median": -55.4
+  },
+  "원래 높음 · 상승": {
+   "n": 14,
+   "median": 3.5
+  },
+  "원래 높음 · 하락": {
+   "n": 29,
+   "median": -50.1
+  }
+ },
+ "median_ret_rose_ttm": -13.3,
+ "median_ret_fell_ttm": -55.0,
+ "n_change_flipped": 17,
+ "flipped": [
+  "태성",
+  "대덕",
+  "세아메카닉스",
+  "고영",
+  "파크시스템스",
+  "동일기연",
+  "메가터치",
+  "테이팩스",
+  "상신전자",
+  "모아텍",
+  "뉴프렉스",
+  "인터플렉스",
+  "아이티엠반도체",
+  "포인트모바일",
+  "하나기술",
+  "성원에너텍",
+  "아이씨에이치"
+ ],
+ "rank_corr_chg_2025_vs_ttm": 0.745
+}

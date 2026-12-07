@@ -639,6 +639,21 @@ python report/build_html.py               # → report/week2_submission.html
 
 **정의를 바꾸면** (`tables/sector/q1_sensitivity.csv`): 기초를 FY2024로 바꾸면 원래 이익률의 상관이 0.33(p 0.002)으로 커진다. 2024년 실적이 이미 개선을 담고 있기 때문으로 보인다. 변화폭의 상관은 어느 정의에서나 0.23~0.48로 양수다.
 
+**기말을 2025년 대신 최근 4개 분기로 바꾸면** (`sector/q1_ttm_check.py`, `tables/sector/q1_ttm_check.csv`): 2026년 연간 실적은 분석 종료일(12/3)에 아직 확정되지 않았다. 그래서 확정된 최근 4개 분기(2025년 4분기~2026년 3분기)의 영업이익 합 ÷ 매출액 합을 기말 이익률로 써 봤다. 실적 표 자료는 9/2에서 끝나므로 이 4개 분기는 네이버 모바일 API의 현재 분기 실적 표에서 받았다(`sector/fetch_naver_quarter.py` → `data/sector/naver_quarter.csv`, 2026-12-07 수집). 겹치는 분기(2025.09~2026.06)의 값은 9/2까지의 실적 표와 매출액 98%, 영업이익 97%가 같았다. 나머지는 실적 정정이다.
+
+| 정의 | n | ρ | p |
+|---|---|---|---|
+| 개선폭 2023→2025년 (기본) | 87 | 0.25 | 0.02 |
+| 개선폭 2023년→최근 4개 분기 | 86 | 0.36 | 0.001 |
+| 개선폭 2023년→9/2 기준 최근 4개 분기 (2025.09~2026.06) | 87 | 0.34 | 0.001 |
+| 개선폭 2025년→최근 4개 분기 | 86 | 0.06 | 0.57 |
+| 최근 4개 분기 이익률 수준 (사후) | 86 | 0.58 | <0.001 |
+
+- 결론은 그대로이고 오히려 더 뚜렷해진다. 최근 4개 분기 기준으로 이익률이 오른 종목의 수익률 중앙값은 −13.3%, 떨어진 종목은 −55.0%다(2025년 기준은 −39.1% 대 −42.9%).
+- 9/2에 알 수 있던 4개 분기로 계산해도 ρ 0.34로 거의 같다. 3분기 실적 한 분기가 결과를 만든 것은 아니다.
+- 2025년→최근 4개 분기의 개선폭은 수익률과 관계가 없다(ρ 0.06). 주가를 가른 것은 2026년에 '더' 좋아진 정도가 아니라 2023년보다 얼마나 좋아졌느냐였다.
+- 인터엠은 2026년 3분기 확정치가 아직 표에 없어 뺐다. 상승·하락 분류는 17종목에서 바뀌었다.
+
 ![q1](figures/sector/q1_opm_vs_return.png)
 
 #### 질문 1과 보고서 비교 (발표 조건 4)
@@ -1017,6 +1032,7 @@ python report/build_html.py               # → report/week2_submission.html
 ```bash
 python3 sector/link_prices.py           # 추출본으로 아카이브와 API 시세를 다시 잇는다 (선택: 결과는 sector_prices.csv.gz 와 같다)
 python3 sector/q1_opm_vs_return.py
+python3 sector/q1_ttm_check.py         # 질문 1 민감도: 기말을 최근 4개 분기로 (data/sector/naver_quarter.csv 를 읽는다)
 python3 sector/q2_earnings_reaction.py
 python3 sector/q3_estimate_error.py
 python3 sector/q4_debt_volatility.py
